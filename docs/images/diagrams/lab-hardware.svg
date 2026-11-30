@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-label="The lab's hardware: a MacBook Pro controller, a Mac mini sync hub and a NAS on a 2.5 GbE home LAN, and two BOSGAME M5 mini PCs joined by two Thunderbolt cables.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="870" viewBox="0 0 1280 870" role="img" aria-label="The lab's hardware: a MacBook Pro controller, a Mac mini sync hub and a NAS on a 2.5 GbE home LAN, and two BOSGAME M5 mini PCs joined by two Thunderbolt cables.">
 <title>The lab's hardware: a MacBook Pro controller, a Mac mini sync hub and a NAS on a 2.5 GbE home LAN, and two BOSGAME M5 mini PCs joined by two Thunderbolt cables.</title>
 <defs><marker id="aa8bacd" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a8bacd"/></marker><marker id="aa8bacds" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#a8bacd"/></marker></defs>
-<rect width="1280" height="800" rx="18" fill="#0b0f14"/>
+<rect width="1280" height="870" rx="18" fill="#0b0f14"/>
 <text x="36" y="50" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="24" font-weight="700" fill="#eaf0f6" text-anchor="start">The lab, physically</text>
 <text x="36" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#8a9eb3" text-anchor="start">Two BOSGAME M5 mini PCs, joined by two Thunderbolt cables, driven over SSH from a Mac. Nothing listens beyond 127.0.0.1 except SSH.</text>
 <text x="1244" y="50" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#8a9eb3" text-anchor="end">as of 30 Nov 2026</text>
@@ -39,35 +39,45 @@
 <path d="M1044,250 L1044,289" fill="none" stroke="#a8bacd" stroke-width="2" stroke-linejoin="round"/>
 <rect x="978.6" y="263" width="130.8" height="19" rx="5" fill="#0b0f14" opacity="0.92"/>
 <text x="1044" y="276" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#f5b951" text-anchor="middle">≈275 MB/s measured</text>
-<rect x="36" y="380" width="420" height="330" rx="12" fill="#131a22" stroke="#2e4052" stroke-width="1.4"/>
-<rect x="36" y="392" width="4" height="306" rx="2" fill="#36d6c3"/>
+<rect x="36" y="380" width="420" height="400" rx="12" fill="#131a22" stroke="#2e4052" stroke-width="1.4"/>
+<rect x="36" y="392" width="4" height="376" rx="2" fill="#36d6c3"/>
 <text x="54" y="407" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#eaf0f6" text-anchor="start">strix1 · BOSGAME M5</text>
-<text x="54" y="430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">AMD Ryzen AI Max+ 395 · 16 cores</text>
-<text x="54" y="449" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">Radeon 8060S GPU (gfx1151)</text>
-<text x="54" y="468" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">128 GB LPDDR5X, unified</text>
-<text x="54" y="487" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#8a9eb3" text-anchor="start">124.4 GiB to Linux · 120 GiB GPU pool</text>
-<text x="54" y="506" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">1.8 TB KIOXIA Exceria Plus G3 NVMe</text>
-<text x="54" y="525" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">Omarchy (Arch) · kernel 7.2 · ROCm 10.2</text>
-<text x="54" y="544" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">2.5 GbE · Wi-Fi off · Tailscale</text>
+<text x="54" y="430.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">AMD Ryzen AI Max+ 395 · 16 cores</text>
+<text x="54" y="448.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">Radeon 8060S GPU (gfx1151)</text>
+<text x="54" y="467.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">128 GB LPDDR5X, unified</text>
+<text x="54" y="485.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#8a9eb3" text-anchor="start">124.4 GiB to Linux · 120 GiB GPU pool</text>
+<text x="54" y="504.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">1.8 TB KIOXIA Exceria Plus G3 NVMe</text>
+<text x="54" y="522.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">Omarchy (Arch) · kernel 7.2 · ROCm 10.2</text>
+<text x="54" y="541.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">2.5 GbE · Wi-Fi off · Tailscale</text>
+<text x="54" y="559.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">BIOS: AMI 3.11 (8 May 2026) · board AXB35-02</text>
+<text x="54" y="578.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#8a9eb3" text-anchor="start">UMA frame buffer 1 GiB · IOMMU on · SMT on</text>
+<text x="54" y="596.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#8a9eb3" text-anchor="start">boost on · Secure Boot off · fTPM on</text>
+<text x="54" y="615.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#8a9eb3" text-anchor="start">power mode: not read back · ~120 W peaks</text>
 <text x="438" y="407" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#8a9eb3" text-anchor="end" font-style="italic">stands vertical</text>
-<rect x="54" y="654" width="384" height="38" rx="9" fill="#19222c" stroke="#4cd38c" stroke-width="1"/>
-<text x="68" y="679" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#4cd38c" text-anchor="start">loaded now</text>
-<text x="148" y="679" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#eaf0f6" text-anchor="start">libstrix · Inkling 2 Mini (tuned)</text>
+<line x1="54" y1="545.5" x2="438" y2="545.5" stroke="#212e3b" stroke-width="1"/>
+<rect x="54" y="724" width="384" height="38" rx="9" fill="#19222c" stroke="#4cd38c" stroke-width="1"/>
+<text x="68" y="749" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#4cd38c" text-anchor="start">loaded now</text>
+<text x="148" y="749" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#eaf0f6" text-anchor="start">libstrix · Inkling 2 Mini (tuned)</text>
 <path d="M246.0,321 L246.0,380" fill="none" stroke="#a8bacd" stroke-width="2" stroke-linejoin="round"/>
-<rect x="824" y="380" width="420" height="330" rx="12" fill="#131a22" stroke="#2e4052" stroke-width="1.4"/>
-<rect x="824" y="392" width="4" height="306" rx="2" fill="#36d6c3"/>
+<rect x="824" y="380" width="420" height="400" rx="12" fill="#131a22" stroke="#2e4052" stroke-width="1.4"/>
+<rect x="824" y="392" width="4" height="376" rx="2" fill="#36d6c3"/>
 <text x="842" y="407" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#eaf0f6" text-anchor="start">strix2 · BOSGAME M5</text>
-<text x="842" y="430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">AMD Ryzen AI Max+ 395 · 16 cores</text>
-<text x="842" y="449" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">Radeon 8060S GPU (gfx1151)</text>
-<text x="842" y="468" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">128 GB LPDDR5X, unified</text>
-<text x="842" y="487" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#8a9eb3" text-anchor="start">124.4 GiB to Linux · 120 GiB GPU pool</text>
-<text x="842" y="506" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">1.8 TB KIOXIA Exceria Plus G3 NVMe</text>
-<text x="842" y="525" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">Omarchy (Arch) · kernel 7.2 · ROCm 10.2</text>
-<text x="842" y="544" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">2.5 GbE · Wi-Fi off · Tailscale</text>
+<text x="842" y="430.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">AMD Ryzen AI Max+ 395 · 16 cores</text>
+<text x="842" y="448.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">Radeon 8060S GPU (gfx1151)</text>
+<text x="842" y="467.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">128 GB LPDDR5X, unified</text>
+<text x="842" y="485.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#8a9eb3" text-anchor="start">124.4 GiB to Linux · 120 GiB GPU pool</text>
+<text x="842" y="504.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">1.8 TB KIOXIA Exceria Plus G3 NVMe</text>
+<text x="842" y="522.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">Omarchy (Arch) · kernel 7.2 · ROCm 10.2</text>
+<text x="842" y="541.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">2.5 GbE · Wi-Fi off · Tailscale</text>
+<text x="842" y="559.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">BIOS: AMI 3.11 (8 May 2026) · board AXB35-02</text>
+<text x="842" y="578.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#8a9eb3" text-anchor="start">UMA frame buffer 1 GiB · IOMMU on · SMT on</text>
+<text x="842" y="596.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#8a9eb3" text-anchor="start">boost on · Secure Boot off · fTPM on</text>
+<text x="842" y="615.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#8a9eb3" text-anchor="start">power mode: Performance (set 25 Nov)</text>
 <text x="1226" y="407" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#8a9eb3" text-anchor="end" font-style="italic">lies flat, under a monitor</text>
-<rect x="842" y="654" width="384" height="38" rx="9" fill="#19222c" stroke="#4cd38c" stroke-width="1"/>
-<text x="856" y="679" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#4cd38c" text-anchor="start">loaded now</text>
-<text x="936" y="679" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#eaf0f6" text-anchor="start">Halogen · Qwen3.8 Flash-Next (vision)</text>
+<line x1="842" y1="545.5" x2="1226" y2="545.5" stroke="#212e3b" stroke-width="1"/>
+<rect x="842" y="724" width="384" height="38" rx="9" fill="#19222c" stroke="#4cd38c" stroke-width="1"/>
+<text x="856" y="749" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#4cd38c" text-anchor="start">loaded now</text>
+<text x="936" y="749" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#eaf0f6" text-anchor="start">Halogen · Qwen3.8 Flash-Next (vision)</text>
 <path d="M1034.0,321 L1034.0,380" fill="none" stroke="#a8bacd" stroke-width="2" stroke-linejoin="round"/>
 <path d="M456,475 C526,475 754,475 824,475" fill="none" stroke="#36d6c3" stroke-width="5" stroke-linecap="round"/>
 <rect x="449" y="466" width="14" height="18" rx="3" fill="#36d6c3"/>
@@ -82,6 +92,6 @@
 <text x="640.0" y="557" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#a8bacd" text-anchor="middle">own /30 subnet · 20 Gb/s (2 lanes × 10)</text>
 <text x="640.0" y="615" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#8a9eb3" text-anchor="middle">StrixFold second link :18120 (striped)</text>
 <text x="640" y="410" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#8a9eb3" text-anchor="middle" font-style="italic">USB4 / Thunderbolt</text>
-<text x="640" y="670" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#8a9eb3" text-anchor="middle" font-style="italic">≈1.8 GB/s per link measured</text>
-<text x="36" y="770" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#8a9eb3" text-anchor="start" font-style="italic">Addresses are left out on purpose. Package power peaks near 120 W per box under load (sensor reading, not a wall meter).</text>
+<text x="640" y="680" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="11.5" font-weight="400" fill="#8a9eb3" text-anchor="middle" font-style="italic">≈1.8 GB/s per link measured</text>
+<text x="36" y="840" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#8a9eb3" text-anchor="start" font-style="italic">Addresses are left out on purpose. Package power peaks near 120 W per box under load (sensor reading, not a wall meter).</text>
 </svg>

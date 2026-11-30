@@ -27,6 +27,10 @@ FACTS = {
     "box": ["AMD Ryzen AI Max+ 395 · 16 cores", "Radeon 8060S GPU (gfx1151)", "128 GB LPDDR5X, unified",
             "  124.4 GiB to Linux · 120 GiB GPU pool", "1.8 TB KIOXIA Exceria Plus G3 NVMe",
             "Omarchy (Arch) · kernel 7.2 · ROCm 10.2", "2.5 GbE · Wi-Fi off · Tailscale"],
+    "firmware": ["BIOS: AMI 3.11 (8 May 2026) · board AXB35-02", "  UMA frame buffer 1 GiB · IOMMU on · SMT on",
+                 "  boost on · Secure Boot off · fTPM on"],
+    "power": {"strix1": "  power mode: not read back · ~120 W peaks",
+              "strix2": "  power mode: Performance (set 25 Nov)"},
     "strix1_now": "libstrix · Inkling 2 Mini (tuned)",
     "strix2_now": "Halogen · Qwen3.8 Flash-Next (vision)",
 }
@@ -115,7 +119,7 @@ class Svg:
 
 
 def hardware():
-    s = Svg(1280, 800, "The lab, physically", "Two BOSGAME M5 mini PCs, joined by two Thunderbolt cables, "
+    s = Svg(1280, 870, "The lab, physically", "Two BOSGAME M5 mini PCs, joined by two Thunderbolt cables, "
             "driven over SSH from a Mac. Nothing listens beyond 127.0.0.1 except SSH.")
     # top row: Mac, Mac mini, NAS
     s.card(36, 110, 380, 140, "MacBook Pro · controller", ["Apple M4 Max · 36 GB", "dashboard :8767 (launchd)",
@@ -134,11 +138,14 @@ def hardware():
         s.line([(x, 250), (x, bus_y - 16)], C["nav"], arrow_end=False)
     s.label(1044, 276, "≈275 MB/s measured", C["amber"], size=11)
     # boxes
-    by, bh, bw = 380, 330, 420
+    by, bh, bw = 380, 400, 420
     for i, (x, name, now, pose) in enumerate([(36, "strix1", FACTS["strix1_now"], "stands vertical"),
                                               (824, "strix2", FACTS["strix2_now"], "lies flat, under a monitor")]):
-        s.card(x, by, bw, bh, f"{name} · BOSGAME M5", FACTS["box"], C["teal"], tag=pose.upper()[:14] if False else None)
+        s.card(x, by, bw, bh, f"{name} · BOSGAME M5", FACTS["box"] + FACTS["firmware"] + [FACTS["power"][name]],
+               C["teal"], gap=18.5)
         s.text(x + bw - 18, by + 27, pose, 11.5, C["dim"], anchor="end", italic=True)
+        dy = by + 50 + len(FACTS["box"]) * 18.5 - 14
+        s.parts.append(f'<line x1="{x + 18}" y1="{dy}" x2="{x + bw - 18}" y2="{dy}" stroke="{C["line"]}" stroke-width="1"/>')
         s.parts.append(f'<rect x="{x + 18}" y="{by + bh - 56}" width="{bw - 36}" height="38" rx="9" '
                        f'fill="{C["raised"]}" stroke="{C["green"]}" stroke-width="1"/>')
         s.text(x + 32, by + bh - 31, "loaded now", 11, C["green"], mono=True, weight=700)
@@ -160,8 +167,8 @@ def hardware():
         s.text(mx, y - 28, l1, 11, C["nav"], anchor="middle", mono=True)
         s.text(mx, y + 30, l2, 11, C["dim"], anchor="middle", mono=True)
     s.text(640, by + 30, "USB4 / Thunderbolt", 12, C["dim"], anchor="middle", italic=True)
-    s.text(640, by + 290, "≈1.8 GB/s per link measured", 11.5, C["dim"], anchor="middle", italic=True)
-    s.text(36, 770, "Addresses are left out on purpose. Package power peaks near 120 W per box under load "
+    s.text(640, by + 300, "≈1.8 GB/s per link measured", 11.5, C["dim"], anchor="middle", italic=True)
+    s.text(36, 840, "Addresses are left out on purpose. Package power peaks near 120 W per box under load "
            "(sensor reading, not a wall meter).", 12, C["dim"], italic=True)
     s.save("lab-hardware.svg", "The lab's hardware: a MacBook Pro controller, a Mac mini sync hub and a NAS on a "
            "2.5 GbE home LAN, and two BOSGAME M5 mini PCs joined by two Thunderbolt cables.")
@@ -299,51 +306,84 @@ def two_box():
            "thunderbolt0, and StrixFold tensor parallel striped over both Thunderbolt cables.")
 
 
-def memory():
-    s = Svg(1280, 540, "Where the memory goes on one M5", "strix1 serving tuned Inkling 2 Mini, "
-            "measured at start-up and while serving an 8K-token prompt.")
-    x0, w = 60, 1160
-    total = 124.4  # GiB visible to Linux
+MEM = {   # GiB, read on 30 Nov 2026 (sysfs mem_info_gtt_used, /proc/meminfo, fincore, vLLM start-up log)
+    "time": "12:40 CST",
+    "strix1": [(93.9, "teal", "GPU allocations (GTT)"), (14.0, "blue", "file cache"), (3.3, "green", "free"),
+               (13.2, "strong", "OS, apps")],
+    "strix2": [(27.4, "teal", "GPU (GTT)"), (61.5, "purple", "checkpoint, mapped from disk"), (12.0, "blue", "other cache"),
+               (12.3, "green", "free"), (11.2, "strong", "OS, apps")],
+    "vllm": [(21.4, "blue", "weights + runtime"), (68.9, "purple", "KV cache · 427K tokens"), (2.1, "amber", "")],
+    "avail": {"strix1": [("start-up 09:48", 15.9), ("8K prompt", 13.3), ("12:40", 12.7)],
+              "strix2": [("idle and 8K prompt, flat", 80.6)]},
+}
 
-    def bar(y, segs, label):
+
+def memory():
+    s = Svg(1280, 740, "Where the memory goes on each M5", "Both boxes have 124.4 GiB visible to Linux, and up to 120 "
+            "GiB of it can be mapped for the GPU. The two engines use it very differently.")
+    x0, w, total = 60, 1160, 124.4
+
+    def bar(y, segs, label, scale=total, h=46):
         s.text(x0, y - 12, label, 12.5, C["nav"], weight=600)
         x = x0
         for gib, col, name in segs:
-            ww = w * gib / total
-            s.parts.append(f'<rect x="{x}" y="{y}" width="{ww}" height="46" fill="{col}" opacity="0.88" '
-                           f'stroke="{C["bg"]}" stroke-width="2"/>')
+            col = C[col]
+            ww = w * gib / scale
             ink = C["nav"] if col in (C["line"], C["strong"]) else C["bg"]
-            if ww > 70:
-                s.text(x + 10, y + 20, name, 12, ink, weight=700)
-                s.text(x + 10, y + 37, f"{gib:g} GiB", 11, ink, mono=True)
+            s.parts.append(f'<rect x="{x}" y="{y}" width="{ww}" height="{h}" fill="{col}" opacity="0.88" '
+                           f'stroke="{C["bg"]}" stroke-width="2"/>')
+            if ww > 64 and name:
+                s.text(x + 9, y + 20, name, 11.5, ink, weight=700)
+                s.text(x + 9, y + 37, f"{gib:g} GiB", 11, ink, mono=True)
+            elif ww > 34:
+                s.text(x + 6, y + 28, f"{gib:g}", 10.5, ink, mono=True)
             x += ww
-    bar(150, [(120, C["teal"], "GPU-addressable pool (GTT)"), (4.4, C["strong"], "")],
-        "124.4 GiB visible to Linux (128 GB installed)")
-    bar(260, [(21.4, C["blue"], "weights + runtime"), (68.9, C["purple"], "KV cache · 427K tokens"),
-              (2.1, C["amber"], ""), (32.0, C["line"], "rest: OS, apps, vLLM's CPU side")],
-        "vLLM reserves 0.77 × 120 GiB = 92.4 GiB (LIBSTRIX_GPU_UTIL=0.77)")
-    s.text(x0 + w * 92.4 / total + 6, 330, "peak activations 2.1 GiB", 11, C["amber"], mono=True)
-    # host free vs guard
-    y = 400
-    s.text(x0, y - 12, "Host memory left for everything else (MemAvailable)", 12.5, C["nav"], weight=600)
-    for gib, col, name in [(15.9, C["green"], "idle 15.9 GiB"), (13.3, C["teal"], "lowest under an 8K prompt 13.3")]:
-        pass
-    scale = w / 20
-    s.parts.append(f'<rect x="{x0}" y="{y}" width="{w}" height="40" rx="8" fill="{C["panel"]}" stroke="{C["line"]}"/>')
-    s.parts.append(f'<rect x="{x0}" y="{y}" width="{scale * 15.9}" height="40" rx="8" fill="{C["green"]}" opacity="0.35"/>')
-    s.parts.append(f'<rect x="{x0}" y="{y}" width="{scale * 13.3}" height="40" rx="8" fill="{C["green"]}" opacity="0.6"/>')
-    gx = x0 + scale * 9
-    s.line([(gx, y - 8), (gx, y + 48)], C["red"], width=2.5, arrow_end=False)
-    s.text(gx, y + 64, "guard 9 GiB: vLLM stops itself below this", 11.5, C["red"], anchor="middle", mono=True,
-           weight=700)
-    s.text(x0 + scale * 13.3 + 8, y + 18, "13.3 lowest", 11, C["text"], mono=True)
-    s.text(x0 + scale * 15.9 + 8, y + 34, "15.9 idle", 11, C["text"], mono=True)
-    s.text(x0 + w, y + 64, "scale 0–20 GiB", 10.5, C["dim"], anchor="end", mono=True)
-    s.text(x0 + w, 140, "4.4 GiB not GPU-addressable", 10.5, C["dim"], anchor="end", mono=True)
-    s.text(36, 516, "At the recipe's 0.80 share the same box dropped to 8–9 GiB and the guard stopped the server "
-           "twice on 30 Nov; 0.77 leaves about 4 GiB more.", 12, C["dim"], italic=True)
-    s.save("memory-budget.svg", "Memory on one BOSGAME M5 running tuned Inkling 2 Mini: 124.4 GiB visible, a 120 "
-           "GiB GPU pool, vLLM reserving 92.4 GiB, and 13 to 16 GiB left for the host against a 9 GiB guard.")
+
+    bar(140, MEM["strix1"], f"strix1 · libstrix (vLLM) · Inkling 2 Mini, tuned  ({MEM['time']})")
+    fx = x0 + w * (93.9 + 14.0) / total + w * 3.3 / total / 2
+    s.text(fx, 202, "3.3 free", 10.5, C["green"], anchor="middle", mono=True)
+    bar(232, MEM["strix2"], f"strix2 · Halogen 0.21 · Qwen3.8 Flash-Next with vision  ({MEM['time']})")
+    s.text(x0 + w, 300, "free = MemFree; the checkpoint is 60.7 of 62.1 GiB resident, plus the 0.8 GiB vision tower",
+           10.5, C["dim"], anchor="end", mono=True)
+    # vLLM's reservation on strix1
+    bar(370, MEM["vllm"] + [(32.0, "line", "outside vLLM's 0.77 share")],
+        "strix1, inside vLLM's reservation: 0.77 × 120 GiB = 92.4 GiB (LIBSTRIX_GPU_UTIL=0.77)")
+    s.text(x0 + w * 92.4 / total + 6, 440, "peak activations 2.1 GiB", 11, C["amber"], mono=True)
+    s.text(x0, 470, "strix2's 27.4 GiB is Halogen's own pool (KV for 524,288 positions in bf16, 4 slots, plus scratch). "
+           "It is allocated at start and did not move under an 8K-token prompt.", 11.5, C["dim"])
+    # MemAvailable for both, against strix1's guard
+    y, scale = 540, 90.0
+    s.text(x0, y - 14, "Room left for the host (MemAvailable), 0–90 GiB", 12.5, C["nav"], weight=600)
+    for k, (name, marks, col) in enumerate([("strix1", MEM["avail"]["strix1"], C["green"]),
+                                            ("strix2", MEM["avail"]["strix2"], C["green"])]):
+        yy = y + k * 80
+        s.text(x0, yy + 24, name, 12.5, C["text"], weight=700)
+        bx, bw = x0 + 70, w - 70
+        s.parts.append(f'<rect x="{bx}" y="{yy}" width="{bw}" height="36" rx="8" fill="{C["panel"]}" '
+                       f'stroke="{C["line"]}"/>')
+        hi = max(v for _, v in marks)
+        s.parts.append(f'<rect x="{bx}" y="{yy}" width="{bw * hi / scale}" height="36" rx="8" fill="{col}" '
+                       f'opacity="0.45"/>')
+        for lab, v in marks:
+            mx = bx + bw * v / scale
+            s.parts.append(f'<line x1="{mx}" y1="{yy}" x2="{mx}" y2="{yy + 36}" stroke="{C["text"]}" stroke-width="1.5"/>')
+        if name == "strix1":
+            s.text(bx + bw * 18 / scale, yy + 23, "   ·   ".join(f"{lab}: {v:g} GiB" for lab, v in marks), 11,
+                   C["text"], mono=True)
+        else:
+            lab, v = marks[0]
+            s.text(bx + bw * v / scale - 8, yy + 23, f"{v:g} GiB, {lab}", 11, C["bg"], anchor="end", mono=True,
+                   weight=700)
+        if name == "strix1":
+            gx = bx + bw * 9 / scale
+            s.line([(gx, yy - 8), (gx, yy + 44)], C["red"], width=2.5, arrow_end=False)
+            s.text(gx - 6, yy + 54, "9 GiB guard: libstrix stops itself below this", 11, C["red"], mono=True,
+                   weight=700)
+    s.text(36, 712, "At the recipe's 0.80 share strix1 fell to 8–9 GiB and the guard stopped the server twice on 30 Nov; "
+           "0.77 leaves about 4 GiB more. strix2 has about 80 GiB to spare.", 12, C["dim"], italic=True)
+    s.save("memory-budget.svg", "Memory on both M5s: strix1 runs tuned Inkling 2 Mini in vLLM with 93.9 GiB of GPU "
+           "allocations and 12 to 16 GiB left for the host against a 9 GiB guard; strix2 runs Halogen with a 27.4 GiB "
+           "GPU pool, its 62 GiB checkpoint mapped from disk, and 80.6 GiB available.")
 
 
 if __name__ == "__main__":

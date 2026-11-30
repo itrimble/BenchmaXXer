@@ -78,6 +78,12 @@ What works where:
   separate setup guide that isn't published here.
 - **Telemetry** reads AMD `hwmon` and `gpu_metrics` sensors. On other hardware the charts that need them stay empty.
 
+**On a Strix Halo box (Ryzen AI Max+ 395), set the firmware up first.** In the BIOS, set the UMA frame buffer
+(the graphics reservation) to the smallest value it offers; both lab boxes use 1 GiB. Leave IOMMU on. Then let the
+kernel map up to 120 GiB of shared memory for the GPU with `ttm.pages_limit=31457280` on the boot line. A big BIOS
+reservation takes that memory from Linux for good, and the large models won't fit.
+[Architecture](architecture.md#firmware-and-kernel-settings) lists every setting the lab boxes run with.
+
 [`scripts/host-prep.sh`](../scripts/host-prep.sh) installs the extra tools some benchmarks need on a host: whisper.cpp,
 Playwright browsers, ComfyUI text encoders and an offline npm cache. Use `check` to see what's there and `install` to
 add the rest.

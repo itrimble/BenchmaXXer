@@ -27,6 +27,29 @@ figures were measured. Addresses are left out on purpose.*
 - **The Mac mini** keeps `~/projects` in sync on both boxes with Mutagen, and runs the nightly build diary.
 - **Tailscale** gives SSH access from outside the house. Nothing else is exposed.
 
+### Firmware and kernel settings
+
+Both boxes run the same firmware and boot line. Everything in this table was read from the running systems on
+30 Nov 2026, except where the last column says otherwise.
+
+| setting | strix1 | strix2 | how it's known |
+|---|---|---|---|
+| BIOS | AMI 3.11, 8 May 2026 (board AXB35-02) | same | read from DMI |
+| UMA frame buffer (BIOS graphics reservation) | 1 GiB | 1 GiB | read: the GPU's dedicated VRAM is 1 GiB |
+| GPU memory | up to 120 GiB of system RAM (GTT) | same | read: kernel `ttm.pages_limit=31457280` (4 KiB pages) |
+| IOMMU | on, `iommu=pt` | same | read: IOMMU present, kernel boot line |
+| SMT and CPU boost | on | on | read from sysfs |
+| CPU governor and energy preference | performance | performance | read from sysfs |
+| Secure Boot | off | off | read from EFI variables |
+| fTPM | present | present | read: `/sys/class/tpm` |
+| BIOS power mode | not read back; package power peaks near 120 W | Performance | strix2: set at the console on 25 Nov, not read back. Software can't read this menu |
+| Restore on AC power loss, Wake-on-LAN | per the setup guide: Power On, enabled | same | not readable from Linux |
+| Fans | firmware automatic curve | same | chosen 28 Nov; the custom fan daemon is installed but disabled |
+
+The pattern behind the first three rows: keep the BIOS carve-out as small as the firmware allows, and let the kernel
+map up to 120 GiB of shared memory for the GPU. A large BIOS reservation (96 GB, say) takes that memory away from
+Linux for good.
+
 ## What runs where
 
 ![Software architecture: the controller runs the dashboard, lab router, benchmark runner and data store; each
@@ -52,11 +75,20 @@ works, copy out, score, receipt.](images/diagrams/run-lifecycle.svg)
 
 ## Where the memory goes
 
-![Memory on one M5 running tuned Inkling 2 Mini: 124.4 GiB visible, a 120 GiB GPU pool, 92.4 GiB reserved by vLLM,
-and 13 to 16 GiB left for the host against a 9 GiB guard.](images/diagrams/memory-budget.svg)
+![Memory on both M5s: strix1 runs tuned Inkling 2 Mini in vLLM with 93.9 GiB of GPU allocations and 12 to 16 GiB
+left for the host against a 9 GiB guard; strix2 runs Halogen with a 27.4 GiB GPU pool, its 62 GiB checkpoint mapped
+from disk, and 80.6 GiB available.](images/diagrams/memory-budget.svg)
 
-*strix1 serving tuned Inkling 2 Mini on 30 Nov 2026. Unified memory means the GPU's share and the host's share come
-from the same 128 GB. The engine's own guard stops it when the host runs short.*
+*Both boxes on 30 Nov 2026, read at 12:40 CST. Sources: sysfs (`mem_info_gtt_used`), `/proc/meminfo`, `fincore`
+and vLLM's start-up log.*
+
+The two engines use the same 124.4 GiB in opposite ways:
+
+- **vLLM on strix1** reserves a fixed share of the GPU pool up front, mostly for KV cache. That leaves the host
+  12–16 GiB. The engine stops itself when the host drops below 9 GiB, which is why strix1 now runs at a 0.77 share
+  instead of the recipe's 0.80.
+- **Halogen on strix2** memory-maps its 62 GiB checkpoint from disk, so Linux holds the weights as file cache.
+  It allocates only 27.4 GiB of its own, which leaves about 80 GiB available.
 
 ## The pieces
 
