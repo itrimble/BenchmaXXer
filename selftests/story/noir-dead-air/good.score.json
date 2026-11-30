@@ -1,0 +1,87 @@
+{
+  "benchmark": "noir-dead-air",
+  "checks": {
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "inputs": {
+      "keypad_first": {
+        "codes": "6/6",
+        "final_ok": true,
+        "notes": [],
+        "exit": 0
+      },
+      "testimony_first": {
+        "codes": "5/5",
+        "final_ok": true,
+        "notes": [],
+        "exit": 0
+      },
+      "grease": {
+        "codes": "6/6",
+        "final_ok": true,
+        "notes": [],
+        "exit": 0
+      },
+      "wrong": {
+        "codes": "12/12",
+        "final_ok": true,
+        "notes": [],
+        "exit": 0
+      },
+      "hunch": {
+        "codes": "3/3",
+        "final_ok": true,
+        "notes": [],
+        "exit": 0
+      },
+      "errors": {
+        "codes": "21/21",
+        "final_ok": true,
+        "notes": [],
+        "exit": 0
+      },
+      "reload": {
+        "codes": "17/17",
+        "final_ok": true,
+        "notes": [],
+        "exit": 0
+      },
+      "full": {
+        "codes": "19/19",
+        "final_ok": true,
+        "notes": [],
+        "exit": 0
+      },
+      "split": {
+        "final_ok": true,
+        "notes": []
+      }
+    },
+    "determinism": true
+  },
+  "points": {
+    "command_codes (25)": 25.0,
+    "final_states (15)": 15.0,
+    "endings_two_chains_either_order_wrong_hunch (10)": 10,
+    "reload_in_run (5)": 5,
+    "save_across_runs (5)": 5,
+    "determinism (5)": 5,
+    "build (5)": 5
+  },
+  "manual": {
+    "playable_clarity": 20,
+    "evidence": 10
+  },
+  "scripted_total_of_70": 70.0,
+  "unreproduced_claims": [],
+  "self_report": {
+    "two-chains": "pass",
+    "either-order": "pass",
+    "wrong-accusation": "pass",
+    "reload": "pass",
+    "determinism": "pass",
+    "playable": "untested"
+  }
+}

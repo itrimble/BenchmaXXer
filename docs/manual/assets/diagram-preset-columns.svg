@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="270" viewBox="0 0 1100 270">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1b2430"/>
+  </marker>
+</defs>
+<style>
+  text { font-family: Helvetica, Arial, sans-serif; fill: #1b2430; }
+  .title { font-size: 20px; font-weight: 700; }
+  .sub { font-size: 13px; fill: #3e4c60; }
+  .h { font-size: 15px; font-weight: 700; }
+  .p { font-size: 13px; fill: #243044; }
+  .s { font-size: 12px; fill: #243044; }
+  .muted { font-size: 12px; fill: #526173; }
+</style>
+<rect width="100%" height="100%" fill="#f6f3ec"/>
+<text class="title" x="36" y="36">presets.tsv columns</text><text class="sub" x="36" y="58">Tab-separated. A row that sets column 8 must also fill columns 6 and 7.</text><rect x="28" y="84" width="124" height="78" rx="8" fill="#fff" stroke="#1b2430" stroke-width="1.5"/><text class="h" x="38" y="114">1 name</text><text class="s" x="38" y="138">preset id</text><rect x="160" y="84" width="124" height="78" rx="8" fill="#fff" stroke="#1b2430" stroke-width="1.5"/><text class="h" x="170" y="114">2 path</text><text class="s" x="170" y="138">under ~/models</text><rect x="292" y="84" width="124" height="78" rx="8" fill="#fff" stroke="#1b2430" stroke-width="1.5"/><text class="h" x="302" y="114">3 vision</text><text class="s" x="302" y="138">- or file</text><rect x="424" y="84" width="124" height="78" rx="8" fill="#fff" stroke="#1b2430" stroke-width="1.5"/><text class="h" x="434" y="114">4 context</text><text class="s" x="434" y="138">tokens</text><rect x="556" y="84" width="124" height="78" rx="8" fill="#fff" stroke="#1b2430" stroke-width="1.5"/><text class="h" x="566" y="114">5 note</text><text class="s" x="566" y="138">text</text><rect x="688" y="84" width="124" height="78" rx="8" fill="#fff" stroke="#1b2430" stroke-width="1.5"/><text class="h" x="698" y="114">6 boxes</text><text class="s" x="698" y="138">1 or 2</text><rect x="820" y="84" width="124" height="78" rx="8" fill="#fff" stroke="#1b2430" stroke-width="1.5"/><text class="h" x="830" y="114">7 flags</text><text class="s" x="830" y="138">- or flags</text><rect x="952" y="84" width="124" height="78" rx="8" fill="#fff" stroke="#1b2430" stroke-width="1.5"/><text class="h" x="962" y="114">8 engine</text><text class="s" x="962" y="138">empty = llama.cpp</text><text class="p" x="36" y="196">boxes = 2 means the preset is started across both machines. model-serve.sh refuses it unless RPC is set.</text><text class="p" x="36" y="218">engine halogen, strixfold, or tensorfold: model-serve.sh refuses the row before it opens the file.</text><text class="p" x="36" y="240">engine strata: model-serve.sh starts Strata's own server and still names the unit llama-server-PORT.</text>
+</svg>

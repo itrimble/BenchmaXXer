@@ -1,0 +1,38 @@
+{
+  "video": {
+    "video-format": true,
+    "duration-frames": false,
+    "audio-present": false,
+    "measured": {
+      "codec": "h264",
+      "size": [
+        1920,
+        1080
+      ],
+      "fps": "24/1",
+      "frames": 1056,
+      "audio": [
+        "aac"
+      ]
+    }
+  },
+  "captions": {
+    "captions-valid": false,
+    "cues": 2
+  },
+  "shots": {
+    "shots-cover-timeline": false,
+    "beats-in-order": false,
+    "shots": 9
+  },
+  "passed": [
+    "video-format"
+  ],
+  "failed": [
+    "audio-present",
+    "beats-in-order",
+    "captions-valid",
+    "duration-frames",
+    "shots-cover-timeline"
+  ]
+}

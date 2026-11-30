@@ -1,0 +1,118 @@
+{
+ "nodes": [
+  {
+   "id": 1,
+   "type": "UNETLoader"
+  },
+  {
+   "id": 2,
+   "type": "CLIPLoader"
+  },
+  {
+   "id": 3,
+   "type": "VAELoader"
+  },
+  {
+   "id": 4,
+   "type": "ModelSamplingAuraFlow"
+  },
+  {
+   "id": 10,
+   "type": "LoadImage"
+  },
+  {
+   "id": 11,
+   "type": "LoadImageMask"
+  },
+  {
+   "id": 12,
+   "type": "LoadImageMask"
+  },
+  {
+   "id": 20,
+   "type": "CLIPTextEncode"
+  },
+  {
+   "id": 21,
+   "type": "CLIPTextEncode"
+  },
+  {
+   "id": 22,
+   "type": "CLIPTextEncode"
+  },
+  {
+   "id": 50,
+   "type": "SaveImage"
+  },
+  {
+   "id": 30,
+   "type": "VAEEncode"
+  },
+  {
+   "id": 31,
+   "type": "SetLatentNoiseMask"
+  },
+  {
+   "id": 32,
+   "type": "KSampler"
+  },
+  {
+   "id": 33,
+   "type": "VAEDecode"
+  },
+  {
+   "id": 34,
+   "type": "ImageCompositeMasked"
+  },
+  {
+   "id": 40,
+   "type": "VAEEncode"
+  },
+  {
+   "id": 41,
+   "type": "SetLatentNoiseMask"
+  },
+  {
+   "id": 42,
+   "type": "KSampler"
+  },
+  {
+   "id": 43,
+   "type": "VAEDecode"
+  },
+  {
+   "id": 44,
+   "type": "ImageCompositeMasked"
+  },
+  {
+   "id": 60,
+   "type": "VAEEncode"
+  },
+  {
+   "id": 61,
+   "type": "SetLatentNoiseMask"
+  },
+  {
+   "id": 62,
+   "type": "KSampler"
+  },
+  {
+   "id": 63,
+   "type": "VAEDecode"
+  },
+  {
+   "id": 64,
+   "type": "ImageCompositeMasked"
+  },
+  {
+   "id": 51,
+   "type": "SaveImage"
+  },
+  {
+   "id": 52,
+   "type": "SaveImage"
+  }
+ ],
+ "links": [],
+ "version": 0.4
+}

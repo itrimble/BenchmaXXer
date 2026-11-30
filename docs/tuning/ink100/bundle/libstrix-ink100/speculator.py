@@ -1,0 +1,137 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+"""DSpark speculator for the Inkling2 draft: stores the raw target features
+(each draft layer mixes them itself) and runs its recurrent Markov head."""
+
+import os
+
+import torch
+import torch.nn as nn
+
+from vllm.config import VllmConfig
+from vllm.v1.spec_decode.dynamic.utils import build_dynamic_sd_schedule_lookup
+from vllm.v1.worker.gpu.spec_decode.dspark.speculator import DSparkSpeculator
+from vllm.v1.worker.gpu.spec_decode.dspark.utils import load_dspark_model
+
+
+class Inkling2DSparkSpeculator(DSparkSpeculator):
+    _speculator_name = "Inkling2 DSpark"
+
+    def __init__(self, vllm_config: VllmConfig, device: torch.device):
+        super().__init__(vllm_config, device)
+        config = self.draft_model_config.hf_config
+        assert not self.sample_from_anchor
+        assert self._draft_topk is None and not self.enable_adaptive_verification
+        self.hidden_states = torch.zeros(
+            self.max_num_tokens,
+            len(config.target_layer_ids) * config.hidden_size,
+            dtype=self.dtype,
+            device=device,
+        )
+        # combine_hidden_states is the identity: store features eagerly.
+        self._aux_staging = None
+        # Read by prepare_context_anchor inside the FULL draft graph.
+        self._num_rejected = torch.zeros(
+            self.max_num_reqs, dtype=torch.int32, device=device
+        )
+        self.f_rnn = torch.zeros(
+            self.max_num_reqs, config.hidden_size, dtype=self.dtype, device=device
+        )
+        # With a batch-size schedule, the scheduler verifies only its first K
+        # drafts: steps past K are not sampled (their draft tokens are stale
+        # guesses should a later batch size verify more, never wrong outputs).
+        spec = vllm_config.speculative_config
+        self._steps_by_batch: list[int] | None = None
+        if spec.num_speculative_tokens_per_batch_size:
+            self._steps_by_batch = build_dynamic_sd_schedule_lookup(
+                spec.num_speculative_tokens_per_batch_size,
+                vllm_max_batch_size=self.max_num_reqs,
+                vllm_num_speculative_tokens=self.num_speculative_steps,
+            )
+
+    def draft_logits_spec(self, vllm_config: VllmConfig) -> tuple[torch.dtype, float]:
+        # Draft base logits come from a bf16 GEMM, unlike the target's fp32 head.
+        return self.dtype, 0.0
+
+    def load_draft_model(
+        self, target_model: nn.Module, target_attn_layer_names: set[str]
+    ) -> nn.Module:
+        model = load_dspark_model(target_model, self.vllm_config)
+        model.attach_target(target_model.get_language_model())
+        vocab_path = os.environ.get("INK_DRAFT_VOCAB")
+        if vocab_path and not self.use_draft_logits:
+            _prune_draft_vocab(model, vocab_path, int(os.environ.get("INK_DRAFT_VOCAB_N", "32768")))
+        return model
+
+
+    def prepare_context_anchor(
+        self,
+        num_reqs: int,
+        query_start_loc: torch.Tensor,
+        num_rejected: torch.Tensor | None,
+    ) -> None:
+        assert num_rejected is not None
+        ends = query_start_loc[1 : num_reqs + 1] - num_rejected[:num_reqs]
+        rows = self.hidden_states[(ends - 1).clamp_min(0).long()]
+        self.f_rnn[:num_reqs] = self.model.compute_f_rnn(rows)
+
+    def _sample_sequential(self, num_reqs: int, head_hidden: torch.Tensor) -> None:
+        n_spec = self.num_speculative_steps
+        num_sample = num_reqs * n_spec
+        n_used = n_spec
+        if self._steps_by_batch is not None:
+            n_used = min(n_spec, self._steps_by_batch[min(num_reqs, self.max_num_reqs)])
+        if n_used == 0:
+            return
+        hidden = head_hidden[self.sample_indices[:num_sample]]
+        if n_used < n_spec:
+            hidden = hidden.view(num_reqs, n_spec, -1)[:, :n_used].flatten(0, 1)
+        base_logits = self.model.compute_base_logits(hidden).view(num_reqs, n_used, -1)
+        context = self.model.model.markov_head.context(hidden, self.f_rnn[:num_reqs])
+        idx_map = self.sample_idx_mapping[:num_sample].view(num_reqs, n_spec)
+        sample_pos = self.sample_pos[:num_sample].view(num_reqs, n_spec)
+        state = hidden.new_zeros(num_reqs, self.model.config.markov_rank)
+        prev = self.input_buffers.input_ids[self._anchor_idx[:num_reqs]]
+        for i in range(n_used):
+            state, bias = self.model.markov_step(state, prev, context[i])
+            if self.draft_logits is None:
+                prev = self.model.markov_argmax(base_logits[:, i], bias)
+            else:
+                logits = self.model.markov_logits(base_logits[:, i], bias)
+                prev = self._sample_logits(logits, idx_map[:, i], sample_pos[:, i], i)
+            self.draft_tokens[:num_reqs, i] = prev
+
+
+@torch.no_grad()
+def _prune_draft_vocab(model: nn.Module, path: str, n: int) -> None:
+    # ink100 (29 Nov 2026): the draft proposes tokens from a reduced vocabulary. Its base logits and Markov bias are
+    # computed for the kept rows only, then mapped back to target ids. The target still verifies against its full
+    # head, so outputs are unchanged; only which tokens the draft can propose differs.
+    import json
+
+    from vllm.logger import init_logger
+    from vllm.models.inkling2.amd.ops.dspark import dspark_argmax
+
+    order = json.load(open(path))
+    ids = sorted(set(int(t) for t in order[:n]) | set(int(t) for t in json.load(open(path + ".always"))))
+    weight = model.lm_head.weight
+    keep = torch.tensor(ids, dtype=torch.long, device=weight.device)
+    head_rows = weight.index_select(0, keep).contiguous()
+    markov = model.model.markov_head
+    markov.fold_weight = markov.fold_weight.index_select(0, keep).contiguous()
+    markov.fold_bias = markov.fold_bias.index_select(0, keep).contiguous()
+    softcap, kept = model.config.final_logit_softcapping, keep.numel()
+
+    def compute_base_logits(hidden_states: torch.Tensor) -> torch.Tensor:
+        return nn.functional.linear(hidden_states, head_rows)
+
+    def markov_argmax(base_logits: torch.Tensor, bias: torch.Tensor) -> torch.Tensor:
+        return keep[dspark_argmax(base_logits, bias, softcap, kept)]
+
+    model.compute_base_logits = compute_base_logits
+    model.markov_argmax = markov_argmax
+    model._ink_keep = keep
+    init_logger(__name__).info(
+        "ink100: draft vocabulary pruned to %d of %d rows (head %.0f MB bf16)",
+        kept, weight.shape[0], head_rows.numel() * 2 / 1e6,
+    )

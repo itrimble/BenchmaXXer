@@ -1,0 +1,4 @@
+# llamabench.py writes one <card-id>.json per real run (status "ok" or "failed"); those are measurements and may be
+# committed. Dry runs and refused runs are never written. Ignore scratch files only.
+*.tmp
+*.partial.json

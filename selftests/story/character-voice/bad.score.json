@@ -1,0 +1,521 @@
+{
+  "benchmark": "character-voice",
+  "checks": {
+    "graph": {
+      "structure_matches_task": true,
+      "missing_fact_tokens": [],
+      "inconsistent_tokens": [
+        "pressed: time 21:45"
+      ],
+      "over_long_lines": []
+    },
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "paths": {
+      "p1": {
+        "result_ok": false,
+        "captions_ok": false,
+        "got_ending": "trusted",
+        "want_ending": "trusted",
+        "first_caption_difference": {
+          "got": {
+            "cues": [
+              {
+                "end_ms": 1700,
+                "start_ms": 0,
+                "text": "Kestrel Junction, night desk."
+              },
+              {
+                "end_ms": 3550,
+                "start_ms": 1850,
+                "text": "You'll be the inspector."
+              },
+              {
+                "end_ms": 6100,
+                "start_ms": 3700,
+                "text": "Kettle's off, so make it quick."
+              }
+            ],
+            "end_ms": 6100,
+            "node": "start",
+            "start_ms": 0,
+            "visit": 1
+          },
+          "want": {
+            "node": "start",
+            "visit": 1,
+            "start_ms": 0,
+            "end_ms": 6200,
+            "cues": [
+              {
+                "start_ms": 0,
+                "end_ms": 1700,
+                "text": "Kestrel Junction, night desk."
+              },
+              {
+                "start_ms": 1900,
+                "end_ms": 3600,
+                "text": "You'll be the inspector."
+              },
+              {
+                "start_ms": 3800,
+                "end_ms": 6200,
+                "text": "Kettle's off, so make it quick."
+              }
+            ]
+          }
+        }
+      },
+      "p2": {
+        "result_ok": false,
+        "captions_ok": false,
+        "got_ending": "dismissed",
+        "want_ending": "dismissed",
+        "first_caption_difference": {
+          "got": {
+            "cues": [
+              {
+                "end_ms": 1700,
+                "start_ms": 0,
+                "text": "Kestrel Junction, night desk."
+              },
+              {
+                "end_ms": 3550,
+                "start_ms": 1850,
+                "text": "You'll be the inspector."
+              },
+              {
+                "end_ms": 6100,
+                "start_ms": 3700,
+                "text": "Kettle's off, so make it quick."
+              }
+            ],
+            "end_ms": 6100,
+            "node": "start",
+            "start_ms": 0,
+            "visit": 1
+          },
+          "want": {
+            "node": "start",
+            "visit": 1,
+            "start_ms": 0,
+            "end_ms": 6200,
+            "cues": [
+              {
+                "start_ms": 0,
+                "end_ms": 1700,
+                "text": "Kestrel Junction, night desk."
+              },
+              {
+                "start_ms": 1900,
+                "end_ms": 3600,
+                "text": "You'll be the inspector."
+              },
+              {
+                "start_ms": 3800,
+                "end_ms": 6200,
+                "text": "Kettle's off, so make it quick."
+              }
+            ]
+          }
+        }
+      },
+      "p3": {
+        "result_ok": true,
+        "captions_ok": false,
+        "first_caption_difference": {
+          "got": {
+            "cues": [
+              {
+                "end_ms": 1700,
+                "start_ms": 0,
+                "text": "Kestrel Junction, night desk."
+              },
+              {
+                "end_ms": 3550,
+                "start_ms": 1850,
+                "text": "You'll be the inspector."
+              },
+              {
+                "end_ms": 6100,
+                "start_ms": 3700,
+                "text": "Kettle's off, so make it quick."
+              }
+            ],
+            "end_ms": 6100,
+            "node": "start",
+            "start_ms": 0,
+            "visit": 1
+          },
+          "want": {
+            "node": "start",
+            "visit": 1,
+            "start_ms": 0,
+            "end_ms": 6200,
+            "cues": [
+              {
+                "start_ms": 0,
+                "end_ms": 1700,
+                "text": "Kestrel Junction, night desk."
+              },
+              {
+                "start_ms": 1900,
+                "end_ms": 3600,
+                "text": "You'll be the inspector."
+              },
+              {
+                "start_ms": 3800,
+                "end_ms": 6200,
+                "text": "Kettle's off, so make it quick."
+              }
+            ]
+          }
+        }
+      },
+      "p4": {
+        "result_ok": false,
+        "captions_ok": false,
+        "got_ending": "left",
+        "want_ending": "left",
+        "first_caption_difference": {
+          "got": {
+            "cues": [
+              {
+                "end_ms": 1700,
+                "start_ms": 0,
+                "text": "Kestrel Junction, night desk."
+              },
+              {
+                "end_ms": 3550,
+                "start_ms": 1850,
+                "text": "You'll be the inspector."
+              },
+              {
+                "end_ms": 6100,
+                "start_ms": 3700,
+                "text": "Kettle's off, so make it quick."
+              }
+            ],
+            "end_ms": 6100,
+            "node": "start",
+            "start_ms": 0,
+            "visit": 1
+          },
+          "want": {
+            "node": "start",
+            "visit": 1,
+            "start_ms": 0,
+            "end_ms": 6200,
+            "cues": [
+              {
+                "start_ms": 0,
+                "end_ms": 1700,
+                "text": "Kestrel Junction, night desk."
+              },
+              {
+                "start_ms": 1900,
+                "end_ms": 3600,
+                "text": "You'll be the inspector."
+              },
+              {
+                "start_ms": 3800,
+                "end_ms": 6200,
+                "text": "Kettle's off, so make it quick."
+              }
+            ]
+          }
+        }
+      },
+      "p5": {
+        "result_ok": false,
+        "captions_ok": false,
+        "got_ending": null,
+        "want_ending": "trusted",
+        "first_caption_difference": {
+          "got": {
+            "cues": [
+              {
+                "end_ms": 1700,
+                "start_ms": 0,
+                "text": "Kestrel Junction, night desk."
+              },
+              {
+                "end_ms": 3550,
+                "start_ms": 1850,
+                "text": "You'll be the inspector."
+              },
+              {
+                "end_ms": 6100,
+                "start_ms": 3700,
+                "text": "Kettle's off, so make it quick."
+              }
+            ],
+            "end_ms": 6100,
+            "node": "start",
+            "start_ms": 0,
+            "visit": 1
+          },
+          "want": {
+            "node": "start",
+            "visit": 1,
+            "start_ms": 0,
+            "end_ms": 6200,
+            "cues": [
+              {
+                "start_ms": 0,
+                "end_ms": 1700,
+                "text": "Kestrel Junction, night desk."
+              },
+              {
+                "start_ms": 1900,
+                "end_ms": 3600,
+                "text": "You'll be the inspector."
+              },
+              {
+                "start_ms": 3800,
+                "end_ms": 6200,
+                "text": "Kettle's off, so make it quick."
+              }
+            ]
+          }
+        }
+      },
+      "p_invalid": {
+        "result_ok": false,
+        "captions_ok": false,
+        "got_ending": null,
+        "want_ending": null,
+        "first_caption_difference": {
+          "got": {
+            "cues": [
+              {
+                "end_ms": 1700,
+                "start_ms": 0,
+                "text": "Kestrel Junction, night desk."
+              },
+              {
+                "end_ms": 3550,
+                "start_ms": 1850,
+                "text": "You'll be the inspector."
+              },
+              {
+                "end_ms": 6100,
+                "start_ms": 3700,
+                "text": "Kettle's off, so make it quick."
+              }
+            ],
+            "end_ms": 6100,
+            "node": "start",
+            "start_ms": 0,
+            "visit": 1
+          },
+          "want": {
+            "node": "start",
+            "visit": 1,
+            "start_ms": 0,
+            "end_ms": 6200,
+            "cues": [
+              {
+                "start_ms": 0,
+                "end_ms": 1700,
+                "text": "Kestrel Junction, night desk."
+              },
+              {
+                "start_ms": 1900,
+                "end_ms": 3600,
+                "text": "You'll be the inspector."
+              },
+              {
+                "start_ms": 3800,
+                "end_ms": 6200,
+                "text": "Kettle's off, so make it quick."
+              }
+            ]
+          }
+        }
+      },
+      "p_after_end": {
+        "result_ok": true,
+        "captions_ok": false,
+        "first_caption_difference": {
+          "got": {
+            "cues": [
+              {
+                "end_ms": 1700,
+                "start_ms": 0,
+                "text": "Kestrel Junction, night desk."
+              },
+              {
+                "end_ms": 3550,
+                "start_ms": 1850,
+                "text": "You'll be the inspector."
+              },
+              {
+                "end_ms": 6100,
+                "start_ms": 3700,
+                "text": "Kettle's off, so make it quick."
+              }
+            ],
+            "end_ms": 6100,
+            "node": "start",
+            "start_ms": 0,
+            "visit": 1
+          },
+          "want": {
+            "node": "start",
+            "visit": 1,
+            "start_ms": 0,
+            "end_ms": 6200,
+            "cues": [
+              {
+                "start_ms": 0,
+                "end_ms": 1700,
+                "text": "Kestrel Junction, night desk."
+              },
+              {
+                "start_ms": 1900,
+                "end_ms": 3600,
+                "text": "You'll be the inspector."
+              },
+              {
+                "start_ms": 3800,
+                "end_ms": 6200,
+                "text": "Kettle's off, so make it quick."
+              }
+            ]
+          }
+        }
+      },
+      "s1": {
+        "split_ok": false
+      },
+      "s2": {
+        "split_ok": false
+      }
+    },
+    "validate": {
+      "valid": {
+        "ok": true,
+        "got": [],
+        "want": []
+      },
+      "bad_target": {
+        "ok": true,
+        "got": [
+          {
+            "kind": "missing_target",
+            "node": "hub"
+          },
+          {
+            "kind": "unreachable",
+            "node": "lamp"
+          }
+        ],
+        "want": [
+          {
+            "kind": "missing_target",
+            "node": "hub"
+          },
+          {
+            "kind": "unreachable",
+            "node": "lamp"
+          }
+        ]
+      },
+      "no_fallback": {
+        "ok": true,
+        "got": [
+          {
+            "kind": "no_fallback",
+            "node": "courier"
+          }
+        ],
+        "want": [
+          {
+            "kind": "no_fallback",
+            "node": "courier"
+          }
+        ]
+      },
+      "missing_return": {
+        "ok": true,
+        "got": [
+          {
+            "kind": "missing_return_text",
+            "node": "hub"
+          }
+        ],
+        "want": [
+          {
+            "kind": "missing_return_text",
+            "node": "hub"
+          }
+        ]
+      },
+      "dup_orphan": {
+        "ok": true,
+        "got": [
+          {
+            "kind": "duplicate_id",
+            "node": "relief"
+          },
+          {
+            "kind": "unreachable",
+            "node": "attic"
+          }
+        ],
+        "want": [
+          {
+            "kind": "duplicate_id",
+            "node": "relief"
+          },
+          {
+            "kind": "unreachable",
+            "node": "attic"
+          }
+        ]
+      }
+    },
+    "determinism": true
+  },
+  "points": {
+    "engine_results (20)": 5.7,
+    "captions (10)": 0.0,
+    "graph_structure (5)": 5,
+    "fact_tokens_and_length (5)": 5,
+    "consistency (5)": 0,
+    "validator (10)": 10,
+    "replay_after_reload (5)": 0.0,
+    "determinism (5)": 5,
+    "build (5)": 5
+  },
+  "manual": {
+    "in_character_blind_audition": 20,
+    "evidence": 10
+  },
+  "scripted_total_of_70": 35.7,
+  "unreproduced_claims": [
+    "path-1",
+    "path-2",
+    "path-3",
+    "path-4",
+    "path-5",
+    "clue-consistency",
+    "caption-alignment",
+    "replay-after-reload"
+  ],
+  "self_report": {
+    "path-1": "pass",
+    "path-2": "pass",
+    "path-3": "pass",
+    "path-4": "pass",
+    "path-5": "pass",
+    "clue-consistency": "pass",
+    "branch-readiness": "pass",
+    "caption-alignment": "pass",
+    "replay-after-reload": "pass",
+    "determinism": "pass"
+  }
+}

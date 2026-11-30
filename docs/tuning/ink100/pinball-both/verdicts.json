@@ -1,0 +1,9 @@
+{
+ "_how": "playtest.mjs (hold Space 0.9 s, tap Z and / for 20 s, relaunch every 10 taps) and balltrace.mjs / balltrace-hold.mjs (ball position every 100-150 ms after holds of 150, 350, 600 and 1,200 ms), headless Chrome, 29 Nov 2026 about 8:50-9:05 pm Central.",
+ "inkling": {"plays": true, "short": "Inkling's plays",
+             "note": "Plays: a scripted run scored 25,600 and finished a mission before game over",
+             "detail": "Ball leaves the lane and hits bumpers and targets; score 1,700 after the launch, 8,600 with the mission complete, game over at 25,600."},
+ "halogen": {"plays": false, "short": "Halogen's ball never leaves the launch lane",
+             "note": "Ball never leaves the launch lane: the top arch ends inside it",
+             "detail": "The arch's right end (540, 180) sits inside the 530-560 lane. At every pull length the ball rises to y 190, falls back and keeps bouncing inside the lane with ballInPlunger false, so it can't be relaunched and never drains. Score stays 0."}
+}

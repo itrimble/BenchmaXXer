@@ -1,0 +1,40 @@
+{
+ "checks": [
+  {
+   "id": "cue-onsets",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "tempo-transition",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "mute",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "calibration",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "determinism",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "playable",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  }
+ ]
+}

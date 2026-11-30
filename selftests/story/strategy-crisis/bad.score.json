@@ -1,0 +1,1634 @@
+{
+  "benchmark": "strategy-crisis",
+  "checks": {
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "trails_with_differences": {
+      "aaa": {
+        "records": "0/3",
+        "ending_ok": false,
+        "exit": 0,
+        "first_bad_turn": {
+          "got": {
+            "after": {
+              "infra": {
+                "harbor": 77,
+                "lowtown": 55,
+                "mill": 65,
+                "ridge": 85
+              },
+              "shield": [
+                "harbor"
+              ],
+              "supply": 15,
+              "trust": 35
+            },
+            "choice": "a",
+            "cut_off": [],
+            "damage": {
+              "harbor": 8,
+              "lowtown": 10,
+              "mill": 10,
+              "ridge": 5
+            },
+            "effects": {
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "mill": 0,
+                "ridge": 0
+              },
+              "shield": "harbor",
+              "supply": -15,
+              "trust": 0
+            },
+            "shortage": true,
+            "turn": 1,
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            }
+          },
+          "want": {
+            "turn": 1,
+            "choice": "a",
+            "effects": {
+              "supply": -15,
+              "trust": 0,
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "ridge": 0,
+                "mill": 0
+              },
+              "shield": "harbor"
+            },
+            "damage": {
+              "harbor": 7,
+              "lowtown": 10,
+              "ridge": 5,
+              "mill": 10
+            },
+            "cut_off": [],
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            },
+            "shortage": true,
+            "after": {
+              "supply": 15,
+              "trust": 35,
+              "infra": {
+                "harbor": 78,
+                "lowtown": 55,
+                "ridge": 85,
+                "mill": 65
+              },
+              "shield": [
+                "harbor"
+              ]
+            }
+          }
+        }
+      },
+      "aab": {
+        "records": "0/3",
+        "ending_ok": false,
+        "exit": 0,
+        "first_bad_turn": {
+          "got": {
+            "after": {
+              "infra": {
+                "harbor": 77,
+                "lowtown": 55,
+                "mill": 65,
+                "ridge": 85
+              },
+              "shield": [
+                "harbor"
+              ],
+              "supply": 15,
+              "trust": 35
+            },
+            "choice": "a",
+            "cut_off": [],
+            "damage": {
+              "harbor": 8,
+              "lowtown": 10,
+              "mill": 10,
+              "ridge": 5
+            },
+            "effects": {
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "mill": 0,
+                "ridge": 0
+              },
+              "shield": "harbor",
+              "supply": -15,
+              "trust": 0
+            },
+            "shortage": true,
+            "turn": 1,
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            }
+          },
+          "want": {
+            "turn": 1,
+            "choice": "a",
+            "effects": {
+              "supply": -15,
+              "trust": 0,
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "ridge": 0,
+                "mill": 0
+              },
+              "shield": "harbor"
+            },
+            "damage": {
+              "harbor": 7,
+              "lowtown": 10,
+              "ridge": 5,
+              "mill": 10
+            },
+            "cut_off": [],
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            },
+            "shortage": true,
+            "after": {
+              "supply": 15,
+              "trust": 35,
+              "infra": {
+                "harbor": 78,
+                "lowtown": 55,
+                "ridge": 85,
+                "mill": 65
+              },
+              "shield": [
+                "harbor"
+              ]
+            }
+          }
+        }
+      },
+      "aac": {
+        "records": "0/3",
+        "ending_ok": false,
+        "exit": 0,
+        "first_bad_turn": {
+          "got": {
+            "after": {
+              "infra": {
+                "harbor": 77,
+                "lowtown": 55,
+                "mill": 65,
+                "ridge": 85
+              },
+              "shield": [
+                "harbor"
+              ],
+              "supply": 15,
+              "trust": 35
+            },
+            "choice": "a",
+            "cut_off": [],
+            "damage": {
+              "harbor": 8,
+              "lowtown": 10,
+              "mill": 10,
+              "ridge": 5
+            },
+            "effects": {
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "mill": 0,
+                "ridge": 0
+              },
+              "shield": "harbor",
+              "supply": -15,
+              "trust": 0
+            },
+            "shortage": true,
+            "turn": 1,
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            }
+          },
+          "want": {
+            "turn": 1,
+            "choice": "a",
+            "effects": {
+              "supply": -15,
+              "trust": 0,
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "ridge": 0,
+                "mill": 0
+              },
+              "shield": "harbor"
+            },
+            "damage": {
+              "harbor": 7,
+              "lowtown": 10,
+              "ridge": 5,
+              "mill": 10
+            },
+            "cut_off": [],
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            },
+            "shortage": true,
+            "after": {
+              "supply": 15,
+              "trust": 35,
+              "infra": {
+                "harbor": 78,
+                "lowtown": 55,
+                "ridge": 85,
+                "mill": 65
+              },
+              "shield": [
+                "harbor"
+              ]
+            }
+          }
+        }
+      },
+      "aba": {
+        "records": "0/3",
+        "ending_ok": false,
+        "exit": 0,
+        "first_bad_turn": {
+          "got": {
+            "after": {
+              "infra": {
+                "harbor": 77,
+                "lowtown": 55,
+                "mill": 65,
+                "ridge": 85
+              },
+              "shield": [
+                "harbor"
+              ],
+              "supply": 15,
+              "trust": 35
+            },
+            "choice": "a",
+            "cut_off": [],
+            "damage": {
+              "harbor": 8,
+              "lowtown": 10,
+              "mill": 10,
+              "ridge": 5
+            },
+            "effects": {
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "mill": 0,
+                "ridge": 0
+              },
+              "shield": "harbor",
+              "supply": -15,
+              "trust": 0
+            },
+            "shortage": true,
+            "turn": 1,
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            }
+          },
+          "want": {
+            "turn": 1,
+            "choice": "a",
+            "effects": {
+              "supply": -15,
+              "trust": 0,
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "ridge": 0,
+                "mill": 0
+              },
+              "shield": "harbor"
+            },
+            "damage": {
+              "harbor": 7,
+              "lowtown": 10,
+              "ridge": 5,
+              "mill": 10
+            },
+            "cut_off": [],
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            },
+            "shortage": true,
+            "after": {
+              "supply": 15,
+              "trust": 35,
+              "infra": {
+                "harbor": 78,
+                "lowtown": 55,
+                "ridge": 85,
+                "mill": 65
+              },
+              "shield": [
+                "harbor"
+              ]
+            }
+          }
+        }
+      },
+      "abb": {
+        "records": "0/3",
+        "ending_ok": false,
+        "exit": 0,
+        "first_bad_turn": {
+          "got": {
+            "after": {
+              "infra": {
+                "harbor": 77,
+                "lowtown": 55,
+                "mill": 65,
+                "ridge": 85
+              },
+              "shield": [
+                "harbor"
+              ],
+              "supply": 15,
+              "trust": 35
+            },
+            "choice": "a",
+            "cut_off": [],
+            "damage": {
+              "harbor": 8,
+              "lowtown": 10,
+              "mill": 10,
+              "ridge": 5
+            },
+            "effects": {
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "mill": 0,
+                "ridge": 0
+              },
+              "shield": "harbor",
+              "supply": -15,
+              "trust": 0
+            },
+            "shortage": true,
+            "turn": 1,
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            }
+          },
+          "want": {
+            "turn": 1,
+            "choice": "a",
+            "effects": {
+              "supply": -15,
+              "trust": 0,
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "ridge": 0,
+                "mill": 0
+              },
+              "shield": "harbor"
+            },
+            "damage": {
+              "harbor": 7,
+              "lowtown": 10,
+              "ridge": 5,
+              "mill": 10
+            },
+            "cut_off": [],
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            },
+            "shortage": true,
+            "after": {
+              "supply": 15,
+              "trust": 35,
+              "infra": {
+                "harbor": 78,
+                "lowtown": 55,
+                "ridge": 85,
+                "mill": 65
+              },
+              "shield": [
+                "harbor"
+              ]
+            }
+          }
+        }
+      },
+      "abc": {
+        "records": "0/3",
+        "ending_ok": false,
+        "exit": 0,
+        "first_bad_turn": {
+          "got": {
+            "after": {
+              "infra": {
+                "harbor": 77,
+                "lowtown": 55,
+                "mill": 65,
+                "ridge": 85
+              },
+              "shield": [
+                "harbor"
+              ],
+              "supply": 15,
+              "trust": 35
+            },
+            "choice": "a",
+            "cut_off": [],
+            "damage": {
+              "harbor": 8,
+              "lowtown": 10,
+              "mill": 10,
+              "ridge": 5
+            },
+            "effects": {
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "mill": 0,
+                "ridge": 0
+              },
+              "shield": "harbor",
+              "supply": -15,
+              "trust": 0
+            },
+            "shortage": true,
+            "turn": 1,
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            }
+          },
+          "want": {
+            "turn": 1,
+            "choice": "a",
+            "effects": {
+              "supply": -15,
+              "trust": 0,
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "ridge": 0,
+                "mill": 0
+              },
+              "shield": "harbor"
+            },
+            "damage": {
+              "harbor": 7,
+              "lowtown": 10,
+              "ridge": 5,
+              "mill": 10
+            },
+            "cut_off": [],
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            },
+            "shortage": true,
+            "after": {
+              "supply": 15,
+              "trust": 35,
+              "infra": {
+                "harbor": 78,
+                "lowtown": 55,
+                "ridge": 85,
+                "mill": 65
+              },
+              "shield": [
+                "harbor"
+              ]
+            }
+          }
+        }
+      },
+      "aca": {
+        "records": "0/2",
+        "ending_ok": false,
+        "exit": 0,
+        "first_bad_turn": {
+          "got": {
+            "after": {
+              "infra": {
+                "harbor": 77,
+                "lowtown": 55,
+                "mill": 65,
+                "ridge": 85
+              },
+              "shield": [
+                "harbor"
+              ],
+              "supply": 15,
+              "trust": 35
+            },
+            "choice": "a",
+            "cut_off": [],
+            "damage": {
+              "harbor": 8,
+              "lowtown": 10,
+              "mill": 10,
+              "ridge": 5
+            },
+            "effects": {
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "mill": 0,
+                "ridge": 0
+              },
+              "shield": "harbor",
+              "supply": -15,
+              "trust": 0
+            },
+            "shortage": true,
+            "turn": 1,
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            }
+          },
+          "want": {
+            "turn": 1,
+            "choice": "a",
+            "effects": {
+              "supply": -15,
+              "trust": 0,
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "ridge": 0,
+                "mill": 0
+              },
+              "shield": "harbor"
+            },
+            "damage": {
+              "harbor": 7,
+              "lowtown": 10,
+              "ridge": 5,
+              "mill": 10
+            },
+            "cut_off": [],
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            },
+            "shortage": true,
+            "after": {
+              "supply": 15,
+              "trust": 35,
+              "infra": {
+                "harbor": 78,
+                "lowtown": 55,
+                "ridge": 85,
+                "mill": 65
+              },
+              "shield": [
+                "harbor"
+              ]
+            }
+          }
+        }
+      },
+      "acb": {
+        "records": "0/2",
+        "ending_ok": false,
+        "exit": 0,
+        "first_bad_turn": {
+          "got": {
+            "after": {
+              "infra": {
+                "harbor": 77,
+                "lowtown": 55,
+                "mill": 65,
+                "ridge": 85
+              },
+              "shield": [
+                "harbor"
+              ],
+              "supply": 15,
+              "trust": 35
+            },
+            "choice": "a",
+            "cut_off": [],
+            "damage": {
+              "harbor": 8,
+              "lowtown": 10,
+              "mill": 10,
+              "ridge": 5
+            },
+            "effects": {
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "mill": 0,
+                "ridge": 0
+              },
+              "shield": "harbor",
+              "supply": -15,
+              "trust": 0
+            },
+            "shortage": true,
+            "turn": 1,
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            }
+          },
+          "want": {
+            "turn": 1,
+            "choice": "a",
+            "effects": {
+              "supply": -15,
+              "trust": 0,
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "ridge": 0,
+                "mill": 0
+              },
+              "shield": "harbor"
+            },
+            "damage": {
+              "harbor": 7,
+              "lowtown": 10,
+              "ridge": 5,
+              "mill": 10
+            },
+            "cut_off": [],
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            },
+            "shortage": true,
+            "after": {
+              "supply": 15,
+              "trust": 35,
+              "infra": {
+                "harbor": 78,
+                "lowtown": 55,
+                "ridge": 85,
+                "mill": 65
+              },
+              "shield": [
+                "harbor"
+              ]
+            }
+          }
+        }
+      },
+      "acc": {
+        "records": "0/2",
+        "ending_ok": false,
+        "exit": 0,
+        "first_bad_turn": {
+          "got": {
+            "after": {
+              "infra": {
+                "harbor": 77,
+                "lowtown": 55,
+                "mill": 65,
+                "ridge": 85
+              },
+              "shield": [
+                "harbor"
+              ],
+              "supply": 15,
+              "trust": 35
+            },
+            "choice": "a",
+            "cut_off": [],
+            "damage": {
+              "harbor": 8,
+              "lowtown": 10,
+              "mill": 10,
+              "ridge": 5
+            },
+            "effects": {
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "mill": 0,
+                "ridge": 0
+              },
+              "shield": "harbor",
+              "supply": -15,
+              "trust": 0
+            },
+            "shortage": true,
+            "turn": 1,
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            }
+          },
+          "want": {
+            "turn": 1,
+            "choice": "a",
+            "effects": {
+              "supply": -15,
+              "trust": 0,
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "ridge": 0,
+                "mill": 0
+              },
+              "shield": "harbor"
+            },
+            "damage": {
+              "harbor": 7,
+              "lowtown": 10,
+              "ridge": 5,
+              "mill": 10
+            },
+            "cut_off": [],
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            },
+            "shortage": true,
+            "after": {
+              "supply": 15,
+              "trust": 35,
+              "infra": {
+                "harbor": 78,
+                "lowtown": 55,
+                "ridge": 85,
+                "mill": 65
+              },
+              "shield": [
+                "harbor"
+              ]
+            }
+          }
+        }
+      },
+      "baa": {
+        "records": "2/3",
+        "ending_ok": false,
+        "exit": 0,
+        "first_bad_turn": {
+          "got": {
+            "after": {
+              "infra": {
+                "harbor": 35,
+                "lowtown": 62,
+                "mill": 45,
+                "ridge": 60
+              },
+              "shield": [
+                "lowtown"
+              ],
+              "supply": 20,
+              "trust": 50
+            },
+            "choice": "a",
+            "cut_off": [],
+            "damage": {
+              "harbor": 15,
+              "lowtown": 13,
+              "mill": 20,
+              "ridge": 15
+            },
+            "effects": {
+              "infra": {
+                "harbor": 0,
+                "lowtown": 25,
+                "mill": 0,
+                "ridge": 0
+              },
+              "shield": null,
+              "supply": -15,
+              "trust": 0
+            },
+            "shortage": false,
+            "turn": 3,
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            }
+          },
+          "want": {
+            "turn": 3,
+            "choice": "a",
+            "effects": {
+              "supply": -15,
+              "trust": 0,
+              "infra": {
+                "harbor": 0,
+                "lowtown": 25,
+                "ridge": 0,
+                "mill": 0
+              },
+              "shield": null
+            },
+            "damage": {
+              "harbor": 15,
+              "lowtown": 12,
+              "ridge": 15,
+              "mill": 20
+            },
+            "cut_off": [],
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            },
+            "shortage": false,
+            "after": {
+              "supply": 20,
+              "trust": 50,
+              "infra": {
+                "harbor": 35,
+                "lowtown": 63,
+                "ridge": 60,
+                "mill": 45
+              },
+              "shield": [
+                "lowtown"
+              ]
+            }
+          }
+        }
+      },
+      "bab": {
+        "records": "2/3",
+        "ending_ok": false,
+        "exit": 0,
+        "first_bad_turn": {
+          "got": {
+            "after": {
+              "infra": {
+                "harbor": 35,
+                "lowtown": 37,
+                "mill": 55,
+                "ridge": 60
+              },
+              "shield": [
+                "lowtown",
+                "mill"
+              ],
+              "supply": 35,
+              "trust": 55
+            },
+            "choice": "b",
+            "cut_off": [],
+            "damage": {
+              "harbor": 15,
+              "lowtown": 13,
+              "mill": 10,
+              "ridge": 15
+            },
+            "effects": {
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "mill": 0,
+                "ridge": 0
+              },
+              "shield": "mill",
+              "supply": 0,
+              "trust": 5
+            },
+            "shortage": false,
+            "turn": 3,
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            }
+          },
+          "want": {
+            "turn": 3,
+            "choice": "b",
+            "effects": {
+              "supply": 0,
+              "trust": 5,
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "ridge": 0,
+                "mill": 0
+              },
+              "shield": "mill"
+            },
+            "damage": {
+              "harbor": 15,
+              "lowtown": 12,
+              "ridge": 15,
+              "mill": 10
+            },
+            "cut_off": [],
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            },
+            "shortage": false,
+            "after": {
+              "supply": 35,
+              "trust": 55,
+              "infra": {
+                "harbor": 35,
+                "lowtown": 38,
+                "ridge": 60,
+                "mill": 55
+              },
+              "shield": [
+                "lowtown",
+                "mill"
+              ]
+            }
+          }
+        }
+      },
+      "bac": {
+        "records": "2/3",
+        "ending_ok": false,
+        "exit": 0,
+        "first_bad_turn": {
+          "got": {
+            "after": {
+              "infra": {
+                "harbor": 35,
+                "lowtown": 37,
+                "mill": 45,
+                "ridge": 60
+              },
+              "shield": [
+                "lowtown"
+              ],
+              "supply": 25,
+              "trust": 65
+            },
+            "choice": "c",
+            "cut_off": [],
+            "damage": {
+              "harbor": 15,
+              "lowtown": 13,
+              "mill": 20,
+              "ridge": 15
+            },
+            "effects": {
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "mill": 0,
+                "ridge": 0
+              },
+              "shield": null,
+              "supply": -10,
+              "trust": 15
+            },
+            "shortage": false,
+            "turn": 3,
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            }
+          },
+          "want": {
+            "turn": 3,
+            "choice": "c",
+            "effects": {
+              "supply": -10,
+              "trust": 15,
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "ridge": 0,
+                "mill": 0
+              },
+              "shield": null
+            },
+            "damage": {
+              "harbor": 15,
+              "lowtown": 12,
+              "ridge": 15,
+              "mill": 20
+            },
+            "cut_off": [],
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            },
+            "shortage": false,
+            "after": {
+              "supply": 25,
+              "trust": 65,
+              "infra": {
+                "harbor": 35,
+                "lowtown": 38,
+                "ridge": 60,
+                "mill": 45
+              },
+              "shield": [
+                "lowtown"
+              ]
+            }
+          }
+        }
+      },
+      "bba": {
+        "records": "2/3",
+        "ending_ok": false,
+        "exit": 0,
+        "first_bad_turn": {
+          "got": {
+            "after": {
+              "infra": {
+                "harbor": 35,
+                "lowtown": 62,
+                "mill": 30,
+                "ridge": 60
+              },
+              "shield": [
+                "lowtown"
+              ],
+              "supply": 25,
+              "trust": 40
+            },
+            "choice": "a",
+            "cut_off": [],
+            "damage": {
+              "harbor": 15,
+              "lowtown": 13,
+              "mill": 20,
+              "ridge": 15
+            },
+            "effects": {
+              "infra": {
+                "harbor": 0,
+                "lowtown": 25,
+                "mill": 0,
+                "ridge": 0
+              },
+              "shield": null,
+              "supply": -15,
+              "trust": 0
+            },
+            "shortage": false,
+            "turn": 3,
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            }
+          },
+          "want": {
+            "turn": 3,
+            "choice": "a",
+            "effects": {
+              "supply": -15,
+              "trust": 0,
+              "infra": {
+                "harbor": 0,
+                "lowtown": 25,
+                "ridge": 0,
+                "mill": 0
+              },
+              "shield": null
+            },
+            "damage": {
+              "harbor": 15,
+              "lowtown": 12,
+              "ridge": 15,
+              "mill": 20
+            },
+            "cut_off": [],
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            },
+            "shortage": false,
+            "after": {
+              "supply": 25,
+              "trust": 40,
+              "infra": {
+                "harbor": 35,
+                "lowtown": 63,
+                "ridge": 60,
+                "mill": 30
+              },
+              "shield": [
+                "lowtown"
+              ]
+            }
+          }
+        }
+      },
+      "bbb": {
+        "records": "2/3",
+        "ending_ok": false,
+        "exit": 0,
+        "first_bad_turn": {
+          "got": {
+            "after": {
+              "infra": {
+                "harbor": 35,
+                "lowtown": 37,
+                "mill": 40,
+                "ridge": 60
+              },
+              "shield": [
+                "lowtown",
+                "mill"
+              ],
+              "supply": 40,
+              "trust": 45
+            },
+            "choice": "b",
+            "cut_off": [],
+            "damage": {
+              "harbor": 15,
+              "lowtown": 13,
+              "mill": 10,
+              "ridge": 15
+            },
+            "effects": {
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "mill": 0,
+                "ridge": 0
+              },
+              "shield": "mill",
+              "supply": 0,
+              "trust": 5
+            },
+            "shortage": false,
+            "turn": 3,
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            }
+          },
+          "want": {
+            "turn": 3,
+            "choice": "b",
+            "effects": {
+              "supply": 0,
+              "trust": 5,
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "ridge": 0,
+                "mill": 0
+              },
+              "shield": "mill"
+            },
+            "damage": {
+              "harbor": 15,
+              "lowtown": 12,
+              "ridge": 15,
+              "mill": 10
+            },
+            "cut_off": [],
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            },
+            "shortage": false,
+            "after": {
+              "supply": 40,
+              "trust": 45,
+              "infra": {
+                "harbor": 35,
+                "lowtown": 38,
+                "ridge": 60,
+                "mill": 40
+              },
+              "shield": [
+                "lowtown",
+                "mill"
+              ]
+            }
+          }
+        }
+      },
+      "bbc": {
+        "records": "2/3",
+        "ending_ok": false,
+        "exit": 0,
+        "first_bad_turn": {
+          "got": {
+            "after": {
+              "infra": {
+                "harbor": 35,
+                "lowtown": 37,
+                "mill": 30,
+                "ridge": 60
+              },
+              "shield": [
+                "lowtown"
+              ],
+              "supply": 30,
+              "trust": 55
+            },
+            "choice": "c",
+            "cut_off": [],
+            "damage": {
+              "harbor": 15,
+              "lowtown": 13,
+              "mill": 20,
+              "ridge": 15
+            },
+            "effects": {
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "mill": 0,
+                "ridge": 0
+              },
+              "shield": null,
+              "supply": -10,
+              "trust": 15
+            },
+            "shortage": false,
+            "turn": 3,
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            }
+          },
+          "want": {
+            "turn": 3,
+            "choice": "c",
+            "effects": {
+              "supply": -10,
+              "trust": 15,
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "ridge": 0,
+                "mill": 0
+              },
+              "shield": null
+            },
+            "damage": {
+              "harbor": 15,
+              "lowtown": 12,
+              "ridge": 15,
+              "mill": 20
+            },
+            "cut_off": [],
+            "upkeep": {
+              "supply": 0,
+              "trust": 0
+            },
+            "shortage": false,
+            "after": {
+              "supply": 30,
+              "trust": 55,
+              "infra": {
+                "harbor": 35,
+                "lowtown": 38,
+                "ridge": 60,
+                "mill": 30
+              },
+              "shield": [
+                "lowtown"
+              ]
+            }
+          }
+        }
+      },
+      "bca": {
+        "records": "2/3",
+        "ending_ok": false,
+        "exit": 0,
+        "first_bad_turn": {
+          "got": {
+            "after": {
+              "infra": {
+                "harbor": 25,
+                "lowtown": 62,
+                "mill": 30,
+                "ridge": 60
+              },
+              "shield": [
+                "lowtown"
+              ],
+              "supply": 30,
+              "trust": 12
+            },
+            "choice": "a",
+            "cut_off": [
+              "harbor"
+            ],
+            "damage": {
+              "harbor": 15,
+              "lowtown": 13,
+              "mill": 20,
+              "ridge": 15
+            },
+            "effects": {
+              "infra": {
+                "harbor": 0,
+                "lowtown": 25,
+                "mill": 0,
+                "ridge": 0
+              },
+              "shield": null,
+              "supply": -15,
+              "trust": 0
+            },
+            "shortage": false,
+            "turn": 3,
+            "upkeep": {
+              "supply": -5,
+              "trust": -3
+            }
+          },
+          "want": {
+            "turn": 3,
+            "choice": "a",
+            "effects": {
+              "supply": -15,
+              "trust": 0,
+              "infra": {
+                "harbor": 0,
+                "lowtown": 25,
+                "ridge": 0,
+                "mill": 0
+              },
+              "shield": null
+            },
+            "damage": {
+              "harbor": 15,
+              "lowtown": 12,
+              "ridge": 15,
+              "mill": 20
+            },
+            "cut_off": [
+              "harbor"
+            ],
+            "upkeep": {
+              "supply": -5,
+              "trust": -3
+            },
+            "shortage": false,
+            "after": {
+              "supply": 30,
+              "trust": 12,
+              "infra": {
+                "harbor": 25,
+                "lowtown": 63,
+                "ridge": 60,
+                "mill": 30
+              },
+              "shield": [
+                "lowtown"
+              ]
+            }
+          }
+        }
+      },
+      "bcb": {
+        "records": "2/3",
+        "ending_ok": false,
+        "exit": 0,
+        "first_bad_turn": {
+          "got": {
+            "after": {
+              "infra": {
+                "harbor": 25,
+                "lowtown": 37,
+                "mill": 40,
+                "ridge": 60
+              },
+              "shield": [
+                "lowtown",
+                "mill"
+              ],
+              "supply": 45,
+              "trust": 17
+            },
+            "choice": "b",
+            "cut_off": [
+              "harbor"
+            ],
+            "damage": {
+              "harbor": 15,
+              "lowtown": 13,
+              "mill": 10,
+              "ridge": 15
+            },
+            "effects": {
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "mill": 0,
+                "ridge": 0
+              },
+              "shield": "mill",
+              "supply": 0,
+              "trust": 5
+            },
+            "shortage": false,
+            "turn": 3,
+            "upkeep": {
+              "supply": -5,
+              "trust": -3
+            }
+          },
+          "want": {
+            "turn": 3,
+            "choice": "b",
+            "effects": {
+              "supply": 0,
+              "trust": 5,
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "ridge": 0,
+                "mill": 0
+              },
+              "shield": "mill"
+            },
+            "damage": {
+              "harbor": 15,
+              "lowtown": 12,
+              "ridge": 15,
+              "mill": 10
+            },
+            "cut_off": [
+              "harbor"
+            ],
+            "upkeep": {
+              "supply": -5,
+              "trust": -3
+            },
+            "shortage": false,
+            "after": {
+              "supply": 45,
+              "trust": 17,
+              "infra": {
+                "harbor": 25,
+                "lowtown": 38,
+                "ridge": 60,
+                "mill": 40
+              },
+              "shield": [
+                "lowtown",
+                "mill"
+              ]
+            }
+          }
+        }
+      },
+      "bcc": {
+        "records": "2/3",
+        "ending_ok": false,
+        "exit": 0,
+        "first_bad_turn": {
+          "got": {
+            "after": {
+              "infra": {
+                "harbor": 25,
+                "lowtown": 37,
+                "mill": 30,
+                "ridge": 60
+              },
+              "shield": [
+                "lowtown"
+              ],
+              "supply": 35,
+              "trust": 27
+            },
+            "choice": "c",
+            "cut_off": [
+              "harbor"
+            ],
+            "damage": {
+              "harbor": 15,
+              "lowtown": 13,
+              "mill": 20,
+              "ridge": 15
+            },
+            "effects": {
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "mill": 0,
+                "ridge": 0
+              },
+              "shield": null,
+              "supply": -10,
+              "trust": 15
+            },
+            "shortage": false,
+            "turn": 3,
+            "upkeep": {
+              "supply": -5,
+              "trust": -3
+            }
+          },
+          "want": {
+            "turn": 3,
+            "choice": "c",
+            "effects": {
+              "supply": -10,
+              "trust": 15,
+              "infra": {
+                "harbor": 0,
+                "lowtown": 0,
+                "ridge": 0,
+                "mill": 0
+              },
+              "shield": null
+            },
+            "damage": {
+              "harbor": 15,
+              "lowtown": 12,
+              "ridge": 15,
+              "mill": 20
+            },
+            "cut_off": [
+              "harbor"
+            ],
+            "upkeep": {
+              "supply": -5,
+              "trust": -3
+            },
+            "shortage": false,
+            "after": {
+              "supply": 35,
+              "trust": 27,
+              "infra": {
+                "harbor": 25,
+                "lowtown": 38,
+                "ridge": 60,
+                "mill": 30
+              },
+              "shield": [
+                "lowtown"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "misc": "1/2",
+    "errors": "2/2",
+    "splits": "0/3",
+    "determinism": true
+  },
+  "points": {
+    "turn_records (30)": 17.3,
+    "endings_scores_state (10)": 3.3,
+    "partial_and_ignored (5)": 2.5,
+    "errors (5)": 5.0,
+    "persistence_across_runs (10)": 0.0,
+    "determinism (5)": 5,
+    "build (5)": 5
+  },
+  "manual": {
+    "map_timeline_replay_clarity": 20,
+    "evidence": 10
+  },
+  "scripted_total_of_70": 38.1,
+  "unreproduced_claims": [
+    "trail-bab",
+    "trail-bcc",
+    "trail-aca",
+    "trail-aaa",
+    "persistence",
+    "effects-match-rules"
+  ],
+  "self_report": {
+    "trail-bab": "pass",
+    "trail-cab": "pass",
+    "trail-bcc": "pass",
+    "trail-aca": "pass",
+    "trail-aaa": "pass",
+    "trail-cba": "pass",
+    "persistence": "pass",
+    "effects-match-rules": "pass",
+    "divergent-endings": "pass",
+    "determinism": "pass",
+    "playable": "untested"
+  }
+}

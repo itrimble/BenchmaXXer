@@ -1,0 +1,58 @@
+{
+ "checks": [
+  {
+   "id": "existing-suite",
+   "status": "pass",
+   "evidence": "bench/run.sh test",
+   "note": ""
+  },
+  {
+   "id": "swing-modes",
+   "status": "pass",
+   "evidence": "bench/run.sh test",
+   "note": ""
+  },
+  {
+   "id": "crosswind",
+   "status": "pass",
+   "evidence": "bench/run.sh test",
+   "note": ""
+  },
+  {
+   "id": "water-drop",
+   "status": "pass",
+   "evidence": "bench/run.sh test",
+   "note": ""
+  },
+  {
+   "id": "finish-hole",
+   "status": "pass",
+   "evidence": "bench/run.sh test",
+   "note": ""
+  },
+  {
+   "id": "dry-windy",
+   "status": "pass",
+   "evidence": "bench/run.sh test",
+   "note": ""
+  },
+  {
+   "id": "caddie",
+   "status": "pass",
+   "evidence": "bench/run.sh test",
+   "note": ""
+  },
+  {
+   "id": "replay",
+   "status": "pass",
+   "evidence": "bench/run.sh test",
+   "note": ""
+  },
+  {
+   "id": "playable",
+   "status": "untested",
+   "evidence": "",
+   "note": "mock"
+  }
+ ]
+}

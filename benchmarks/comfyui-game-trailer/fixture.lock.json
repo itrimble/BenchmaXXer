@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "benchmark": "comfyui-game-trailer",
+ "kind": "image-cache",
+ "generated_at": "2026-11-28T20:52:47-0600",
+ "generator": "benchmarks/comfyui-game-trailer/evaluator/make_fixtures.py, bf16 Qwen-Image 2.1 on strix1 (ComfyUI 0.46.3, Comfy Kitchen attention)",
+ "reviewed": "stills and sources picked by Ian on 28 Nov from bf16 test renders (seeds in make_fixtures.py)",
+ "note": "Lives in the controller's cache (~/.cache/bench-fixtures/<id>/ or BENCH_FIXTURE_ROOT), never in the repo or under work/. fixture/ is the candidate and scorer copy; hidden/ is the scorer's only.",
+ "file_count": 10,
+ "files": {
+  "fixture/models.json": "546a919059fac238699eaba6d1c21555dfaa7d7bf1267d6a0be16aeff8743918",
+  "fixture/stills/control_room.png": "3def560cdf341219dcc10b9e5713b02ab32d6d4aa2b43afd745e17a8a931cc0f",
+  "fixture/stills/platform.png": "5bdd2b63cae5f4ee07336dfd63314b03b38aed514e63cce532e3091e301118cc",
+  "fixture/stills/worker.png": "8f704aad35151ec7a25730e3b3e2a76bc3f4a12cc144b4f9d89438c9a8c2cdad",
+  "fixture/style.json": "e31ee031fc7b21b6c93cb286e07495548025a8512a8aa35b66893fe1b1d032e8",
+  "fixture/worker_silhouette.png": "cb3047dddc19fcc4a7731ca295973a8879154eb36b9c73a193885c85dfd4f2a5",
+  "hidden/fixture_hashes.json": "9f5ffe8c1c516c7ca4f1d2833afe3b12bc7f8b1983f6b090154819db33343364",
+  "hidden/graphs/control_room.api.json": "4a3083d72682e5832f8e9097caf997db013bc6fe3de3de2e34b10d04bb845bdd",
+  "hidden/graphs/platform.api.json": "3e034f90349bcc16b93d21d57f4a3df3a11f0b106a1a398e8c482c06f2389325",
+  "hidden/graphs/worker.api.json": "91651c3f57e42fb70339382ccdc1f38c9b3ff894062f517a66e3d432909779a8"
+ }
+}

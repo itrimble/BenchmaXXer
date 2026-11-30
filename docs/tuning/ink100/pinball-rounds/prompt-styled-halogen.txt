@@ -1,0 +1,30 @@
+You are an expert game developer. Design and build an original neon sci-fi pinball table: your own name, story and layout, not a copy of any existing pinball game or of its art, characters, ranks or title. Dark space background with glowing neon accents (orange, yellow, cyan, purple, magenta).
+
+VISUAL STYLE BRIEF (use it for colours, glow, materials and mood; the table's name, layout, features and rules must still be your own):
+A neon-drenched retro-futurist sci‑fi aesthetic. The palette centres on deep cosmic purples (#2a0a3a, #1a0526) and near‑black voids (#0a0410), punctuated by electric magenta (#ff2bd6), hot cyan (#00e5ff), amber bulbs (#ffb300) and crimson accents (#ff2a2a). Lighting is high‑contrast glow: neon rings, backlit ramps and point bulbs bloom with soft halos, casting coloured rim‑light across surrounding surfaces. Materials mix polished chrome and brushed‑metal rails with translucent plastic ramps, domes and bumpers that transmit internal light, plus glossy enamel‑like panels and reflective trim. The background is a star‑speckled nebula void fading to black at the edges, producing a deep‑space atmosphere. Overall mood is energetic, glossy and otherworldly—arcade neon‑noir with a synthwave, space‑opera feel, saturated and luminous against darkness.
+
+Produce these sections, clearly labeled, in this order:
+
+PLAYFIELD DATA (JSON)
+Every major element with normalized 0-1 x/y coordinates, its type (bumper, ramp, lane, target, spinner, slingshot, flipper, plunger lane, and so on) and colour/glow notes. Include at least: a curved ramp, a cluster of pop bumpers, a central feature that drives progression, a row of rollover lanes with arrow inserts, two flippers and two slingshots.
+
+GAME DESIGN
+- A progression ladder of your own invention, advanced through the central feature.
+- Scoring for each element.
+- Two or three missions or modes.
+- A multiball trigger, and the win and loss conditions.
+
+IMPLEMENTATION CODE
+One complete, self-contained index.html (HTML + Canvas + vanilla JavaScript, no libraries, images, fonts or network requests) that uses the playfield data above. It must include:
+- A ball with gravity and sub-stepped collision against circles and line segments, with restitution.
+- Flippers on Z / Left Arrow and / / Right Arrow.
+- A plunger on Space (hold to charge, release to launch). The launched ball must be able to reach the playfield.
+- At least three interactive scoring elements from your playfield.
+- Score, ball count and the current mission on screen.
+- Game over, and restart on Enter.
+Comment the major sections.
+
+ASSETS AND NEXT STEPS
+The sprites and sounds still needed, and how to improve the physics later.
+
+Prioritise something that runs and feels like pinball over visual detail.

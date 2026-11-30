@@ -1,0 +1,162 @@
+[
+ {
+  "name": "00-tidepool",
+  "url": "http://127.0.0.1:8793/00-tidepool/index.html",
+  "errors": [],
+  "title": "Tide Pool Simulation",
+  "visible": 21,
+  "canvases": 2,
+  "painted": 349,
+  "text": "🌊 Tide Pool\nAlgae growth\n1.0×\nPopulation limit\n60\n Reset Pool\nLive Population\nCrabs: 7\nSnails: 7\nFish: 8\nAlgae patches:"
+ },
+ {
+  "name": "01-focus-timer",
+  "url": "http://127.0.0.1:8793/01-focus-timer/index.html",
+  "errors": [],
+  "title": "Focus Timer",
+  "visible": 16,
+  "canvases": 0,
+  "painted": 0,
+  "text": "🍅 Focus Timer\nFOCUS\n25:00\nStart\nReset\nFinished cycles today: 0\nAdd\nNo tasks yet."
+ },
+ {
+  "name": "02-orbit-sandbox",
+  "url": "http://127.0.0.1:8793/02-orbit-sandbox/index.html",
+  "errors": [],
+  "title": "Gravity Sandbox",
+  "visible": 5,
+  "canvases": 1,
+  "painted": 10554,
+  "text": "Pause\nReset\nClick & drag anywhere, then release to launch a planet"
+ },
+ {
+  "name": "03-markdown-notes",
+  "url": "http://127.0.0.1:8793/03-markdown-notes/index.html",
+  "errors": [],
+  "title": "Notes",
+  "visible": 7,
+  "canvases": 0,
+  "painted": 0,
+  "text": "✎ Notes\n+ New Note\nSelect a note or create a new one."
+ },
+ {
+  "name": "04-maze-lab",
+  "url": "http://127.0.0.1:8793/04-maze-lab/index.html",
+  "errors": [],
+  "title": "Maze Generator & Solver Visualiser",
+  "visible": 21,
+  "canvases": 1,
+  "painted": 3410,
+  "text": "Maze Generator & Solver\nRecursive backtracker · A* pathfinding\nGRID SIZE\n15 × 15\n25 × 25\n40 × 40\n60 × 60\nSPEED\nGenerate\n"
+ },
+ {
+  "name": "05-unit-converter",
+  "url": "http://127.0.0.1:8793/05-unit-converter/index.html",
+  "errors": [],
+  "title": "Unit Converter",
+  "visible": 34,
+  "canvases": 0,
+  "painted": 0,
+  "text": "Unit Converter\n\nLength · Mass · Temperature · Volume · Speed\n\nLength\nMass\nTemperature\nVolume\nSpeed\nVALUE\nFROM\nmillimeter"
+ },
+ {
+  "name": "06-fireworks",
+  "url": "http://127.0.0.1:8793/06-fireworks/index.html",
+  "errors": [],
+  "title": "Fireworks",
+  "visible": 3,
+  "canvases": 1,
+  "painted": 22,
+  "text": "Sound: On\nClick anywhere to launch a firework"
+ },
+ {
+  "name": "07-habit-grid",
+  "url": "http://127.0.0.1:8793/07-habit-grid/index.html",
+  "errors": [],
+  "title": "Habit Tracker",
+  "visible": 14,
+  "canvases": 0,
+  "painted": 0,
+  "text": "Habit Tracker\nBuild streaks, one day at a time.\n‹\nNovember 2026\n›\nToday\nAdd Habit\nNo habits yet. Add your first one abov"
+ },
+ {
+  "name": "08-rocket-lander",
+  "url": "http://127.0.0.1:8793/08-rocket-lander/index.html",
+  "errors": [],
+  "title": "Hillside Rocket Lander",
+  "visible": 8,
+  "canvases": 1,
+  "painted": 10451,
+  "text": "FUEL  ██████████ 100%\nSPEED 398 px/s   VERT 398\nPAD   293px away\nSCORE 0\nCRASHED\n\nYou hit the hills — aim for the flat p"
+ },
+ {
+  "name": "09-kanban",
+  "url": "http://127.0.0.1:8793/09-kanban/index.html",
+  "errors": [],
+  "title": "Kanban Board",
+  "visible": 26,
+  "canvases": 0,
+  "painted": 0,
+  "text": "Kanban Board\nTo do0\n+ Add\nDoing0\n+ Add\nDone0\n+ Add"
+ },
+ {
+  "name": "10-sort-visualiser",
+  "url": "http://127.0.0.1:8793/10-sort-visualiser/index.html",
+  "errors": [],
+  "title": "Sorting Visualiser",
+  "visible": 65,
+  "canvases": 0,
+  "painted": 0,
+  "text": "Sorting Visualiser\nBubble • Insertion • Merge • Quick\nARRAY SIZE: 40\nSPEED: MEDIUM\n0\nCOMPARISONS\n0\nSWAPS\nBubble Sort\nIns"
+ },
+ {
+  "name": "11-typing-trainer",
+  "url": "http://127.0.0.1:8793/11-typing-trainer/index.html",
+  "errors": [],
+  "title": "Typing Trainer",
+  "visible": 150,
+  "canvases": 0,
+  "painted": 0,
+  "text": "⌨ Typing Trainer\nTechnology advances at a dizzying pace, but the fundamentals of patience, practice, and curiosity remai"
+ },
+ {
+  "name": "12-pixel-editor",
+  "url": "http://127.0.0.1:8793/12-pixel-editor/index.html",
+  "errors": [],
+  "title": "Pixel Art Editor",
+  "visible": 53,
+  "canvases": 1,
+  "painted": 0,
+  "text": "PIXEL ART EDITOR\nPencil\nFill\nEraser\nUndo\nClear\nExport PNG\nCustom:\nAdd\nClick/drag to paint.\nRight-click erases.\nCtrl+Z un"
+ },
+ {
+  "name": "13-ore-drone",
+  "url": "http://127.0.0.1:8793/13-ore-drone/index.html",
+  "errors": [],
+  "title": "Asteroid Ore Drone",
+  "visible": 10,
+  "canvases": 1,
+  "painted": 609,
+  "text": "SCORE: 7\nORE: 0\nBATTERY\nWASD / ARROWS to fly — recharge at the base (green zone)"
+ },
+ {
+  "name": "14-expense-splitter",
+  "url": "http://127.0.0.1:8793/14-expense-splitter/index.html",
+  "errors": [],
+  "title": "Expense Splitter",
+  "visible": 36,
+  "canvases": 0,
+  "painted": 0,
+  "text": "PEOPLE\nAdd\nNo people yet.\nADD EXPENSE\nDescription\nAmount ($)\nPaid by\nAdd people first\nSplit between\nNo people yet.\nAdd E"
+ },
+ {
+  "name": "15-weather-board",
+  "url": "http://127.0.0.1:8793/15-weather-board/index.html",
+  "errors": [],
+  "title": "Skyline Weather Dashboard",
+  "visible": 122,
+  "canvases": 0,
+  "painted": 0,
+  "text": "🌤 Skyline Weather\nTokyo\nNew York\nLondon\nSydney\nDubai\nReykjavik\nSingapore\nCairo\n🌧️\n21°C\nTokyo · Rain\nH: 21°   L: 12°\nUp"
+ }
+]

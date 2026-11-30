@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="570" viewBox="0 0 1100 570">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1b2430"/>
+  </marker>
+</defs>
+<style>
+  text { font-family: Helvetica, Arial, sans-serif; fill: #1b2430; }
+  .title { font-size: 20px; font-weight: 700; }
+  .sub { font-size: 13px; fill: #3e4c60; }
+  .h { font-size: 15px; font-weight: 700; }
+  .p { font-size: 13px; fill: #243044; }
+  .s { font-size: 12px; fill: #243044; }
+  .muted { font-size: 12px; fill: #526173; }
+</style>
+<rect width="100%" height="100%" fill="#f6f3ec"/>
+<text class="title" x="36" y="36">setup-fleet.sh up, in the order the script runs</text><text class="sub" x="36" y="58">From guide/setup-fleet.sh, the up branch, read for this edition. engines is not in this list.</text><rect x="36" y="84" width="1028" height="34" rx="8" fill="#fff" stroke="#1b2430" stroke-width="1.5"/><text class="p" x="52" y="106">1  up-plan.sh prints the plan and asks once</text><rect x="36" y="126" width="1028" height="34" rx="8" fill="#fff" stroke="#1b2430" stroke-width="1.5"/><text class="p" x="52" y="148">2  update (on an M5, with the ROCm package list)</text><rect x="36" y="168" width="1028" height="34" rx="8" fill="#fff" stroke="#1b2430" stroke-width="1.5"/><text class="p" x="52" y="190">3  base, then agents, then shell</text><rect x="36" y="210" width="1028" height="34" rx="8" fill="#fff" stroke="#1b2430" stroke-width="1.5"/><text class="p" x="52" y="232">4  ssh-server, then ssh-prepare</text><rect x="36" y="252" width="1028" height="34" rx="8" fill="#fff" stroke="#1b2430" stroke-width="1.5"/><text class="p" x="52" y="274">5  On an M5: memory ceiling, distro ROCm, user ROCm 10.2, runtimes</text><rect x="36" y="294" width="1028" height="34" rx="8" fill="#fff" stroke="#1b2430" stroke-width="1.5"/><text class="p" x="52" y="316">6  remotion, on every machine</text><rect x="36" y="336" width="1028" height="34" rx="8" fill="#fff" stroke="#1b2430" stroke-width="1.5"/><text class="p" x="52" y="358">7  TPM unlock when the disk is LUKS and a TPM 2 is present</text><rect x="36" y="378" width="1028" height="34" rx="8" fill="#fff" stroke="#1b2430" stroke-width="1.5"/><text class="p" x="52" y="400">8  headless, then remote desktop, then NAS mount</text><rect x="36" y="420" width="1028" height="34" rx="8" fill="#fff" stroke="#1b2430" stroke-width="1.5"/><text class="p" x="52" y="442">9  LUKS header backup when the root is encrypted</text><rect x="36" y="462" width="1028" height="34" rx="8" fill="#fff" stroke="#1b2430" stroke-width="1.5"/><text class="p" x="52" y="484">10 If boot settings are not active: preboot check, then ask before reboot</text><rect x="36" y="504" width="1028" height="34" rx="8" fill="#fff" stroke="#1b2430" stroke-width="1.5"/><text class="p" x="52" y="526">11 Otherwise validate: GPU test, checks, models-test if GGUF files exist, remotion-test</text>
+</svg>

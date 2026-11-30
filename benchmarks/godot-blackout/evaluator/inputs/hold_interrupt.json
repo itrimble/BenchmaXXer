@@ -1,0 +1,59 @@
+{
+ "seed": 7,
+ "actions": [
+  {
+   "do": "teleport",
+   "to": "breaker"
+  },
+  {
+   "do": "interact",
+   "target": "breaker",
+   "hold_s": 1.5,
+   "hits": [
+    {
+     "at_s": 0.8,
+     "by": "d2"
+    }
+   ]
+  },
+  {
+   "do": "pulse"
+  },
+  {
+   "do": "interact",
+   "target": "breaker",
+   "hold_s": 1.0
+  },
+  {
+   "do": "pulse"
+  },
+  {
+   "do": "interact",
+   "target": "breaker",
+   "hold_s": 1.5
+  },
+  {
+   "do": "hurt",
+   "by": "d3"
+  },
+  {
+   "do": "wait",
+   "s": 0.7
+  },
+  {
+   "do": "hurt",
+   "by": "d3"
+  },
+  {
+   "do": "pulse"
+  },
+  {
+   "do": "wait",
+   "s": 1.5
+  },
+  {
+   "do": "hurt",
+   "by": "d1"
+  }
+ ]
+}

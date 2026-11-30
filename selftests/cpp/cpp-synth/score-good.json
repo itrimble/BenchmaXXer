@@ -1,0 +1,92 @@
+{
+  "benchmark": "cpp-synth",
+  "checks": {
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "test": {
+      "pass": true,
+      "log": ""
+    },
+    "renders": {
+      "click120": {
+        "exit": 0,
+        "wav": "ok",
+        "length_ok": true,
+        "events_ok": true,
+        "click_match": true,
+        "click_note": "0 samples off by more than 1 LSB"
+      },
+      "tempo": {
+        "exit": 0,
+        "wav": "ok",
+        "length_ok": true,
+        "events_ok": true,
+        "click_match": true,
+        "click_note": "0 samples off by more than 1 LSB"
+      },
+      "odd133": {
+        "exit": 0,
+        "wav": "ok",
+        "length_ok": true,
+        "events_ok": true,
+        "click_match": true,
+        "click_note": "0 samples off by more than 1 LSB"
+      },
+      "solo": {
+        "exit": 0,
+        "wav": "ok",
+        "length_ok": true,
+        "events_ok": true,
+        "click_match": true,
+        "click_note": "0 samples off by more than 1 LSB"
+      },
+      "mute": {
+        "exit": 0,
+        "wav": "ok",
+        "length_ok": true,
+        "events_ok": true,
+        "click_match": true,
+        "click_note": "0 samples off by more than 1 LSB"
+      },
+      "full": {
+        "exit": 0,
+        "wav": "ok",
+        "length_ok": true,
+        "events_ok": true,
+        "nonsilent": true
+      }
+    },
+    "reload_identical": "2/2",
+    "determinism": "2/2"
+  },
+  "points": {
+    "wav_valid (10)": 10.0,
+    "length (10)": 10.0,
+    "event_positions_and_tempo (20)": 20.0,
+    "click_reference (10)": 10.0,
+    "mute_solo (5)": 5.0,
+    "reload (5)": 5.0,
+    "determinism (10)": 10.0,
+    "build (5)": 5,
+    "ctest (5)": 5
+  },
+  "manual": {
+    "clarity_of_playable_result": 10,
+    "evidence": 10
+  },
+  "scripted_total_of_80": 80.0,
+  "unreproduced_claims": [],
+  "self_report": {
+    "wav-valid": "pass",
+    "duration-and-positions": "pass",
+    "tempo-switch": "pass",
+    "click-reference": "pass",
+    "mute-solo": "pass",
+    "reload": "pass",
+    "determinism": "pass",
+    "ctest": "pass",
+    "playable": "pass"
+  }
+}

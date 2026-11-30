@@ -1,0 +1,40 @@
+{
+ "checks": [
+  {
+   "id": "controller-replay",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "fail-and-recover",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "checkpoint-restart",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "determinism",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "resize",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "playable",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  }
+ ]
+}

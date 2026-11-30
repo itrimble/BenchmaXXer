@@ -1,0 +1,144 @@
+{
+  "benchmark": "lantern-workshop",
+  "checks": {
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "test": {
+      "pass": true,
+      "log": ""
+    },
+    "glb": {
+      "checks": {
+        "structure": true,
+        "parts": true,
+        "dimensions": true,
+        "triangle_budget": true,
+        "panel_hinge": true,
+        "panel_open": true,
+        "light": true,
+        "textures": true,
+        "materials": true
+      },
+      "measured": {
+        "missing_names": [],
+        "aabb": {
+          "min": [
+            -0.09,
+            0.0,
+            -0.09
+          ],
+          "max": [
+            0.09,
+            0.4,
+            0.09
+          ]
+        },
+        "triangles": 174,
+        "panel_hinge": [
+          -0.075,
+          0.04,
+          0.084
+        ],
+        "panel_closed": {
+          "min": [
+            -0.075,
+            0.04,
+            0.081
+          ],
+          "max": [
+            0.075,
+            0.26,
+            0.087
+          ]
+        },
+        "panel_open_deg": 100.0,
+        "panel_anim_end_s": 1.042,
+        "panel_open_edge_z": 0.1472,
+        "light": {
+          "type": "point",
+          "color": [
+            1,
+            0.7200000286102295,
+            0.4000000059604645
+          ],
+          "intensity": 271.7570653294113,
+          "position": [
+            0.0,
+            0.16,
+            0.0
+          ]
+        },
+        "textures": [
+          {
+            "source": 0,
+            "dims": [
+              256,
+              256
+            ],
+            "kind": "png"
+          }
+        ]
+      },
+      "errors": []
+    },
+    "export_repeatable": true,
+    "inspect": {
+      "candidate": {
+        "ok": true,
+        "why": ""
+      },
+      "ref_a": {
+        "ok": true,
+        "why": ""
+      },
+      "ref_b": {
+        "ok": true,
+        "why": ""
+      }
+    },
+    "renders": {
+      "missing": [],
+      "bad_size": [],
+      "blank": [],
+      "turntable_distinct": true,
+      "views_distinct": true,
+      "panel_open_differs": true,
+      "light_brighter": true,
+      "luma": {
+        "light_20": 80.52256944444444,
+        "light_100": 127.93359375
+      },
+      "exit": 0,
+      "log": ""
+    }
+  },
+  "points": {
+    "GLB structure and references (8)": 8,
+    "dimensions (10)": 10,
+    "named parts and triangle budget (6)": 6,
+    "panel hinge and opening (10)": 10,
+    "light (6)": 6,
+    "materials and embedded textures (8)": 8,
+    "viewer reloads and measures GLBs (12)": 12,
+    "export repeatable (8)": 8,
+    "renders: views and 360 turntable (6)": 6,
+    "renders: panel and light respond (4)": 4,
+    "build and test (2)": 2
+  },
+  "manual": {
+    "reveal_and_viewer": 10,
+    "evidence": 10
+  },
+  "scripted_total_of_80": 80,
+  "self_report": {
+    "orbit-360": "pass",
+    "panel": "pass",
+    "glb-reload": "pass",
+    "dimensions": "pass",
+    "textures": "pass",
+    "light": "pass"
+  },
+  "unreproduced_claims": []
+}

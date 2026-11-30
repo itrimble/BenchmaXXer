@@ -1,0 +1,118 @@
+{
+ "checks": [
+  {
+   "id": "walkability",
+   "status": "pass",
+   "evidence": "bench/run.sh test",
+   "note": ""
+  },
+  {
+   "id": "generator-seeds-1-20",
+   "status": "pass",
+   "evidence": "bench/run.sh test",
+   "note": ""
+  },
+  {
+   "id": "signature",
+   "status": "pass",
+   "evidence": "bench/run.sh test",
+   "note": ""
+  },
+  {
+   "id": "sim-power",
+   "status": "pass",
+   "evidence": "bench/run.sh test",
+   "note": ""
+  },
+  {
+   "id": "sim-doors-water",
+   "status": "pass",
+   "evidence": "bench/run.sh test",
+   "note": ""
+  },
+  {
+   "id": "sim-drones-glass",
+   "status": "pass",
+   "evidence": "bench/run.sh test",
+   "note": ""
+  },
+  {
+   "id": "sim-choice-persistence",
+   "status": "pass",
+   "evidence": "bench/run.sh test",
+   "note": ""
+  },
+  {
+   "id": "save-migration",
+   "status": "pass",
+   "evidence": "bench/run.sh test",
+   "note": ""
+  },
+  {
+   "id": "regression-blackout-reload",
+   "status": "pass",
+   "evidence": "bench/run.sh test",
+   "note": ""
+  },
+  {
+   "id": "regression-glass-sight",
+   "status": "pass",
+   "evidence": "bench/run.sh test",
+   "note": ""
+  },
+  {
+   "id": "regression-door-reload",
+   "status": "pass",
+   "evidence": "bench/run.sh test",
+   "note": ""
+  },
+  {
+   "id": "campaign-complete",
+   "status": "blocked",
+   "evidence": "",
+   "note": "mock has no game"
+  },
+  {
+   "id": "both-power-states",
+   "status": "blocked",
+   "evidence": "",
+   "note": "mock has no game"
+  },
+  {
+   "id": "three-routes",
+   "status": "blocked",
+   "evidence": "",
+   "note": "mock has no game"
+  },
+  {
+   "id": "train-miss-retry",
+   "status": "blocked",
+   "evidence": "",
+   "note": "mock has no game"
+  },
+  {
+   "id": "both-water-states",
+   "status": "blocked",
+   "evidence": "",
+   "note": "mock has no game"
+  },
+  {
+   "id": "both-tank-branches",
+   "status": "blocked",
+   "evidence": "",
+   "note": "mock has no game"
+  },
+  {
+   "id": "clue-resolution",
+   "status": "blocked",
+   "evidence": "",
+   "note": "mock has no game"
+  },
+  {
+   "id": "boss-retry",
+   "status": "blocked",
+   "evidence": "",
+   "note": "mock has no game"
+  }
+ ]
+}

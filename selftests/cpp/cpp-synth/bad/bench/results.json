@@ -1,0 +1,58 @@
+{
+ "checks": [
+  {
+   "id": "wav-valid",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "duration-and-positions",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "tempo-switch",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "click-reference",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "mute-solo",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "reload",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "determinism",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "ctest",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "playable",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  }
+ ]
+}

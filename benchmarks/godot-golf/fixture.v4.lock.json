@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "benchmark": "godot-golf",
+  "prompt_version": 4,
+  "generated_at": "2026-11-28T03:18:51+00:00",
+  "generator": "fetched from Poly Haven (API, md5 + size checked) and ambientCG (1K-JPG zips, size checked, zip sha256 recorded); plants' colour maps given their Poly Haven alpha masks; see SOURCES.json",
+  "data_name": "godot-golf-v4",
+  "dest": "fixture",
+  "hash_order": "posix-path",
+  "tree_sha256": "55e2ff414a49678a4d94f7a61de14b8d57bf238ef3ccbe16b3da6ec5d6c36dd4",
+  "file_count": 38,
+  "total_bytes": 30420904,
+  "files": {
+    "README.md": {
+      "sha256": "d277ea18074ab9a1def4c44309937f7e8f148b7d6279c683b1d9c40d794d3055",
+      "bytes": 1649
+    },
+    "SOURCES.json": {
+      "sha256": "8d5cb13568d9a010b4fc9ec1f8624ada022df342e0a1828882e1e3be2622ba8e",
+      "bytes": 11824
+    },
+    "plants/grass_medium_01/grass_medium_01.bin": {
+      "sha256": "f4587cabdb96a2e96d8be644923dc954a248edfaaa717a0ff224cacb898bee1f",
+      "bytes": 1006632
+    },
+    "plants/grass_medium_01/grass_medium_01_1k.gltf": {
+      "sha256": "dd0f7da74918a86b78a35dc5de34df6ff5b68e21090719154148f29223a7a482",
+      "bytes": 22582
+    },
+    "plants/grass_medium_01/textures/grass_medium_01_arm_1k.jpg": {
+      "sha256": "9a3a30f72bc02f4398967c5b08f2d20cce30bd423a2613b42a727034296fa3ae",
+      "bytes": 679518
+    },
+    "plants/grass_medium_01/textures/grass_medium_01_diff_alpha_1k.png": {
+      "sha256": "25fec6ff206d97a16c06ddab9572ccd03bd5d89f3b43877cb449f3ed21636b45",
+      "bytes": 742246
+    },
+    "plants/grass_medium_01/textures/grass_medium_01_nor_gl_1k.jpg": {
+      "sha256": "cae298d3d1d7ff7c7e210ad8ac772b96706e356f9315a6b04fde373ce01ccf1e",
+      "bytes": 956166
+    },
+    "plants/shrub_02/shrub_02.bin": {
+      "sha256": "5c1b79da1cfdbac90599542ccd1f75ba433a3a4d356b1ea03655adb39b0e2c96",
+      "bytes": 758692
+    },
+    "plants/shrub_02/shrub_02_1k.gltf": {
+      "sha256": "f3115995f5419be84de5c547eb667b3463da0764baaa4417885fc8b1f81dcdf4",
+      "bytes": 6761
+    },
+    "plants/shrub_02/textures/shrub_02_arm_1k.jpg": {
+      "sha256": "7186bf604d5c02f873aef6de2346cc06b6fa48f47d054edbef36d2c3772c0890",
+      "bytes": 313715
+    },
+    "plants/shrub_02/textures/shrub_02_diff_alpha_1k.png": {
+      "sha256": "caf6687ea8ca6a6d85ad3c8c3a26e8407c888708000baee24eeb215aec528ba0",
+      "bytes": 657463
+    },
+    "plants/shrub_02/textures/shrub_02_nor_gl_1k.jpg": {
+      "sha256": "54c24e433365d5410223b7ebd2b33042b80831f80976e10768114db5ef6911d7",
+      "bytes": 490815
+    },
+    "plants/shrub_03/shrub_03.bin": {
+      "sha256": "bf4df21e6d2a2bc5f00b4c9142f776171fe7da00cf960001825748067af542b6",
+      "bytes": 238684
+    },
+    "plants/shrub_03/shrub_03_1k.gltf": {
+      "sha256": "713051769845a12a2e9f24cd6cf58d5c86bc6b4e0ba21a8cbbd09a38947bccfc",
+      "bytes": 6080
+    },
+    "plants/shrub_03/textures/shrub_03_arm_1k.jpg": {
+      "sha256": "3e2b16812a623037138eedace958210c5f3443a827bbe69663045bba5612f815",
+      "bytes": 396238
+    },
+    "plants/shrub_03/textures/shrub_03_diff_alpha_1k.png": {
+      "sha256": "09b13532c74c80ebda00d6752769f911f21cf0137cda0189963f69bb43bb48fe",
+      "bytes": 915795
+    },
+    "plants/shrub_03/textures/shrub_03_nor_gl_1k.jpg": {
+      "sha256": "ff856bacfce859b8a7555dd9a3b92fbd36b2e775d486be71df485afb4235d6c9",
+      "bytes": 504734
+    },
+    "plants/shrub_04/shrub_04.bin": {
+      "sha256": "cb442c39682e54cc63f912aa78ab17a03566f947a61adbbbaaa6473166744f01",
+      "bytes": 749084
+    },
+    "plants/shrub_04/shrub_04_1k.gltf": {
+      "sha256": "0de5485cad87c9beee4c57bf3704d5105ec9b654c9baad9650d59218c30e7b12",
+      "bytes": 2413
+    },
+    "plants/shrub_04/textures/shrub_04_arm_1k.jpg": {
+      "sha256": "d1085df021928b29b0f38dde7e58e9a2e304c4e8d838e390b37cf57f8aa492e8",
+      "bytes": 332957
+    },
+    "plants/shrub_04/textures/shrub_04_diff_alpha_1k.png": {
+      "sha256": "d09564bfb2890a560d0abbc6790cd021ed664a8cd8b7f0445aa55a845138410e",
+      "bytes": 616154
+    },
+    "plants/shrub_04/textures/shrub_04_nor_gl_1k.jpg": {
+      "sha256": "200d791e0474495bfc876ba1c289dade669c6a5b124647c55bc840a875f6b51c",
+      "bytes": 449241
+    },
+    "sky/kloofendal_43d_clear_1k.hdr": {
+      "sha256": "5077cc68a6fe4d0606099f871a8fe47162dbc48956c7d8d952f43ab40442bb11",
+      "bytes": 1522032
+    },
+    "surfaces/Grass004_rough/Grass004_color_1k.jpg": {
+      "sha256": "9e1c60da44b34a9738b1256ba827541f097dc583521b1d281e61b5f4b4217bc5",
+      "bytes": 1985561
+    },
+    "surfaces/Grass004_rough/Grass004_normal_gl_1k.jpg": {
+      "sha256": "8014a81d896a5c589b60612a769bc39eb1213e48d96f6146f485ea36e9e9610f",
+      "bytes": 2339612
+    },
+    "surfaces/Grass004_rough/Grass004_roughness_1k.jpg": {
+      "sha256": "706580983860f942e141acdd68c4128dd683be50fcc5d85b7c67a9a3a8c7bac0",
+      "bytes": 851664
+    },
+    "surfaces/Grass005_green/Grass005_color_1k.jpg": {
+      "sha256": "5fd8edc1a04e2b9b093229dd0ec41f29668dda9fc698f6610b12cdd83b7690cb",
+      "bytes": 1875015
+    },
+    "surfaces/Grass005_green/Grass005_normal_gl_1k.jpg": {
+      "sha256": "f89e3a1701511d379a9772774ec6b9d7b7ccf3e944fdcc2b98c09dee4cfd804f",
+      "bytes": 2137845
+    },
+    "surfaces/Grass005_green/Grass005_roughness_1k.jpg": {
+      "sha256": "04ca3a66eee6105cac9754ac773ffd4ee63ca2222984554c4c04b0cdca80da26",
+      "bytes": 851896
+    },
+    "surfaces/Grass008_fairway/Grass008_color_1k.jpg": {
+      "sha256": "98e09cd022a0c78f0fdd876519f92fa57ad20bffabbaadbe455fe482a8fffb50",
+      "bytes": 1794028
+    },
+    "surfaces/Grass008_fairway/Grass008_normal_gl_1k.jpg": {
+      "sha256": "29651c402551333d44cb4a394c690a4b017765a057102d2eb22209c9808edfa8",
+      "bytes": 2031145
+    },
+    "surfaces/Grass008_fairway/Grass008_roughness_1k.jpg": {
+      "sha256": "0b62cac2a0f003dc351b502b1762182428af39518c436018c80178a6d12396c1",
+      "bytes": 818600
+    },
+    "surfaces/coast_sand_04/coast_sand_04_color_1k.jpg": {
+      "sha256": "2a016af5b70e86124cbfe044aff71367dac8884ec013f9ffdae1878b329f295c",
+      "bytes": 1036502
+    },
+    "surfaces/coast_sand_04/coast_sand_04_normal_gl_1k.jpg": {
+      "sha256": "df52db3b8a02000ebb411d7dcbee06a005e9f75242eb0e92ee086a29704e2ff8",
+      "bytes": 1307593
+    },
+    "surfaces/coast_sand_04/coast_sand_04_roughness_1k.jpg": {
+      "sha256": "119384bc339dac5721b0893e487f8b3041da706fce5411e25a3eabec72f7e0e3",
+      "bytes": 457392
+    },
+    "surfaces/sand_01/sand_01_color_1k.jpg": {
+      "sha256": "a73b90eaa6d675ef57e7d48a8cf23e1f412e353ab2e29cf73930b8ecd4e76875",
+      "bytes": 485088
+    },
+    "surfaces/sand_01/sand_01_normal_gl_1k.jpg": {
+      "sha256": "73984aecdc35b1ffbc322d64b7f8d8165b06970d11f37dd47010609fcb532704",
+      "bytes": 877821
+    },
+    "surfaces/sand_01/sand_01_roughness_1k.jpg": {
+      "sha256": "ccb179b12c56a9032d60e4f4e2da690b3612a58e1784eb14576372690cdcd1cb",
+      "bytes": 189667
+    }
+  }
+}

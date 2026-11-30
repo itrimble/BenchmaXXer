@@ -1,0 +1,380 @@
+{
+ "n": 16,
+ "plan_cap": 2048,
+ "code_cap": 12000,
+ "temperature": 0.7,
+ "wall_s": 333.5,
+ "total_tokens": 69780,
+ "total_tok_s": 209.2,
+ "code_tokens": 66294,
+ "results": [
+  {
+   "i": 0,
+   "slug": "tidepool",
+   "plan": {
+    "tokens": 430,
+    "finish": "stop",
+    "ttft_s": 0.9,
+    "decode_s": 39.1,
+    "tok_s": 11.0
+   },
+   "code": {
+    "tokens": 5063,
+    "finish": "stop",
+    "ttft_s": 1.16,
+    "decode_s": 292.3,
+    "tok_s": 17.3
+   },
+   "closed_block": true,
+   "html_lines": 374,
+   "start_s": 0.0,
+   "done_s": 333.5,
+   "wall_s": 333.5
+  },
+  {
+   "i": 1,
+   "slug": "focus-timer",
+   "plan": {
+    "tokens": 96,
+    "finish": "stop",
+    "ttft_s": 0.91,
+    "decode_s": 7.0,
+    "tok_s": 13.6
+   },
+   "code": {
+    "tokens": 3496,
+    "finish": "stop",
+    "ttft_s": 0.93,
+    "decode_s": 230.3,
+    "tok_s": 15.2
+   },
+   "closed_block": true,
+   "html_lines": 344,
+   "start_s": 0.0,
+   "done_s": 239.1,
+   "wall_s": 239.1
+  },
+  {
+   "i": 2,
+   "slug": "orbit-sandbox",
+   "plan": {
+    "tokens": 210,
+    "finish": "stop",
+    "ttft_s": 0.79,
+    "decode_s": 17.7,
+    "tok_s": 11.8
+   },
+   "code": {
+    "tokens": 4001,
+    "finish": "stop",
+    "ttft_s": 1.15,
+    "decode_s": 263.4,
+    "tok_s": 15.2
+   },
+   "closed_block": true,
+   "html_lines": 300,
+   "start_s": 0.0,
+   "done_s": 283.1,
+   "wall_s": 283.1
+  },
+  {
+   "i": 3,
+   "slug": "markdown-notes",
+   "plan": {
+    "tokens": 133,
+    "finish": "stop",
+    "ttft_s": 0.91,
+    "decode_s": 10.1,
+    "tok_s": 13.1
+   },
+   "code": {
+    "tokens": 4310,
+    "finish": "stop",
+    "ttft_s": 0.97,
+    "decode_s": 279.9,
+    "tok_s": 15.4
+   },
+   "closed_block": true,
+   "html_lines": 204,
+   "start_s": 0.0,
+   "done_s": 291.9,
+   "wall_s": 291.8
+  },
+  {
+   "i": 4,
+   "slug": "maze-lab",
+   "plan": {
+    "tokens": 467,
+    "finish": "stop",
+    "ttft_s": 1.04,
+    "decode_s": 44.7,
+    "tok_s": 10.4
+   },
+   "code": {
+    "tokens": 4965,
+    "finish": "stop",
+    "ttft_s": 1.03,
+    "decode_s": 285.3,
+    "tok_s": 17.4
+   },
+   "closed_block": true,
+   "html_lines": 366,
+   "start_s": 0.0,
+   "done_s": 332.1,
+   "wall_s": 332.1
+  },
+  {
+   "i": 5,
+   "slug": "unit-converter",
+   "plan": {
+    "tokens": 332,
+    "finish": "stop",
+    "ttft_s": 0.9,
+    "decode_s": 27.9,
+    "tok_s": 11.9
+   },
+   "code": {
+    "tokens": 4558,
+    "finish": "stop",
+    "ttft_s": 0.98,
+    "decode_s": 282.6,
+    "tok_s": 16.1
+   },
+   "closed_block": true,
+   "html_lines": 393,
+   "start_s": 0.0,
+   "done_s": 312.4,
+   "wall_s": 312.4
+  },
+  {
+   "i": 6,
+   "slug": "fireworks",
+   "plan": {
+    "tokens": 41,
+    "finish": "stop",
+    "ttft_s": 0.9,
+    "decode_s": 2.7,
+    "tok_s": 15.0
+   },
+   "code": {
+    "tokens": 2815,
+    "finish": "stop",
+    "ttft_s": 0.87,
+    "decode_s": 192.6,
+    "tok_s": 14.6
+   },
+   "closed_block": true,
+   "html_lines": 223,
+   "start_s": 0.0,
+   "done_s": 197.1,
+   "wall_s": 197.0
+  },
+  {
+   "i": 7,
+   "slug": "habit-grid",
+   "plan": {
+    "tokens": 268,
+    "finish": "stop",
+    "ttft_s": 0.9,
+    "decode_s": 23.5,
+    "tok_s": 11.4
+   },
+   "code": {
+    "tokens": 4144,
+    "finish": "stop",
+    "ttft_s": 1.04,
+    "decode_s": 269.2,
+    "tok_s": 15.4
+   },
+   "closed_block": true,
+   "html_lines": 282,
+   "start_s": 0.0,
+   "done_s": 294.6,
+   "wall_s": 294.6
+  },
+  {
+   "i": 8,
+   "slug": "rocket-lander",
+   "plan": {
+    "tokens": 148,
+    "finish": "stop",
+    "ttft_s": 0.9,
+    "decode_s": 12.9,
+    "tok_s": 11.4
+   },
+   "code": {
+    "tokens": 4965,
+    "finish": "stop",
+    "ttft_s": 0.99,
+    "decode_s": 312.9,
+    "tok_s": 15.9
+   },
+   "closed_block": true,
+   "html_lines": 309,
+   "start_s": 0.0,
+   "done_s": 327.7,
+   "wall_s": 327.6
+  },
+  {
+   "i": 9,
+   "slug": "kanban",
+   "plan": {
+    "tokens": 144,
+    "finish": "stop",
+    "ttft_s": 0.91,
+    "decode_s": 10.7,
+    "tok_s": 13.3
+   },
+   "code": {
+    "tokens": 3022,
+    "finish": "stop",
+    "ttft_s": 0.97,
+    "decode_s": 198.4,
+    "tok_s": 15.2
+   },
+   "closed_block": true,
+   "html_lines": 283,
+   "start_s": 0.0,
+   "done_s": 211.0,
+   "wall_s": 211.0
+  },
+  {
+   "i": 10,
+   "slug": "sort-visualiser",
+   "plan": {
+    "tokens": 430,
+    "finish": "stop",
+    "ttft_s": 1.02,
+    "decode_s": 40.3,
+    "tok_s": 10.7
+   },
+   "code": {
+    "tokens": 3929,
+    "finish": "stop",
+    "ttft_s": 1.03,
+    "decode_s": 251.0,
+    "tok_s": 15.6
+   },
+   "closed_block": true,
+   "html_lines": 319,
+   "start_s": 0.0,
+   "done_s": 293.4,
+   "wall_s": 293.4
+  },
+  {
+   "i": 11,
+   "slug": "typing-trainer",
+   "plan": {
+    "tokens": 243,
+    "finish": "stop",
+    "ttft_s": 0.91,
+    "decode_s": 22.1,
+    "tok_s": 10.9
+   },
+   "code": {
+    "tokens": 3229,
+    "finish": "stop",
+    "ttft_s": 1.2,
+    "decode_s": 227.8,
+    "tok_s": 14.2
+   },
+   "closed_block": true,
+   "html_lines": 264,
+   "start_s": 0.0,
+   "done_s": 252.1,
+   "wall_s": 252.0
+  },
+  {
+   "i": 12,
+   "slug": "pixel-editor",
+   "plan": {
+    "tokens": 132,
+    "finish": "stop",
+    "ttft_s": 0.91,
+    "decode_s": 10.7,
+    "tok_s": 12.2
+   },
+   "code": {
+    "tokens": 3857,
+    "finish": "stop",
+    "ttft_s": 0.97,
+    "decode_s": 258.4,
+    "tok_s": 14.9
+   },
+   "closed_block": true,
+   "html_lines": 297,
+   "start_s": 0.0,
+   "done_s": 271.1,
+   "wall_s": 271.0
+  },
+  {
+   "i": 13,
+   "slug": "ore-drone",
+   "plan": {
+    "tokens": 65,
+    "finish": "stop",
+    "ttft_s": 0.91,
+    "decode_s": 4.3,
+    "tok_s": 14.8
+   },
+   "code": {
+    "tokens": 4913,
+    "finish": "stop",
+    "ttft_s": 0.9,
+    "decode_s": 309.2,
+    "tok_s": 15.9
+   },
+   "closed_block": true,
+   "html_lines": 317,
+   "start_s": 0.0,
+   "done_s": 315.4,
+   "wall_s": 315.4
+  },
+  {
+   "i": 14,
+   "slug": "expense-splitter",
+   "plan": {
+    "tokens": 218,
+    "finish": "stop",
+    "ttft_s": 1.03,
+    "decode_s": 18.6,
+    "tok_s": 11.6
+   },
+   "code": {
+    "tokens": 4412,
+    "finish": "stop",
+    "ttft_s": 1.15,
+    "decode_s": 282.7,
+    "tok_s": 15.6
+   },
+   "closed_block": true,
+   "html_lines": 275,
+   "start_s": 0.0,
+   "done_s": 303.5,
+   "wall_s": 303.5
+  },
+  {
+   "i": 15,
+   "slug": "weather-board",
+   "plan": {
+    "tokens": 129,
+    "finish": "stop",
+    "ttft_s": 1.02,
+    "decode_s": 9.9,
+    "tok_s": 12.9
+   },
+   "code": {
+    "tokens": 4615,
+    "finish": "stop",
+    "ttft_s": 0.97,
+    "decode_s": 297.0,
+    "tok_s": 15.5
+   },
+   "closed_block": true,
+   "html_lines": 235,
+   "start_s": 0.0,
+   "done_s": 309.0,
+   "wall_s": 309.0
+  }
+ ]
+}

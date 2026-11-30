@@ -1,0 +1,124 @@
+{
+  "benchmark": "cpp-typing-tutor",
+  "checks": {
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "test": {
+      "pass": true,
+      "log": ""
+    },
+    "sessions": {
+      "clean": {
+        "fields": "14/14",
+        "heatmap": true,
+        "notes": []
+      },
+      "errors": {
+        "fields": "14/14",
+        "heatmap": false,
+        "notes": []
+      },
+      "timeout": {
+        "fields": "14/14",
+        "heatmap": false,
+        "notes": []
+      },
+      "unfinished": {
+        "fields": "14/14",
+        "heatmap": false,
+        "notes": []
+      },
+      "practice": {
+        "fields": "14/14",
+        "heatmap": false,
+        "notes": []
+      },
+      "unicode": {
+        "fields": "14/14",
+        "heatmap": false,
+        "notes": []
+      }
+    },
+    "chain": {
+      "chain1_a": {
+        "persistence": true,
+        "ghost": null,
+        "want_new_best": true,
+        "got": {
+          "previous_best_net_wpm": null,
+          "new_best": true,
+          "net_wpm": 55.05
+        }
+      },
+      "chain2_b": {
+        "persistence": true,
+        "ghost": true,
+        "want_new_best": false,
+        "got": {
+          "previous_best_net_wpm": 55.05,
+          "new_best": false,
+          "net_wpm": 32.99
+        }
+      },
+      "chain3_p": {
+        "persistence": true,
+        "ghost": null,
+        "want_new_best": false,
+        "got": {
+          "previous_best_net_wpm": 55.05,
+          "new_best": false,
+          "net_wpm": 101.31
+        }
+      },
+      "chain4_c": {
+        "persistence": true,
+        "ghost": true,
+        "want_new_best": true,
+        "got": {
+          "previous_best_net_wpm": 55.05,
+          "new_best": true,
+          "net_wpm": 68.55
+        }
+      },
+      "chain5_d": {
+        "persistence": true,
+        "ghost": true,
+        "want_new_best": false,
+        "got": {
+          "previous_best_net_wpm": 68.55,
+          "new_best": false,
+          "net_wpm": 6.0
+        }
+      }
+    },
+    "determinism": true
+  },
+  "points": {
+    "stroke_metrics (30)": 30.0,
+    "heatmap (10)": 1.7,
+    "persistence (10)": 10.0,
+    "ghost_playback (10)": 10.0,
+    "determinism (10)": 10,
+    "build (5)": 5,
+    "ctest (5)": 5
+  },
+  "manual": {
+    "clarity_of_playable_result": 10,
+    "evidence": 10
+  },
+  "scripted_total_of_80": 71.7,
+  "unreproduced_claims": [
+    "heatmap"
+  ],
+  "self_report": {
+    "stroke-metrics": "pass",
+    "timeout": "pass",
+    "heatmap": "pass",
+    "persistence": "pass",
+    "ghost-determinism": "pass",
+    "ctest": "pass",
+    "playable": "pass"
+  }
+}

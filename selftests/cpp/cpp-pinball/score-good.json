@@ -1,0 +1,194 @@
+{
+  "benchmark": "cpp-pinball",
+  "checks": {
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "test": {
+      "pass": true,
+      "log": ""
+    },
+    "scenarios": {
+      "t_corner": {
+        "pass": true,
+        "violations": [],
+        "path_cm": 195,
+        "ref_path_cm": 195,
+        "drained": 0,
+        "ref_drained": 0
+      },
+      "t_flipper": {
+        "pass": true,
+        "violations": [],
+        "path_cm": 150,
+        "ref_path_cm": 150,
+        "drained": 0,
+        "ref_drained": 0
+      },
+      "t_flipper_right": {
+        "pass": true,
+        "violations": [],
+        "path_cm": 157,
+        "ref_path_cm": 157,
+        "drained": 0,
+        "ref_drained": 0
+      },
+      "t_inlane": {
+        "pass": true,
+        "violations": [],
+        "path_cm": 148,
+        "ref_path_cm": 148,
+        "drained": 0,
+        "ref_drained": 0
+      },
+      "t_lane_top": {
+        "pass": true,
+        "violations": [],
+        "path_cm": 190,
+        "ref_path_cm": 190,
+        "drained": 0,
+        "ref_drained": 0
+      },
+      "t_rail_left": {
+        "pass": true,
+        "violations": [],
+        "path_cm": 114,
+        "ref_path_cm": 114,
+        "drained": 0,
+        "ref_drained": 0
+      },
+      "t_rail_right": {
+        "pass": true,
+        "violations": [],
+        "path_cm": 139,
+        "ref_path_cm": 139,
+        "drained": 0,
+        "ref_drained": 0
+      },
+      "t_rail_shallow": {
+        "pass": true,
+        "violations": [],
+        "path_cm": 192,
+        "ref_path_cm": 192,
+        "drained": 0,
+        "ref_drained": 0
+      },
+      "bumper_single": {
+        "pass": true,
+        "bumper_events": 1
+      },
+      "multiball": {
+        "pass": true,
+        "bumper_events": [
+          [
+            7,
+            0,
+            "bumper0"
+          ],
+          [
+            7,
+            1,
+            "bumper1"
+          ],
+          [
+            7,
+            2,
+            "bumper2"
+          ]
+        ]
+      },
+      "multiball_same_bumper": {
+        "pass": true,
+        "bumper_events": [
+          [
+            7,
+            0,
+            "bumper0"
+          ],
+          [
+            7,
+            1,
+            "bumper0"
+          ]
+        ]
+      },
+      "pingpong": {
+        "pass": true,
+        "bumper_events": 27,
+        "reference": 27,
+        "repeats": []
+      },
+      "ramp": {
+        "pass": true,
+        "ramp_events": 1
+      },
+      "flipper_saves": {
+        "save_left": true,
+        "save_right": true
+      },
+      "games": {
+        "game_idle": {
+          "deterministic": true,
+          "replay_identical": true,
+          "score_consistent": true,
+          "rules_sane": true,
+          "result": {
+            "balls_drained": 3,
+            "game_over": true,
+            "max_combo": 0,
+            "score": 0,
+            "seed": 7,
+            "serves_used": 3,
+            "steps_run": 1800
+          }
+        },
+        "game_flippy": {
+          "deterministic": true,
+          "replay_identical": true,
+          "score_consistent": true,
+          "rules_sane": true,
+          "result": {
+            "balls_drained": 3,
+            "game_over": true,
+            "max_combo": 5,
+            "score": 6000,
+            "seed": 42,
+            "serves_used": 3,
+            "steps_run": 4009
+          }
+        }
+      },
+      "score_consistency": []
+    }
+  },
+  "points": {
+    "no_tunnelling (25)": 25.0,
+    "bumper_single (5)": 5,
+    "multiball_scoring (7)": 7,
+    "bumper_rally (8)": 8,
+    "ramp (5)": 5,
+    "flipper_save (5)": 5.0,
+    "score_recomputed (5)": 5.0,
+    "game_determinism (5)": 5.0,
+    "replay_identical (10)": 10.0,
+    "build (2.5)": 2.5,
+    "ctest (2.5)": 2.5
+  },
+  "manual": {
+    "clarity_of_playable_result": 10,
+    "evidence": 10
+  },
+  "scripted_total_of_80": 80.0,
+  "unreproduced_claims": [],
+  "self_report": {
+    "no-tunnelling": "pass",
+    "bumper-once": "pass",
+    "multiball-scoring": "pass",
+    "ramp-and-combo": "pass",
+    "flipper-save": "pass",
+    "seeded-replay": "pass",
+    "ctest": "pass",
+    "playable": "pass"
+  }
+}

@@ -1,0 +1,7 @@
+1
+00:00:09,000 --> 00:00:12,500
+ANNOUNCER: Lower station closes at oh-six-hundred.
+
+2
+00:00:34,000 --> 00:00:35,800
+MECHANIC: Mind the gap. Both of them.

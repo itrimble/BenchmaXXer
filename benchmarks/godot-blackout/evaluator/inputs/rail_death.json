@@ -1,0 +1,33 @@
+{
+ "seed": 7,
+ "actions": [
+  {
+   "do": "teleport",
+   "to": "platform"
+  },
+  {
+   "do": "wait",
+   "s": 0.4
+  },
+  {
+   "do": "teleport",
+   "to": "rail"
+  },
+  {
+   "do": "teleport",
+   "to": "platform"
+  },
+  {
+   "do": "retry"
+  },
+  {
+   "do": "teleport",
+   "to": "walkway"
+  },
+  {
+   "do": "interact",
+   "target": "breaker",
+   "hold_s": 1.5
+  }
+ ]
+}

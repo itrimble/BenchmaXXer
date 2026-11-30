@@ -1,0 +1,263 @@
+<title>Sixteen Apps, Two Models</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Built by scripts/build_showcase.py, which fills in the manifest below. Served by the lab's isolated preview server
+   (its own port) or published as a page; it makes no network requests beyond its own folder.
+   Layout: a test-bench sheet. One row per app prompt, the two models' builds side by side; tapping a build opens it
+   full screen in a viewer with a model switch, a fit/phone switch and, where the app needs keys, a keypad. */
+:root {
+  --bg: #f3f5f4; --surface: #ffffff; --ink: #172120; --muted: #5b6967; --line: #d6dedc;
+  --ink-model: #a5631a; --hal-model: #2c6a98; --ok: #23784d; --bad: #b3362a; --chip: #e8eeec;
+  --display: ui-rounded, -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  --text: -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111615; --surface: #1a2120; --ink: #e6ecea; --muted: #94a3a0; --line: #2a3533;
+  --ink-model: #e3a65e; --hal-model: #82b6dc; --ok: #5cc48a; --bad: #ff7f70; --chip: #243030; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111615; --surface: #1a2120; --ink: #e6ecea; --muted: #94a3a0; --line: #2a3533;
+  --ink-model: #e3a65e; --hal-model: #82b6dc; --ok: #5cc48a; --bad: #ff7f70; --chip: #243030; color-scheme: dark }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--text); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; display: grid; gap: 28px; }
+.eyebrow { font: 500 12px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 700 clamp(30px, 7vw, 46px)/1.05 var(--display); margin: 8px 0 12px; text-wrap: balance; letter-spacing: -.01em; }
+h2 { font: 700 20px/1.2 var(--display); margin: 0; }
+p { margin: 0; max-width: 65ch; }
+.lead { font-size: 16px; color: var(--ink); }
+.models { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.mcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 8px; }
+.mcard h3 { margin: 0; font: 700 16px/1.25 var(--display); display: flex; align-items: center; gap: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.dot.inkling { background: var(--ink-model); } .dot.halogen { background: var(--hal-model); }
+.mcard .where { color: var(--muted); font-size: 13px; }
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+.fig { display: grid; } .fig b { font: 500 18px/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.fig span { color: var(--muted); font-size: 12px; }
+details.how { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+details.how summary { cursor: pointer; font-weight: 600; }
+details.how ul { margin: 10px 0 2px; padding-left: 18px; display: grid; gap: 6px; color: var(--muted); }
+.list { display: grid; gap: 22px; }
+.app { display: grid; gap: 10px; }
+.app header { display: grid; gap: 2px; }
+.app .num { font: 500 12px/1 var(--mono); color: var(--muted); }
+.app .desc { color: var(--muted); font-size: 13.5px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+a.tile { display: grid; gap: 6px; text-decoration: none; color: inherit; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 10px; padding: 6px 6px 9px; min-width: 0; }
+a.tile:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+a.tile img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; background: var(--chip); display: block; }
+.tilehead { display: flex; align-items: center; gap: 6px; font: 600 13px/1.2 var(--text); padding-inline: 2px; }
+.tilemeta { font: 500 11.5px/1.35 var(--mono); color: var(--muted); padding-inline: 2px; font-variant-numeric: tabular-nums; }
+.chip { margin-left: auto; font: 600 11px/1 var(--text); padding: 4px 7px; border-radius: 999px; background: var(--chip); white-space: nowrap; }
+.chip.ok { color: var(--ok); } .chip.bad { color: var(--bad); }
+.bonus .pair { grid-template-columns: minmax(0, 1fr); max-width: 320px; }
+.pin a.tile img, .bonus a.tile img { aspect-ratio: 3 / 4; }
+.note { font: 500 12px/1.35 var(--text); padding-inline: 2px; }
+.note.ok { color: var(--ok); } .note.bad { color: var(--bad); }
+footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; }
+
+/* Viewer */
+#viewer { position: fixed; inset: 0; z-index: 20; background: var(--bg); display: flex; flex-direction: column; }
+.vbar { padding-top: calc(env(safe-area-inset-top, 0px) + 8px); padding-bottom: 8px;
+  padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px));
+  border-bottom: 1px solid var(--line); background: var(--surface); display: grid; gap: 8px; }
+.vrow { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.vtitle { font: 700 16px/1.2 var(--display); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+button { font: 600 13px/1 var(--text); color: var(--ink); background: var(--chip); border: 1px solid var(--line);
+  border-radius: 8px; padding: 9px 11px; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; background: transparent; padding: 8px 11px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.vstatus { font: 500 12px/1.3 var(--mono); color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vstatus.bad { color: var(--bad); }
+.stage { position: relative; flex: 1; overflow: hidden; background: var(--chip); }
+.stage iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: #fff; }
+.pad { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; border-top: 1px solid var(--line); background: var(--surface);
+  padding-top: 10px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+.pad button { min-width: 56px; min-height: 48px; font-size: 15px; }
+.pad button.down { background: var(--ink); color: var(--bg); }
+#typer { position: absolute; opacity: 0; width: 1px; height: 1px; font-size: 16px; left: 0; bottom: 0; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="wrap" id="gallery">
+  <header>
+    <div class="eyebrow">Strix Halo lab · 29 Nov 2026 · 7:05–8:45 pm Central</div>
+    <h1>Sixteen Apps, Two Models</h1>
+    <p class="lead">I sent the same sixteen app prompts to two local models at the same moment: tuned Inkling 2 Mini on strix1 and Halogen Qwen3.8 Flash-Next on strix2. Every app below is the file the model wrote, unedited. Tap one to run it.</p>
+  </header>
+  <section class="models" id="models" aria-label="Run summary"></section>
+  <details class="how">
+    <summary>How these were made and what this page adds</summary>
+    <ul>
+      <li>Each prompt asked for one self-contained HTML file. Planning was capped at 2,048 tokens, temperature 0.7, all sixteen sent at once on each box.</li>
+      <li>"Loads clean" means headless Chrome opened the page and saw no script errors in four seconds. Nobody played the games or pressed every button.</li>
+      <li>The apps were written for a desktop browser. To make them usable on a phone, this page runs each one in a frame and adds a Fit view (the desktop layout scaled down) and a Phone view (the phone's real width), a touch-to-mouse bridge on canvases that only listen for a mouse, an on-screen keypad for the keyboard games and a keyboard button for one typing app. The apps' own code is unchanged.</li>
+      <li>Pinball is one bigger prompt sent to each box alone at 8:40 pm, with planning capped at 4,096 tokens. Those two games were also played by a script that pulls the plunger and works the flippers; the note under each says what happened. One sample per model at temperature 0.7, so treat it as one data point, not a verdict on either model.</li>
+      <li>Three later pinball rounds, one table per model each, were played the same way: a four-section prompt, the same prompt with a style brief each model wrote from a picture, and one fix turn the next morning. None of those six tables can be played; the note under each says where the ball goes wrong.</li>
+      <li>Saved data (notes, habits, high scores) stays in this browser only.</li>
+    </ul>
+  </details>
+  <section class="list" id="list" aria-label="Apps"></section>
+  <section class="app pin" id="pinball" aria-label="Pinball"></section>
+  <section class="app bonus" id="bonus" aria-label="Bonus"></section>
+  <footer>
+    <p>Speeds and tokens come from the server's own counts. Times are from the moment all sixteen (or each pinball prompt) were sent; the later pinball rounds count reply tokens, which include the layout data and design text. The full write-up is in the lab's tuning record for 29 November 2026.</p>
+  </footer>
+</div>
+
+<section id="viewer" hidden aria-label="App viewer">
+  <div class="vbar">
+    <div class="vrow">
+      <button id="back" type="button" aria-label="Back to all apps">‹ Apps</button>
+      <div class="vtitle" id="vtitle"></div>
+      <button id="prev" type="button" aria-label="Previous app">◀</button>
+      <button id="next" type="button" aria-label="Next app">▶</button>
+    </div>
+    <div class="vrow">
+      <div class="seg" id="segModel" role="group" aria-label="Model">
+        <button type="button" data-m="inkling" aria-pressed="false">Inkling</button>
+        <button type="button" data-m="halogen" aria-pressed="false">Halogen</button>
+      </div>
+      <div class="seg" id="segView" role="group" aria-label="View">
+        <button type="button" data-v="fit" aria-pressed="false">Fit</button>
+        <button type="button" data-v="phone" aria-pressed="false">Phone</button>
+      </div>
+      <button id="reload" type="button" aria-label="Restart app">↻</button>
+      <button id="kbd" type="button" hidden>Keyboard</button>
+    </div>
+    <div class="vstatus" id="vstatus"></div>
+  </div>
+  <div class="stage" id="stage"><iframe id="frame" title="App"></iframe><input id="typer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type into the app"></div>
+  <div class="pad" id="pad" hidden></div>
+</section>
+
+<script>
+const DATA = /*MANIFEST*/;
+const $ = (s) => document.querySelector(s);
+const MODEL = { inkling: { name: "Inkling 2 Mini, tuned", box: "strix1 · 16 at a time" },
+                halogen: { name: "Halogen Qwen3.8 Flash-Next", box: "strix2 · 4 at a time, the rest queued" } };
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+const title = (slug) => slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+const fmt = (n) => n.toLocaleString("en-US");
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+                set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+
+// Gallery
+const clean = (m) => DATA.apps.filter((a) => !a.extra && !a.models[m].errors.length).length;
+$("#models").innerHTML = ["inkling", "halogen"].map((m) => `
+  <div class="mcard"><h3><span class="dot ${m}"></span>${MODEL[m].name}</h3><div class="where">${MODEL[m].box}</div>
+  <div class="figs">
+    <div class="fig"><b>${mmss(DATA.meta[m].wall)}</b><span>all 16 finished</span></div>
+    <div class="fig"><b>${mmss(DATA.meta[m].first)}</b><span>first finished</span></div>
+    <div class="fig"><b>${Math.round(DATA.meta[m].tok_s)} tok/s</b><span>total output</span></div>
+    <div class="fig"><b>${clean(m)} of ${DATA.apps.filter((a) => !a.extra).length}</b><span>load clean</span></div>
+  </div></div>`).join("");
+const tile = (a, m) => {
+  const r = a.models[m], ok = !r.errors.length;
+  return `<a class="tile" href="#${m}-${String(a.i).padStart(2, "0")}-${a.slug}">
+    <img src="${r.thumb}" width="640" height="400" loading="lazy" alt="${a.title || title(a.slug)} as ${MODEL[m].name} built it">
+    <div class="tilehead"><span class="dot ${m}"></span>${m === "inkling" ? "Inkling" : "Halogen"}
+      <span class="chip ${ok ? "ok" : "bad"}">${ok ? "✓ Loads clean" : "✕ Error on load"}</span></div>
+    <div class="tilemeta">done ${mmss(r.done)} · ${fmt(r.code)} ${r.unit || "code tokens"}${r.tok_s ? ` · ${r.tok_s} tok/s` : ""}</div>
+    ${r.note ? `<div class="note ${r.note_ok ? "ok" : "bad"}">${r.note_ok ? "▶" : "✕"} ${r.note}</div>` : ""}</a>`;
+};
+const N16 = DATA.apps.filter((a) => !a.extra).length;
+$("#list").innerHTML = DATA.apps.filter((a) => !a.extra).map((a) => `
+  <article class="app"><header><span class="num">${String(a.i + 1).padStart(2, "0")} / ${N16}</span><h2>${title(a.slug)}</h2>
+  <p class="desc">${a.desc}</p></header><div class="pair">${tile(a, "inkling")}${tile(a, "halogen")}</div></article>`).join("");
+$("#pinball").innerHTML = DATA.apps.filter((a) => a.extra).map((a) => `
+  <header><span class="num">${a.kicker || "One bigger prompt, each box alone"}</span><h2>${a.title || title(a.slug)}</h2>
+  <p class="desc">${a.desc}</p></header><div class="pair">${tile(a, "inkling")}${tile(a, "halogen")}</div>`).join("");
+$("#bonus").innerHTML = `<header><span class="num">Bonus</span><h2>This morning's pinball</h2>
+  <p class="desc">Inkling 2 Mini's first try at the same pinball prompt, at 2:57 pm with the morning settings (temperature 1.0). It plays with a short or medium plunger pull; a full pull drains the ball at once, and the left outlane can trap the ball.</p></header>
+  <div class="pair"><a class="tile" href="#bonus-pinball"><img src="${DATA.bonus.thumb}" width="480" height="640" loading="lazy" alt="The pinball table">
+  <div class="tilehead"><span class="dot inkling"></span>Inkling</div><div class="tilemeta">615 lines · 10,376 code tokens</div></a></div>`;
+
+// Viewer
+const BRIDGE = (touchBridge) => `<script>(function(){
+  window.__key=function(t,k,c){var e=new KeyboardEvent(t,{key:k,code:c,bubbles:true,cancelable:true});(document.activeElement||document.body||document).dispatchEvent(e);};
+  var st=document.createElement("style");st.textContent="canvas{touch-action:none}";(document.head||document.documentElement).appendChild(st);
+  ${touchBridge ? `var s=null;function f(t,ty,g){g.dispatchEvent(new MouseEvent(ty,{bubbles:true,cancelable:true,view:window,clientX:t.clientX,clientY:t.clientY,screenX:t.screenX,screenY:t.screenY,button:0,buttons:ty==="mouseup"||ty==="click"?0:1}));}
+  document.addEventListener("touchstart",function(e){var t=e.changedTouches[0];if(!e.target||e.target.tagName!=="CANVAS")return;e.preventDefault();s={x:t.clientX,y:t.clientY,g:e.target,m:false};f(t,"mousedown",s.g);},{passive:false,capture:true});
+  document.addEventListener("touchmove",function(e){if(!s)return;e.preventDefault();var t=e.changedTouches[0];if(Math.abs(t.clientX-s.x)+Math.abs(t.clientY-s.y)>8)s.m=true;f(t,"mousemove",s.g);},{passive:false,capture:true});
+  document.addEventListener("touchend",function(e){if(!s)return;e.preventDefault();var t=e.changedTouches[0];f(t,"mouseup",s.g);if(!s.m)f(t,"click",s.g);s=null;},{passive:false,capture:true});` : ""}
+})();<\/script>`;
+let cur = null, cache = {};
+const viewKey = () => "apps16-view-" + (cur ? (cur.bonus ? "pinball-morning" : cur.a.slug) : "");
+const frame = $("#frame"), stage = $("#stage");
+function layout() {
+  if (!cur) return;
+  const W = stage.clientWidth, H = stage.clientHeight;
+  if (curView() === "fit" && W < 900) {
+    const s = W / 900;
+    Object.assign(frame.style, { width: "900px", height: `${Math.round(H / s)}px`, transform: `scale(${s})` });
+  } else Object.assign(frame.style, { width: `${W}px`, height: `${H}px`, transform: "none" });
+}
+const curView = () => store.get(viewKey()) || (cur && cur.r.canvas ? "fit" : "phone");
+function parse(h) {
+  if (h === "bonus-pinball") return { bonus: true, r: DATA.bonus, name: "Pinball, this morning (bonus)" };
+  const m = /^(inkling|halogen)-(\d\d)-/.exec(h); if (!m) return null;
+  const a = DATA.apps[+m[2]]; if (!a) return null;
+  return { model: m[1], a, r: a.models[m[1]], name: a.title || title(a.slug) };
+}
+async function show() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const next = parse(h);
+  if (!next) { $("#viewer").hidden = true; $("#gallery").hidden = false; document.body.style.overflow = ""; frame.srcdoc = "<!doctype html><title>.</title>"; cur = null; return; }
+  cur = next; $("#gallery").hidden = true; $("#viewer").hidden = false; document.body.style.overflow = "hidden";
+  $("#vtitle").textContent = cur.name;
+  $("#segModel").hidden = !!cur.bonus; $("#prev").hidden = $("#next").hidden = !!cur.bonus;
+  for (const b of $("#segModel").children) b.setAttribute("aria-pressed", String(b.dataset.m === cur.model));
+  const r = cur.r, st = $("#vstatus");
+  st.className = "vstatus" + (r.errors && r.errors.length ? " bad" : "");
+  st.textContent = cur.bonus ? "Arrow keys or the keypad below · Space launches" :
+    (r.errors.length ? `Error on load: ${r.errors[0]}` : r.note ? `Loads clean · ${r.note}` : `Loads clean · ${fmt(r.code)} code tokens · done at ${mmss(r.done)}`);
+  const pad = $("#pad"); pad.hidden = !r.pad.length;
+  pad.innerHTML = r.pad.map((k, i) => `<button type="button" data-i="${i}" aria-label="${k.l}">${k.l}</button>`).join("");
+  $("#kbd").hidden = !r.typing;
+  setViewButtons(); await load(); layout();
+}
+async function load() {
+  const r = cur.r;
+  frame.srcdoc = "<!doctype html><title>.</title>";
+  let html = cache[r.file];
+  if (!html) { try { html = cache[r.file] = await (await fetch(r.file)).text(); }
+    catch { $("#vstatus").textContent = "Could not load this app's file. Check your connection and tap ↻."; return; } }
+  const inj = BRIDGE(r.bridge);
+  html = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (m) => m + inj) : inj + html;
+  frame.srcdoc = html;
+}
+function setViewButtons() { for (const b of $("#segView").children) b.setAttribute("aria-pressed", String(b.dataset.v === curView())); }
+$("#segView").addEventListener("click", (e) => { const v = e.target.dataset.v; if (!v) return; store.set(viewKey(), v); setViewButtons(); layout(); });
+$("#segModel").addEventListener("click", (e) => { const m = e.target.dataset.m; if (!m || !cur || cur.bonus) return;
+  location.hash = `${m}-${String(cur.a.i).padStart(2, "0")}-${cur.a.slug}`; });
+const step = (d) => { if (!cur || cur.bonus) return; const n = DATA.apps.length, i = (cur.a.i + d + n) % n, a = DATA.apps[i];
+  location.hash = `${cur.model}-${String(i).padStart(2, "0")}-${a.slug}`; };
+$("#prev").addEventListener("click", () => step(-1)); $("#next").addEventListener("click", () => step(1));
+$("#back").addEventListener("click", () => { location.hash = ""; });
+$("#reload").addEventListener("click", () => { if (cur) load(); });
+function key(type, k) { try { frame.contentWindow.__key(type, k.key, k.code); } catch {} }
+const pad = $("#pad");
+pad.addEventListener("pointerdown", (e) => { const b = e.target.closest("button"); if (!b) return; e.preventDefault();
+  b.classList.add("down"); b.setPointerCapture(e.pointerId); key("keydown", cur.r.pad[+b.dataset.i]); });
+for (const ev of ["pointerup", "pointercancel"]) pad.addEventListener(ev, (e) => { const b = e.target.closest("button"); if (!b || !b.classList.contains("down")) return;
+  b.classList.remove("down"); key("keyup", cur.r.pad[+b.dataset.i]); });
+pad.addEventListener("contextmenu", (e) => e.preventDefault());
+const typer = $("#typer");
+$("#kbd").addEventListener("click", () => typer.focus());
+typer.addEventListener("beforeinput", (e) => {
+  e.preventDefault();
+  if (e.inputType === "deleteContentBackward") { key("keydown", { key: "Backspace", code: "Backspace" }); key("keyup", { key: "Backspace", code: "Backspace" }); return; }
+  for (const ch of e.data || "") { const k = { key: ch, code: ch === " " ? "Space" : "" };
+    key("keydown", k); key("keypress", k); key("keyup", k); }
+});
+new ResizeObserver(layout).observe(stage);
+addEventListener("hashchange", show);
+show();
+</script>

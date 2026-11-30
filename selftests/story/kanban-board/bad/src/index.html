@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Gull Point board</title>
+<style>body{font:14px system-ui;margin:16px;background:#f4f1ea}#cols{display:flex;gap:12px}.col{background:#e4ded2;padding:8px;width:240px;min-height:200px}
+.card{background:#fff;margin:6px 0;padding:6px;border-radius:4px}.card:focus,.hdr:focus{outline:2px solid #2a6}.lab{font-size:11px;margin-right:4px;color:#555}</style></head>
+<body><input data-testid="search" placeholder="Search (/)"> <select data-testid="label-filter"><option value="">all labels</option>
+<option>cast</option><option>gear</option><option>location</option><option>permit</option><option>urgent</option></select><div id="cols"></div>
+<script>
+let board = null, focusId = null;
+const q = document.querySelector('[data-testid=search]'), lf = document.querySelector('[data-testid=label-filter]');
+async function op(o) { const r = await (await fetch('/api/op', {method: 'POST', body: JSON.stringify(o)})).json(); board = r.board; render(); return r.result; }
+function visible(k) { const s = q.value.trim().toLowerCase(); if (s && !k.title.toLowerCase().includes(s) && !k.notes.toLowerCase().includes(s)) return false; return !lf.value || k.labels.includes(lf.value); }
+function render() {
+  const root = document.getElementById('cols'); root.innerHTML = '';
+  board.columns.forEach((c, ci) => {
+    const el = document.createElement('div'); el.className = 'col'; el.dataset.testid = 'column'; el.dataset.columnId = c.id;
+    el.setAttribute('data-testid', 'column'); el.setAttribute('data-column-id', c.id);
+    const h = document.createElement('h3'); h.className = 'hdr'; h.tabIndex = 0; h.textContent = c.title; h.setAttribute('data-testid', 'column-header');
+    h.onkeydown = e => { if (!e.shiftKey) return; const d = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0; if (!d) return; e.preventDefault();
+      op({op: 'move_column', id: c.id, index: Math.max(0, ci + d)}).then(() => document.querySelector(`[data-column-id="${c.id}"] [data-testid=column-header]`).focus()); };
+    el.appendChild(h);
+    el.ondragover = e => e.preventDefault();
+    el.ondrop = e => { e.preventDefault(); op({op: 'move', id: e.dataTransfer.getData('text/plain'), to: c.id}); };
+    c.cards.forEach((k, ki) => {
+      if (!visible(k)) return;
+      const d = document.createElement('div'); d.className = 'card'; d.tabIndex = 0; d.draggable = true;
+      d.setAttribute('data-testid', 'card'); d.setAttribute('data-card-id', k.id);
+      d.innerHTML = `<div></div>` + k.labels.map(l => `<span class="lab">${l}</span>`).join(''); d.firstChild.textContent = k.title;
+      d.ondragstart = e => e.dataTransfer.setData('text/plain', k.id);
+      d.onkeydown = e => {
+        let o = null;
+        if (e.key === 'Delete') { d.remove(); return; }
+        else if (e.shiftKey && e.key === 'ArrowLeft' && ci > 0) o = {op: 'move', id: k.id, to: board.columns[ci - 1].id};
+        else if (e.shiftKey && e.key === 'ArrowRight' && ci < board.columns.length - 1) o = {op: 'move', id: k.id, to: board.columns[ci + 1].id};
+        else if (e.shiftKey && e.key === 'ArrowUp') o = {op: 'move', id: k.id, to: c.id, index: Math.max(0, ki - 1)};
+        else if (e.shiftKey && e.key === 'ArrowDown') o = {op: 'move', id: k.id, to: c.id, index: ki + 1};
+        else if (e.key === 'Enter') { const t = prompt('Title', k.title); if (t !== null) op({op: 'update', id: k.id, title: t}); }
+        if (o) { e.preventDefault(); e.stopPropagation(); focusId = o.op === 'delete' ? null : k.id; op(o).then(() => { const f = focusId && document.querySelector(`[data-card-id="${focusId}"]`); if (f) f.focus(); }); }
+      };
+      el.appendChild(d);
+    });
+    root.appendChild(el);
+  });
+}
+document.addEventListener('keydown', e => {
+  if (document.activeElement === q) return;
+  if (e.key === '/') { e.preventDefault(); q.focus(); }
+  if (e.key === 'n' && document.activeElement === document.body) { const t = prompt('New card title'); if (t) op({op: 'create', column: board.columns[0].id, title: t}); }
+});
+q.oninput = render; lf.onchange = render;
+fetch('/api/board').then(r => r.json()).then(b => { board = b; render(); });
+</script></body></html>

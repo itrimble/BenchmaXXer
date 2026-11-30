@@ -1,0 +1,56 @@
+{
+ "seed": 7,
+ "actions": [
+  {
+   "do": "teleport",
+   "to": "switch_room"
+  },
+  {
+   "do": "teleport",
+   "to": "breaker"
+  },
+  {
+   "do": "pulse"
+  },
+  {
+   "do": "interact",
+   "target": "breaker",
+   "hold_s": 1.5
+  },
+  {
+   "do": "hurt",
+   "by": "d1"
+  },
+  {
+   "do": "wait",
+   "s": 1.6
+  },
+  {
+   "do": "hurt",
+   "by": "d1"
+  },
+  {
+   "do": "hurt",
+   "by": "d2"
+  },
+  {
+   "do": "hurt",
+   "by": "d3"
+  },
+  {
+   "do": "retry"
+  },
+  {
+   "do": "teleport",
+   "to": "rail"
+  },
+  {
+   "do": "teleport",
+   "to": "platform"
+  },
+  {
+   "do": "wait",
+   "s": 0.5
+  }
+ ]
+}

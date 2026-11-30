@@ -1,0 +1,1 @@
+{"checks":[{"id":"power-states","status":"pass"},{"id":"door-interlocks","status":"pass"},{"id":"checkpoint-reload","status":"pass"},{"id":"encounter","status":"pass"},{"id":"deterministic","status":"pass"},{"id":"packaged-build","status":"pass"},{"id":"routes","status":"pass"}]}

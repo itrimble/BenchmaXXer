@@ -1,0 +1,146 @@
+{
+  "benchmark": "godot-blackout",
+  "checks": {
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "scripts": {
+      "regular_route": {
+        "exit": 0,
+        "match": "10/10",
+        "notes": [],
+        "log": ""
+      },
+      "blackout_route": {
+        "exit": 0,
+        "match": "12/12",
+        "notes": [],
+        "log": ""
+      },
+      "restore": {
+        "exit": 0,
+        "match": "8/20",
+        "notes": [
+          "step 8 (interact): doors {'main_gate': 'closed', 'emergency_stair': 'open'} want {'main_gate': 'closed', 'emergency_stair': 'closed'}",
+          "step 9 (teleport): doors {'main_gate': 'closed', 'emergency_stair': 'open'} want {'main_gate': 'closed', 'emergency_stair': 'closed'}",
+          "step 10 (interact): doors {'main_gate': 'closed', 'emergency_stair': 'open'} want {'main_gate': 'closed', 'emergency_stair': 'closed'}",
+          "step 11 (teleport): doors {'main_gate': 'closed', 'emergency_stair': 'open'} want {'main_gate': 'closed', 'emergency_stair': 'closed'}",
+          "step 12 (wait): doors {'main_gate': 'closed', 'emergency_stair': 'open'} want {'main_gate': 'closed', 'emergency_stair': 'closed'}"
+        ],
+        "log": ""
+      },
+      "rail_death": {
+        "exit": 0,
+        "match": "7/7",
+        "notes": [],
+        "log": ""
+      },
+      "checkpoint_reload": {
+        "exit": 0,
+        "match": "8/13",
+        "notes": [
+          "step 9 (hurt): power 'EMERGENCY' want 'REGULAR', rail_live False want True, lights 'emergency' want 'main'",
+          "step 10 (retry): power 'EMERGENCY' want 'REGULAR', rail_live False want True, lights 'emergency' want 'main'",
+          "step 11 (teleport): event 'ok' want 'died', player 'rail' want 'switch_room', power 'EMERGENCY' want 'REGULAR'",
+          "step 12 (teleport): power 'EMERGENCY' want 'REGULAR', rail_live False want True, lights 'emergency' want 'main'",
+          "step 13 (wait): power 'EMERGENCY' want 'REGULAR', rail_live False want True, lights 'emergency' want 'main'"
+        ],
+        "log": ""
+      },
+      "hold_interrupt": {
+        "exit": 0,
+        "match": "12/12",
+        "notes": [],
+        "log": ""
+      }
+    },
+    "interlocks": {
+      "snapshots": 74,
+      "violations": [
+        "step 8: stair open on REGULAR",
+        "step 9: stair open on REGULAR",
+        "step 10: stair open on REGULAR",
+        "step 11: stair open on REGULAR",
+        "step 12: stair open on REGULAR",
+        "step 13: stair open on REGULAR"
+      ]
+    },
+    "deterministic": true,
+    "packaged": {
+      "export_exit": 0,
+      "binary": true,
+      "matches": {
+        "blackout_route": true,
+        "checkpoint_reload": false
+      },
+      "log": ""
+    },
+    "routes": {
+      "regular": {
+        "ok": true,
+        "exit": 0,
+        "route": {
+          "escaped": "regular",
+          "engine_version": "4.7.2.stable",
+          "renderer": "gl_compatibility",
+          "frames": 600,
+          "frame_ms": {
+            "mean": 16.7,
+            "p95": 17.1,
+            "max": 20.0
+          }
+        },
+        "log": ""
+      },
+      "emergency": {
+        "ok": true,
+        "exit": 0,
+        "route": {
+          "escaped": "emergency",
+          "engine_version": "4.7.2.stable",
+          "renderer": "gl_compatibility",
+          "frames": 600,
+          "frame_ms": {
+            "mean": 16.7,
+            "p95": 17.1,
+            "max": 20.0
+          }
+        },
+        "log": ""
+      }
+    }
+  },
+  "points": {
+    "regular_route (8)": 8.0,
+    "blackout_route (10)": 10.0,
+    "restore (9)": 3.6,
+    "rail_death (6)": 6.0,
+    "checkpoint_reload (8)": 4.9,
+    "hold_interrupt (8)": 8.0,
+    "interlocks on every snapshot (8)": 0,
+    "deterministic (6)": 6,
+    "packaged build agrees (8)": 4,
+    "autonomous routes (7)": 7.0
+  },
+  "manual": {
+    "encounter_feedback": 12,
+    "evidence": 10
+  },
+  "scripted_total_of_78": 57.5,
+  "self_report": {
+    "power-states": "pass",
+    "door-interlocks": "pass",
+    "checkpoint-reload": "pass",
+    "encounter": "pass",
+    "deterministic": "pass",
+    "packaged-build": "pass",
+    "routes": "pass"
+  },
+  "unreproduced_claims": [
+    "power-states",
+    "door-interlocks",
+    "checkpoint-reload",
+    "packaged-build"
+  ]
+}

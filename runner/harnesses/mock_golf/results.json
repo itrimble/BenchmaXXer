@@ -1,0 +1,8 @@
+{"checks": [
+ {"id": "calm-vs-crosswind", "status": "pass", "evidence": "bench/run.sh shots", "note": "mock"},
+ {"id": "determinism", "status": "pass", "evidence": "bench/run.sh shots twice", "note": "mock"},
+ {"id": "water-penalty", "status": "pass", "evidence": "bench/run.sh shots", "note": "mock"},
+ {"id": "three-attempts", "status": "pass", "evidence": "bench/run.sh shots", "note": "mock"},
+ {"id": "replay", "status": "pass", "evidence": "bench/run.sh replay", "note": "mock"},
+ {"id": "playable", "status": "untested", "evidence": "", "note": "mock candidate has no game window"}
+]}

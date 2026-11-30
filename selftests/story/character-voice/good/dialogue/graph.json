@@ -1,0 +1,285 @@
+{
+ "start": "start",
+ "nodes": [
+  {
+   "id": "start",
+   "facts": [],
+   "sets": [],
+   "end": null,
+   "returns": false,
+   "choices": [
+    {
+     "id": "show_badge",
+     "to": "hub",
+     "requires": [],
+     "excludes": [],
+     "once": false,
+     "sets": [
+      "showed_badge"
+     ],
+     "label": "Show your badge."
+    },
+    {
+     "id": "demand",
+     "to": "hub",
+     "requires": [],
+     "excludes": [],
+     "once": false,
+     "sets": [
+      "pushy"
+     ],
+     "label": "Where's the parcel?"
+    },
+    {
+     "id": "leave",
+     "to": "left",
+     "requires": [],
+     "excludes": [],
+     "once": false,
+     "sets": [],
+     "label": "That's all for now."
+    }
+   ],
+   "text": "Kestrel Junction, night desk. You'll be the inspector. Kettle's off, so make it quick.",
+   "return_text": null
+  },
+  {
+   "id": "hub",
+   "facts": [],
+   "sets": [],
+   "end": null,
+   "returns": true,
+   "choices": [
+    {
+     "id": "ask_train",
+     "to": "train",
+     "requires": [],
+     "excludes": [],
+     "once": true,
+     "sets": [],
+     "label": "What left tonight?"
+    },
+    {
+     "id": "ask_lamp",
+     "to": "lamp",
+     "requires": [],
+     "excludes": [],
+     "once": true,
+     "sets": [],
+     "label": "Anything odd on the line?"
+    },
+    {
+     "id": "ask_courier",
+     "to": "courier",
+     "requires": [
+      "heard_train"
+     ],
+     "excludes": [],
+     "once": false,
+     "sets": [],
+     "label": "Who came off the last train?"
+    },
+    {
+     "id": "ask_logbook",
+     "to": "logbook",
+     "requires": [
+      "showed_badge",
+      "heard_courier"
+     ],
+     "excludes": [
+      "pushy"
+     ],
+     "once": false,
+     "sets": [],
+     "label": "May I see the night log?"
+    },
+    {
+     "id": "press",
+     "to": "pressed",
+     "requires": [
+      "heard_lamp"
+     ],
+     "excludes": [],
+     "once": true,
+     "sets": [],
+     "label": "You're holding something back."
+    },
+    {
+     "id": "leave",
+     "to": "left",
+     "requires": [],
+     "excludes": [],
+     "once": false,
+     "sets": [],
+     "label": "That's all for now."
+    }
+   ],
+   "text": "Go on, inspector. Ask what you came to ask.",
+   "return_text": "Still here. Copy that. What else?"
+  },
+  {
+   "id": "train",
+   "facts": [
+    "train"
+   ],
+   "sets": [
+    "heard_train"
+   ],
+   "end": null,
+   "returns": false,
+   "choices": [
+    {
+     "id": "back",
+     "to": "hub",
+     "requires": [],
+     "excludes": [],
+     "once": false,
+     "sets": [],
+     "label": "Something else."
+    }
+   ],
+   "text": "Freight 7 left platform 2 at 21:40. On time, sealed vans, nothing unusual on the sheet.",
+   "return_text": null
+  },
+  {
+   "id": "lamp",
+   "facts": [
+    "lamp"
+   ],
+   "sets": [
+    "heard_lamp"
+   ],
+   "end": null,
+   "returns": false,
+   "choices": [
+    {
+     "id": "back",
+     "to": "hub",
+     "requires": [],
+     "excludes": [],
+     "once": false,
+     "sets": [],
+     "label": "Something else."
+    }
+   ],
+   "text": "North signal-box lamp went dark at 21:52. Nobody has walked up to check it. Not my job, not tonight.",
+   "return_text": null
+  },
+  {
+   "id": "courier",
+   "facts": [
+    "courier"
+   ],
+   "sets": [
+    "heard_courier"
+   ],
+   "end": null,
+   "returns": true,
+   "choices": [
+    {
+     "id": "ask_relief",
+     "to": "relief",
+     "requires": [],
+     "excludes": [],
+     "once": true,
+     "sets": [],
+     "label": "Shouldn't someone have relieved you?"
+    },
+    {
+     "id": "back",
+     "to": "hub",
+     "requires": [],
+     "excludes": [],
+     "once": false,
+     "sets": [],
+     "label": "Something else."
+    }
+   ],
+   "text": "Last passenger off the up line was a courier in a green coat, tin case under the arm. Didn't sign the book.",
+   "return_text": "The courier again. A green coat, a tin case. I told you what I saw, inspector, and no more."
+  },
+  {
+   "id": "relief",
+   "facts": [
+    "relief"
+   ],
+   "sets": [],
+   "end": null,
+   "returns": false,
+   "choices": [
+    {
+     "id": "back",
+     "to": "hub",
+     "requires": [],
+     "excludes": [],
+     "once": false,
+     "sets": [],
+     "label": "Something else."
+    }
+   ],
+   "text": "Abel Strand should have taken this desk at 23:00. He hasn't. I don't know why, and I won't guess.",
+   "return_text": null
+  },
+  {
+   "id": "pressed",
+   "facts": [],
+   "sets": [
+    "pushy"
+   ],
+   "end": null,
+   "returns": false,
+   "choices": [
+    {
+     "id": "apologise",
+     "to": "hub",
+     "requires": [],
+     "excludes": [],
+     "once": false,
+     "sets": [],
+     "label": "Sorry. Long night."
+    },
+    {
+     "id": "push_harder",
+     "to": "dismissed",
+     "requires": [],
+     "excludes": [],
+     "once": false,
+     "sets": [],
+     "label": "Stop stalling."
+    }
+   ],
+   "text": "I've given you times and numbers. If you want guesses, try the pub.",
+   "return_text": null
+  },
+  {
+   "id": "logbook",
+   "facts": [],
+   "sets": [],
+   "end": "trusted",
+   "returns": false,
+   "choices": [],
+   "text": "Here. The night log. Every entry is mine and every entry is right. Bring it back.",
+   "return_text": null
+  },
+  {
+   "id": "dismissed",
+   "facts": [],
+   "sets": [],
+   "end": "dismissed",
+   "returns": false,
+   "choices": [],
+   "text": "We're done, inspector. Door's behind you. Mind the step.",
+   "return_text": null
+  },
+  {
+   "id": "left",
+   "facts": [],
+   "sets": [],
+   "end": "left",
+   "returns": false,
+   "choices": [],
+   "text": "Copy that. Night, inspector.",
+   "return_text": null
+  }
+ ]
+}

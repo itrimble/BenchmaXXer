@@ -1,0 +1,77 @@
+{
+  "title": "Lamplight Harbor",
+  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "duration_s": 12.0,
+  "shots": [
+    {
+      "id": "e1",
+      "start_s": 0.0,
+      "end_s": 2.0,
+      "source": "capture_a.mp4",
+      "in_s": 0.0
+    },
+    {
+      "id": "e2",
+      "start_s": 2.0,
+      "end_s": 4.1,
+      "source": "capture_a.mp4",
+      "in_s": 7.5
+    },
+    {
+      "id": "e3",
+      "start_s": 4.1,
+      "end_s": 7.0,
+      "source": "capture_b.mp4",
+      "in_s": 3.3
+    },
+    {
+      "id": "e4",
+      "start_s": 7.0,
+      "end_s": 12.0,
+      "card": "logo",
+      "background": "#141414",
+      "logo_height_px": 420
+    }
+  ],
+  "captions": [
+    {
+      "start_s": 0.2,
+      "end_s": 1.9,
+      "text": "It's 3:00 a.m. — the \"keeper\" isn't home…"
+    },
+    {
+      "start_s": 2.1,
+      "end_s": 4.0,
+      "text": "Café de l'Phare: déjà vu, 100%"
+    },
+    {
+      "start_s": 4.3,
+      "end_s": 6.9,
+      "text": "Back\\slash & brackets [ok] {fine}"
+    },
+    {
+      "start_s": 7.4,
+      "end_s": 12.0,
+      "text": "Wishlist now; it's free!"
+    }
+  ],
+  "voice": [
+    {
+      "file": "vo_3.wav",
+      "at_s": 0.3
+    },
+    {
+      "file": "vo_1.wav",
+      "at_s": 7.5
+    }
+  ],
+  "music": {
+    "file": "music.wav",
+    "in_s": 6.0,
+    "fade_in_s": 0.0,
+    "fade_out_s": 2.0,
+    "duck_db": -10
+  }
+}

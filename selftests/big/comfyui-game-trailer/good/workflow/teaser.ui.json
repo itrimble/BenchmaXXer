@@ -1,0 +1,98 @@
+{
+ "nodes": [
+  {
+   "id": 1,
+   "type": "UNETLoader"
+  },
+  {
+   "id": 2,
+   "type": "CLIPLoader"
+  },
+  {
+   "id": 3,
+   "type": "VAELoader"
+  },
+  {
+   "id": 4,
+   "type": "ModelSamplingAuraFlow"
+  },
+  {
+   "id": 5,
+   "type": "CLIPTextEncode"
+  },
+  {
+   "id": 10,
+   "type": "LoadImage"
+  },
+  {
+   "id": 11,
+   "type": "CLIPTextEncode"
+  },
+  {
+   "id": 12,
+   "type": "VAEEncode"
+  },
+  {
+   "id": 13,
+   "type": "KSampler"
+  },
+  {
+   "id": 14,
+   "type": "VAEDecode"
+  },
+  {
+   "id": 15,
+   "type": "SaveImage"
+  },
+  {
+   "id": 20,
+   "type": "LoadImage"
+  },
+  {
+   "id": 21,
+   "type": "CLIPTextEncode"
+  },
+  {
+   "id": 22,
+   "type": "VAEEncode"
+  },
+  {
+   "id": 23,
+   "type": "KSampler"
+  },
+  {
+   "id": 24,
+   "type": "VAEDecode"
+  },
+  {
+   "id": 25,
+   "type": "SaveImage"
+  },
+  {
+   "id": 30,
+   "type": "LoadImage"
+  },
+  {
+   "id": 31,
+   "type": "CLIPTextEncode"
+  },
+  {
+   "id": 32,
+   "type": "VAEEncode"
+  },
+  {
+   "id": 33,
+   "type": "KSampler"
+  },
+  {
+   "id": 34,
+   "type": "VAEDecode"
+  },
+  {
+   "id": 35,
+   "type": "SaveImage"
+  }
+ ],
+ "links": [],
+ "version": 0.4
+}

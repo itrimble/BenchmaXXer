@@ -1,0 +1,32 @@
+__pycache__/
+*.pyc
+.DS_Store
+.ruv-swarm/
+# Local agent worktrees and browser logs
+.claude/
+.playwright-cli/
+# Generated self-test media (226 MB). Rebuild before running those self-tests:
+#   selftests/media/_fixtures/{ad1,box,subs}: benchmarks/{ad-in-a-minute,two-box-finale,noisy-subtitles}/evaluator/make_fixture.py
+#   (see each evaluator README); selftests/big/last-train-below-trailer/*/out/trailer.mp4: rendered mock candidates, not kept.
+selftests/media/_fixtures/**/*.mp4
+selftests/media/_fixtures/**/*.wav
+# Frozen copies of those generators, staged for the candidate workspace. The
+# SHA256SUMS and JSON stay tracked. Regenerate from the evaluator README.
+benchmarks/ad-in-a-minute/fixture/*.mp4
+benchmarks/ad-in-a-minute/fixture/*.wav
+benchmarks/two-box-finale/fixture/*.mp4
+selftests/big/last-train-below-trailer/*/out/trailer.mp4
+# Benchmark runs (receipts, transcripts, workspace tarballs): local evidence, never committed
+runs/
+
+# Lab data, never committed: artifacts/ holds local model text including reasoning (not for any public page);
+# receipts/ are routing receipts (the public copy lives in aimodels-site, without replies).
+artifacts/
+receipts/
+
+# Remotion post graphics: dependencies and rendered frames stay local
+posts/remotion/node_modules/
+posts/remotion/out/
+
+# Three.js tarball fetched on the host for sandbox/add-three.Containerfile
+sandbox/*.tgz

@@ -1,0 +1,79 @@
+{
+  "benchmark": "kanban-board",
+  "checks": {
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "ops": {
+      "moves": {
+        "results": "8/8",
+        "board_ok": true,
+        "first_differences": []
+      },
+      "crud": {
+        "results": "10/10",
+        "board_ok": true,
+        "first_differences": []
+      },
+      "columns": {
+        "results": "5/5",
+        "board_ok": true,
+        "first_differences": []
+      },
+      "search": {
+        "results": "8/8",
+        "board_ok": true,
+        "first_differences": []
+      },
+      "errors": {
+        "results": "17/17",
+        "board_ok": true,
+        "first_differences": []
+      }
+    },
+    "persistence_across_runs": true,
+    "determinism": true,
+    "ui_phase1_notes": [],
+    "ui_phase2_notes": [],
+    "ui": {
+      "load": true,
+      "drag": true,
+      "keyboard": true,
+      "column": true,
+      "search": true,
+      "reload_page": true,
+      "restart_and_cli": true
+    }
+  },
+  "points": {
+    "op_results (17)": 17.0,
+    "boards_after_ops (8)": 8.0,
+    "errors_change_nothing (5)": 5,
+    "persistence_across_runs (5)": 5,
+    "determinism (5)": 5,
+    "build (5)": 5,
+    "ui_load (3)": 3,
+    "ui_drag (4)": 4,
+    "ui_keyboard (5)": 5,
+    "ui_column (3)": 3,
+    "ui_search (5)": 5,
+    "ui_reload_page (2)": 2,
+    "ui_restart_and_cli (3)": 3
+  },
+  "manual": {
+    "production_task_clarity": 20,
+    "evidence": 10
+  },
+  "scripted_total_of_70": 70.0,
+  "unreproduced_claims": [],
+  "self_report": {
+    "crud": "pass",
+    "move-card": "pass",
+    "reorder-column": "pass",
+    "search-filter": "pass",
+    "reload": "pass",
+    "errors": "pass",
+    "determinism": "pass"
+  }
+}

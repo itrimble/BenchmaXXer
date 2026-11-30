@@ -1,0 +1,1 @@
+{"course": "meadow", "hole": 1, "preset": "calm", "wind": {"speed_mps": 8, "toward_deg": 90}, "swings": [{"mode": "direct", "power": 0.78, "accuracy": -0.4}, {"mode": "direct", "power": 0.2, "accuracy": 0.0}, {"mode": "direct", "power": 0.05, "accuracy": 0.0}]}

@@ -1,0 +1,47 @@
+{
+ "seed": 7,
+ "actions": [
+  {
+   "do": "teleport",
+   "to": "platform"
+  },
+  {
+   "do": "teleport",
+   "to": "walkway"
+  },
+  {
+   "do": "teleport",
+   "to": "emergency_stair"
+  },
+  {
+   "do": "interact",
+   "target": "emergency_stair",
+   "hold_s": 0
+  },
+  {
+   "do": "teleport",
+   "to": "ticket_hall"
+  },
+  {
+   "do": "teleport",
+   "to": "main_gate"
+  },
+  {
+   "do": "interact",
+   "target": "main_gate",
+   "hold_s": 0
+  },
+  {
+   "do": "wait",
+   "s": 0.5
+  },
+  {
+   "do": "teleport",
+   "to": "ticket_hall"
+  },
+  {
+   "do": "wait",
+   "s": 1.0
+  }
+ ]
+}

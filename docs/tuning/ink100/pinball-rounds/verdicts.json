@@ -1,0 +1,64 @@
+{
+ "_how": "playtest.mjs (hold Space 0.9 s, tap Z and / for 20 s, relaunch every 10 taps) and balltrace.mjs / balltrace-hold.mjs (ball position every 100-150 ms after holds of 150, 350, 600 and 1,200 ms), headless Chrome, 29 Nov 2026 about 8:50-9:05 pm Central.",
+ "inkling": {
+  "plays": true,
+  "short": "Inkling's plays",
+  "note": "Plays: a scripted run scored 25,600 and finished a mission before game over",
+  "detail": "Ball leaves the lane and hits bumpers and targets; score 1,700 after the launch, 8,600 with the mission complete, game over at 25,600."
+ },
+ "halogen": {
+  "plays": false,
+  "short": "Halogen's ball never leaves the launch lane",
+  "note": "Ball never leaves the launch lane: the top arch ends inside it",
+  "detail": "The arch's right end (540, 180) sits inside the 530-560 lane. At every pull length the ball rises to y 190, falls back and keeps bouncing inside the lane with ballInPlunger false, so it can't be relaunched and never drains. Score stays 0."
+ },
+ "rounds": {
+  "_how": "smoke.mjs, playtest.mjs and balltrace-any.mjs (holds of 150, 600 and 1,200 ms), headless Chrome; the fix turns also entertrace.mjs and causetrace.mjs (game state after Enter, drains per frame, wall segments). Sections and styled: 29 Nov 21:32-22:45. Fix turns: 30 Nov 08:19-08:35.",
+  "sections": {
+   "inkling": {
+    "run": "sections-inkling-2132",
+    "plays": false,
+    "title": "NEON VOID: STAR DRIFT",
+    "note": "Ball goes straight up the launch lane and back down; never reaches the table",
+    "detail": "At every hold the ball rises in the lane at x 418, falls back down the same lane and drains, costing a ball."
+   },
+   "halogen": {
+    "run": "sections-halogen-2133",
+    "plays": false,
+    "title": "VOID PULSE",
+    "note": "Ball flies off the top of the table: there is no top wall",
+    "detail": "The launch carries the ball out of the lane and up past the top edge, where nothing stops it."
+   }
+  },
+  "styled": {
+   "inkling": {
+    "run": "styled-inkling-2238",
+    "plays": false,
+    "title": "VOIDFORGE // STARFALL",
+    "note": "Ball goes straight up the launch lane and back down; each launch costs a ball",
+    "detail": "Same failure as its sections table."
+   },
+   "halogen": {
+    "run": "styled-halogen-2239",
+    "plays": false,
+    "title": "VOIDRUNNER",
+    "note": "Ball falls out of the bottom of the launch lane; Game Over at 0 within a second",
+    "detail": "The lane has no floor, so the ball drops out before it can be launched; all three balls drain and the counter goes on to -4."
+   }
+  },
+  "fix": {
+   "inkling": {
+    "run": "fix-inkling-0821",
+    "plays": false,
+    "note": "After one fix turn: the ball reaches the top, but the lane is still sealed, so it drops back and drains",
+    "detail": "It removed the lane's top cap and added a deflector, but the lane's left wall still runs the full height (392,24)-(392,776) and the deflector (392,94)-(444,24) joins the two lane walls. Each launch costs a ball; the counter shows BALLS -1 at game over."
+   },
+   "halogen": {
+    "run": "fix-halogen-0819",
+    "plays": false,
+    "note": "After one fix turn: still Game Over at once; the lane floor is drawn but not a wall",
+    "detail": "Its change list says the floor [462,680,490,680] was already in the walls array; it is only in the drawing code. The ball falls through, and drainBall runs four times in one frame (once for the live ball, then three more substeps on the drained one), so 3 balls go at once. The counter now stops at 0."
+   }
+  }
+ }
+}

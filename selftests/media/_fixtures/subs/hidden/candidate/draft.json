@@ -1,0 +1,747 @@
+{
+ "engine": "draft ASR (simulated)",
+ "words": [
+  {
+   "w": "player",
+   "start": 1.27,
+   "end": 1.63,
+   "conf": 0.83,
+   "spk": "spk2"
+  },
+  {
+   "w": "two",
+   "start": 1.65,
+   "end": 1.84,
+   "conf": 0.91,
+   "spk": "spk2"
+  },
+  {
+   "w": "has",
+   "start": 1.86,
+   "end": 2.06,
+   "conf": 0.83,
+   "spk": "spk2"
+  },
+  {
+   "w": "joined",
+   "start": 2.1,
+   "end": 2.46,
+   "conf": 0.92,
+   "spk": "spk2"
+  },
+  {
+   "w": "welcome",
+   "start": 2.46,
+   "end": 2.88,
+   "conf": 0.93,
+   "spk": "spk2"
+  },
+  {
+   "w": "back",
+   "start": 2.9,
+   "end": 3.15,
+   "conf": 0.95,
+   "spk": "spk2"
+  },
+  {
+   "w": "to",
+   "start": 3.2,
+   "end": 3.33,
+   "conf": 0.87,
+   "spk": "spk2"
+  },
+  {
+   "w": "bright",
+   "start": 3.4,
+   "end": 3.77,
+   "conf": 0.33,
+   "spk": "spk2"
+  },
+  {
+   "w": "water",
+   "start": 3.75,
+   "end": 4.05,
+   "conf": 0.44,
+   "spk": "spk2"
+  },
+  {
+   "w": "mirror",
+   "start": 5.46,
+   "end": 5.84,
+   "conf": 0.33,
+   "spk": "spk1"
+  },
+  {
+   "w": "a",
+   "start": 5.88,
+   "end": 5.97,
+   "conf": 0.48,
+   "spk": "spk1"
+  },
+  {
+   "w": "tower",
+   "start": 5.95,
+   "end": 6.27,
+   "conf": 0.96,
+   "spk": "spk1"
+  },
+  {
+   "w": "lights",
+   "start": 6.33,
+   "end": 6.71,
+   "conf": 0.88,
+   "spk": "spk1"
+  },
+  {
+   "w": "are",
+   "start": 6.77,
+   "end": 6.98,
+   "conf": 0.95,
+   "spk": "spk1"
+  },
+  {
+   "w": "flickering",
+   "start": 6.98,
+   "end": 7.6,
+   "conf": 0.86,
+   "spk": "spk1"
+  },
+  {
+   "w": "again",
+   "start": 7.66,
+   "end": 7.98,
+   "conf": 0.95,
+   "spk": "spk1"
+  },
+  {
+   "w": "that",
+   "start": 9.31,
+   "end": 9.61,
+   "conf": 0.99,
+   "spk": "spk0"
+  },
+  {
+   "w": "means",
+   "start": 9.63,
+   "end": 10.0,
+   "conf": 0.89,
+   "spk": "spk0"
+  },
+  {
+   "w": "castrel",
+   "start": 10.06,
+   "end": 10.56,
+   "conf": 0.31,
+   "spk": "spk0"
+  },
+  {
+   "w": "is",
+   "start": 10.57,
+   "end": 10.73,
+   "conf": 0.96,
+   "spk": "spk0"
+  },
+  {
+   "w": "close",
+   "start": 10.79,
+   "end": 11.16,
+   "conf": 0.91,
+   "spk": "spk0"
+  },
+  {
+   "w": "keep",
+   "start": 11.21,
+   "end": 11.51,
+   "conf": 0.88,
+   "spk": "spk0"
+  },
+  {
+   "w": "your",
+   "start": 11.5,
+   "end": 11.8,
+   "conf": 0.85,
+   "spk": "spk0"
+  },
+  {
+   "w": "shield",
+   "start": 11.84,
+   "end": 12.28,
+   "conf": 0.9,
+   "spk": "spk0"
+  },
+  {
+   "w": "up",
+   "start": 12.35,
+   "end": 12.52,
+   "conf": 0.98,
+   "spk": "spk0"
+  },
+  {
+   "w": "shield",
+   "start": 13.78,
+   "end": 14.27,
+   "conf": 0.88,
+   "spk": "spk0"
+  },
+  {
+   "w": "is",
+   "start": 14.33,
+   "end": 14.52,
+   "conf": 0.94,
+   "spk": "spk0"
+  },
+  {
+   "w": "at",
+   "start": 14.59,
+   "end": 14.78,
+   "conf": 0.96,
+   "spk": "spk0"
+  },
+  {
+   "w": "half",
+   "start": 14.76,
+   "end": 15.11,
+   "conf": 0.87,
+   "spk": "spk0"
+  },
+  {
+   "w": "i",
+   "start": 15.19,
+   "end": 15.31,
+   "conf": 0.91,
+   "spk": "spk0"
+  },
+  {
+   "w": "can",
+   "start": 15.29,
+   "end": 15.56,
+   "conf": 0.84,
+   "spk": "spk0"
+  },
+  {
+   "w": "hold",
+   "start": 15.63,
+   "end": 15.97,
+   "conf": 0.92,
+   "spk": "spk0"
+  },
+  {
+   "w": "for",
+   "start": 15.96,
+   "end": 16.23,
+   "conf": 0.83,
+   "spk": "spk0"
+  },
+  {
+   "w": "maybe",
+   "start": 16.28,
+   "end": 16.7,
+   "conf": 0.91,
+   "spk": "spk0"
+  },
+  {
+   "w": "ten",
+   "start": 16.73,
+   "end": 17.0,
+   "conf": 0.9,
+   "spk": "spk0"
+  },
+  {
+   "w": "seconds",
+   "start": 17.0,
+   "end": 17.57,
+   "conf": 0.94,
+   "spk": "spk0"
+  },
+  {
+   "w": "ten",
+   "start": 18.24,
+   "end": 18.46,
+   "conf": 0.9,
+   "spk": "spk0"
+  },
+  {
+   "w": "seconds",
+   "start": 18.47,
+   "end": 18.96,
+   "conf": 0.91,
+   "spk": "spk0"
+  },
+  {
+   "w": "is",
+   "start": 18.99,
+   "end": 19.16,
+   "conf": 0.97,
+   "spk": "spk0"
+  },
+  {
+   "w": "plenty",
+   "start": 19.16,
+   "end": 19.59,
+   "conf": 0.97,
+   "spk": "spk0"
+  },
+  {
+   "w": "follow",
+   "start": 19.62,
+   "end": 20.04,
+   "conf": 0.9,
+   "spk": "spk0"
+  },
+  {
+   "w": "me",
+   "start": 20.06,
+   "end": 20.22,
+   "conf": 0.92,
+   "spk": "spk0"
+  },
+  {
+   "w": "under",
+   "start": 20.26,
+   "end": 20.62,
+   "conf": 0.87,
+   "spk": "spk0"
+  },
+  {
+   "w": "the",
+   "start": 20.66,
+   "end": 20.89,
+   "conf": 0.88,
+   "spk": "spk0"
+  },
+  {
+   "w": "bridge",
+   "start": 20.96,
+   "end": 21.39,
+   "conf": 0.89,
+   "spk": "spk0"
+  },
+  {
+   "w": "bonus",
+   "start": 22.41,
+   "end": 22.73,
+   "conf": 0.84,
+   "spk": "spk2"
+  },
+  {
+   "w": "round",
+   "start": 22.77,
+   "end": 23.1,
+   "conf": 0.84,
+   "spk": "spk2"
+  },
+  {
+   "w": "collect",
+   "start": 23.11,
+   "end": 23.56,
+   "conf": 0.9,
+   "spk": "spk2"
+  },
+  {
+   "w": "the",
+   "start": 23.65,
+   "end": 23.86,
+   "conf": 0.86,
+   "spk": "spk2"
+  },
+  {
+   "w": "golden",
+   "start": 23.83,
+   "end": 24.22,
+   "conf": 0.93,
+   "spk": "spk2"
+  },
+  {
+   "w": "gulls",
+   "start": 24.3,
+   "end": 24.63,
+   "conf": 0.96,
+   "spk": "spk2"
+  },
+  {
+   "w": "i",
+   "start": 25.49,
+   "end": 25.6,
+   "conf": 0.94,
+   "spk": "spk1"
+  },
+  {
+   "w": "count",
+   "start": 25.62,
+   "end": 25.99,
+   "conf": 0.83,
+   "spk": "spk1"
+  },
+  {
+   "w": "three",
+   "start": 26.08,
+   "end": 26.45,
+   "conf": 0.93,
+   "spk": "spk1"
+  },
+  {
+   "w": "gulls",
+   "start": 26.43,
+   "end": 26.8,
+   "conf": 0.99,
+   "spk": "spk1"
+  },
+  {
+   "w": "uh",
+   "start": 26.85,
+   "end": 27.02,
+   "conf": 0.42,
+   "spk": "spk1"
+  },
+  {
+   "w": "on",
+   "start": 27.04,
+   "end": 27.21,
+   "conf": 0.84,
+   "spk": "spk1"
+  },
+  {
+   "w": "the",
+   "start": 27.26,
+   "end": 27.5,
+   "conf": 0.92,
+   "spk": "spk1"
+  },
+  {
+   "w": "lantern",
+   "start": 27.52,
+   "end": 28.02,
+   "conf": 0.96,
+   "spk": "spk1"
+  },
+  {
+   "w": "deck",
+   "start": 28.08,
+   "end": 28.38,
+   "conf": 0.88,
+   "spk": "spk1"
+  },
+  {
+   "w": "i",
+   "start": 29.37,
+   "end": 29.51,
+   "conf": 0.88,
+   "spk": "spk1"
+  },
+  {
+   "w": "have",
+   "start": 29.52,
+   "end": 29.91,
+   "conf": 0.98,
+   "spk": "spk1"
+  },
+  {
+   "w": "two",
+   "start": 29.92,
+   "end": 30.22,
+   "conf": 0.99,
+   "spk": "spk1"
+  },
+  {
+   "w": "of",
+   "start": 30.3,
+   "end": 30.52,
+   "conf": 0.88,
+   "spk": "spk1"
+  },
+  {
+   "w": "them",
+   "start": 30.53,
+   "end": 30.92,
+   "conf": 0.83,
+   "spk": "spk1"
+  },
+  {
+   "w": "grab",
+   "start": 30.98,
+   "end": 31.37,
+   "conf": 0.95,
+   "spk": "spk1"
+  },
+  {
+   "w": "the",
+   "start": 31.36,
+   "end": 31.66,
+   "conf": 0.83,
+   "spk": "spk1"
+  },
+  {
+   "w": "last",
+   "start": 31.7,
+   "end": 32.09,
+   "conf": 0.96,
+   "spk": "spk1"
+  },
+  {
+   "w": "one",
+   "start": 32.1,
+   "end": 32.41,
+   "conf": 0.86,
+   "spk": "spk1"
+  },
+  {
+   "w": "auto",
+   "start": 32.45,
+   "end": 32.84,
+   "conf": 0.39,
+   "spk": "spk1"
+  },
+  {
+   "w": "got",
+   "start": 33.48,
+   "end": 33.78,
+   "conf": 0.99,
+   "spk": "spk1"
+  },
+  {
+   "w": "it",
+   "start": 33.82,
+   "end": 34.04,
+   "conf": 0.96,
+   "spk": "spk1"
+  },
+  {
+   "w": "who",
+   "start": 34.05,
+   "end": 34.35,
+   "conf": 0.83,
+   "spk": "spk1"
+  },
+  {
+   "w": "taught",
+   "start": 34.37,
+   "end": 34.92,
+   "conf": 0.89,
+   "spk": "spk1"
+  },
+  {
+   "w": "you",
+   "start": 34.92,
+   "end": 35.21,
+   "conf": 0.93,
+   "spk": "spk1"
+  },
+  {
+   "w": "to",
+   "start": 35.26,
+   "end": 35.47,
+   "conf": 0.83,
+   "spk": "spk1"
+  },
+  {
+   "w": "fly",
+   "start": 35.55,
+   "end": 35.85,
+   "conf": 0.91,
+   "spk": "spk1"
+  },
+  {
+   "w": "like",
+   "start": 35.82,
+   "end": 36.2,
+   "conf": 0.9,
+   "spk": "spk1"
+  },
+  {
+   "w": "that",
+   "start": 36.23,
+   "end": 36.61,
+   "conf": 0.87,
+   "spk": "spk1"
+  },
+  {
+   "w": "my",
+   "start": 37.33,
+   "end": 37.48,
+   "conf": 0.91,
+   "spk": "spk0"
+  },
+  {
+   "w": "grandmother",
+   "start": 37.49,
+   "end": 38.18,
+   "conf": 0.87,
+   "spk": "spk0"
+  },
+  {
+   "w": "ran",
+   "start": 38.23,
+   "end": 38.44,
+   "conf": 0.95,
+   "spk": "spk0"
+  },
+  {
+   "w": "the",
+   "start": 38.51,
+   "end": 38.72,
+   "conf": 0.94,
+   "spk": "spk0"
+  },
+  {
+   "w": "gull",
+   "start": 38.72,
+   "end": 38.99,
+   "conf": 0.58,
+   "spk": "spk0"
+  },
+  {
+   "w": "wing",
+   "start": 39.04,
+   "end": 39.31,
+   "conf": 0.5,
+   "spk": "spk0"
+  },
+  {
+   "w": "cabinet",
+   "start": 39.28,
+   "end": 39.73,
+   "conf": 0.98,
+   "spk": "spk0"
+  },
+  {
+   "w": "in",
+   "start": 39.81,
+   "end": 39.96,
+   "conf": 0.65,
+   "spk": "spk0"
+  },
+  {
+   "w": "the",
+   "start": 39.99,
+   "end": 40.2,
+   "conf": 0.64,
+   "spk": "spk0"
+  },
+  {
+   "w": "pier",
+   "start": 40.17,
+   "end": 40.44,
+   "conf": 0.93,
+   "spk": "spk0"
+  },
+  {
+   "w": "new",
+   "start": 41.43,
+   "end": 41.64,
+   "conf": 0.85,
+   "spk": "spk2"
+  },
+  {
+   "w": "high",
+   "start": 41.63,
+   "end": 41.89,
+   "conf": 0.93,
+   "spk": "spk2"
+  },
+  {
+   "w": "score",
+   "start": 41.94,
+   "end": 42.26,
+   "conf": 0.99,
+   "spk": "spk2"
+  },
+  {
+   "w": "uh",
+   "start": 42.28,
+   "end": 42.43,
+   "conf": 0.46,
+   "spk": "spk2"
+  },
+  {
+   "w": "enter",
+   "start": 42.49,
+   "end": 42.81,
+   "conf": 0.95,
+   "spk": "spk2"
+  },
+  {
+   "w": "your",
+   "start": 42.8,
+   "end": 43.06,
+   "conf": 0.96,
+   "spk": "spk2"
+  },
+  {
+   "w": "initials",
+   "start": 43.13,
+   "end": 43.62,
+   "conf": 0.84,
+   "spk": "spk2"
+  },
+  {
+   "w": "put",
+   "start": 44.35,
+   "end": 44.63,
+   "conf": 0.88,
+   "spk": "spk1"
+  },
+  {
+   "w": "down",
+   "start": 44.61,
+   "end": 44.96,
+   "conf": 0.96,
+   "spk": "spk1"
+  },
+  {
+   "w": "mirror",
+   "start": 45.02,
+   "end": 45.52,
+   "conf": 0.36,
+   "spk": "spk1"
+  },
+  {
+   "w": "vans",
+   "start": 45.57,
+   "end": 45.92,
+   "conf": 0.54,
+   "spk": "spk1"
+  },
+  {
+   "w": "and",
+   "start": 45.94,
+   "end": 46.21,
+   "conf": 0.84,
+   "spk": "spk1"
+  },
+  {
+   "w": "auto",
+   "start": 46.26,
+   "end": 46.61,
+   "conf": 0.47,
+   "spk": "spk1"
+  },
+  {
+   "w": "well",
+   "start": 46.64,
+   "end": 46.99,
+   "conf": 0.59,
+   "spk": "spk1"
+  },
+  {
+   "w": "both",
+   "start": 46.96,
+   "end": 47.31,
+   "conf": 0.91,
+   "spk": "spk1"
+  },
+  {
+   "w": "of",
+   "start": 47.37,
+   "end": 47.57,
+   "conf": 0.91,
+   "spk": "spk1"
+  },
+  {
+   "w": "us",
+   "start": 47.59,
+   "end": 47.78,
+   "conf": 0.96,
+   "spk": "spk1"
+  }
+ ]
+}

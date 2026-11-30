@@ -1,0 +1,40 @@
+{
+ "checks": [
+  {
+   "id": "fixed-constructions",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "accounting",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "identical-replay",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "sand-only",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "reset-pause-step",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "playable",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+  "title": "Lamplight Harbor",
+  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "duration_s": 15.0,
+  "shots": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "end_s": 2.5,
+      "source": "capture_c.mp4",
+      "in_s": 0.5
+    },
+    {
+      "id": "s2",
+      "start_s": 2.5,
+      "end_s": 5.0,
+      "source": "capture_a.mp4",
+      "in_s": 7.0
+    },
+    {
+      "id": "s3",
+      "start_s": 5.0,
+      "end_s": 8.4,
+      "source": "capture_b.mp4",
+      "in_s": 0.0
+    },
+    {
+      "id": "s4",
+      "start_s": 8.4,
+      "end_s": 10.9,
+      "source": "capture_c.mp4",
+      "in_s": 6.0
+    },
+    {
+      "id": "s5",
+      "start_s": 10.9,
+      "end_s": 15.0,
+      "card": "logo",
+      "background": "#101820",
+      "logo_height_px": 300
+    }
+  ],
+  "captions": [
+    {
+      "start_s": 0.3,
+      "end_s": 2.3,
+      "text": "The tide keeps its own clock."
+    },
+    {
+      "start_s": 2.7,
+      "end_s": 4.8,
+      "text": "Ninety-nine lamps. One keeper."
+    },
+    {
+      "start_s": 5.2,
+      "end_s": 8.2,
+      "text": "Fix the gears, light the harbor."
+    },
+    {
+      "start_s": 8.6,
+      "end_s": 10.7,
+      "text": "Out next spring"
+    },
+    {
+      "start_s": 11.2,
+      "end_s": 14.6,
+      "text": "Lamplight Harbor"
+    }
+  ],
+  "voice": [
+    {
+      "file": "vo_2.wav",
+      "at_s": 1.0
+    },
+    {
+      "file": "vo_1.wav",
+      "at_s": 5.5
+    },
+    {
+      "file": "vo_3.wav",
+      "at_s": 11.5
+    }
+  ],
+  "music": {
+    "file": "music.wav",
+    "in_s": 3.0,
+    "fade_in_s": 0.5,
+    "fade_out_s": 1.5,
+    "duck_db": -8
+  }
+}

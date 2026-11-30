@@ -1,0 +1,90 @@
+{
+ "seed": 7,
+ "actions": [
+  {
+   "do": "teleport",
+   "to": "breaker"
+  },
+  {
+   "do": "pulse"
+  },
+  {
+   "do": "interact",
+   "target": "breaker",
+   "hold_s": 1.5
+  },
+  {
+   "do": "teleport",
+   "to": "emergency_stair"
+  },
+  {
+   "do": "interact",
+   "target": "emergency_stair",
+   "hold_s": 0
+  },
+  {
+   "do": "wait",
+   "s": 0.2
+  },
+  {
+   "do": "teleport",
+   "to": "restore_panel"
+  },
+  {
+   "do": "interact",
+   "target": "restore_panel",
+   "hold_s": 1.5
+  },
+  {
+   "do": "teleport",
+   "to": "main_gate"
+  },
+  {
+   "do": "interact",
+   "target": "main_gate",
+   "hold_s": 0
+  },
+  {
+   "do": "teleport",
+   "to": "breaker"
+  },
+  {
+   "do": "wait",
+   "s": 0.3
+  },
+  {
+   "do": "pulse"
+  },
+  {
+   "do": "interact",
+   "target": "breaker",
+   "hold_s": 1.5
+  },
+  {
+   "do": "wait",
+   "s": 2.1
+  },
+  {
+   "do": "teleport",
+   "to": "restore_panel"
+  },
+  {
+   "do": "interact",
+   "target": "restore_panel",
+   "hold_s": 1.5
+  },
+  {
+   "do": "teleport",
+   "to": "main_gate"
+  },
+  {
+   "do": "interact",
+   "target": "main_gate",
+   "hold_s": 0
+  },
+  {
+   "do": "teleport",
+   "to": "rail"
+  }
+ ]
+}

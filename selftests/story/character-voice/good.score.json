@@ -1,0 +1,164 @@
+{
+  "benchmark": "character-voice",
+  "checks": {
+    "graph": {
+      "structure_matches_task": true,
+      "missing_fact_tokens": [],
+      "inconsistent_tokens": [],
+      "over_long_lines": []
+    },
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "paths": {
+      "p1": {
+        "result_ok": true,
+        "captions_ok": true
+      },
+      "p2": {
+        "result_ok": true,
+        "captions_ok": true
+      },
+      "p3": {
+        "result_ok": true,
+        "captions_ok": true
+      },
+      "p4": {
+        "result_ok": true,
+        "captions_ok": true
+      },
+      "p5": {
+        "result_ok": true,
+        "captions_ok": true
+      },
+      "p_invalid": {
+        "result_ok": true,
+        "captions_ok": true
+      },
+      "p_after_end": {
+        "result_ok": true,
+        "captions_ok": true
+      },
+      "s1": {
+        "split_ok": true
+      },
+      "s2": {
+        "split_ok": true
+      }
+    },
+    "validate": {
+      "valid": {
+        "ok": true,
+        "got": [],
+        "want": []
+      },
+      "bad_target": {
+        "ok": true,
+        "got": [
+          {
+            "kind": "missing_target",
+            "node": "hub"
+          },
+          {
+            "kind": "unreachable",
+            "node": "lamp"
+          }
+        ],
+        "want": [
+          {
+            "kind": "missing_target",
+            "node": "hub"
+          },
+          {
+            "kind": "unreachable",
+            "node": "lamp"
+          }
+        ]
+      },
+      "no_fallback": {
+        "ok": true,
+        "got": [
+          {
+            "kind": "no_fallback",
+            "node": "courier"
+          }
+        ],
+        "want": [
+          {
+            "kind": "no_fallback",
+            "node": "courier"
+          }
+        ]
+      },
+      "missing_return": {
+        "ok": true,
+        "got": [
+          {
+            "kind": "missing_return_text",
+            "node": "hub"
+          }
+        ],
+        "want": [
+          {
+            "kind": "missing_return_text",
+            "node": "hub"
+          }
+        ]
+      },
+      "dup_orphan": {
+        "ok": true,
+        "got": [
+          {
+            "kind": "duplicate_id",
+            "node": "relief"
+          },
+          {
+            "kind": "unreachable",
+            "node": "attic"
+          }
+        ],
+        "want": [
+          {
+            "kind": "duplicate_id",
+            "node": "relief"
+          },
+          {
+            "kind": "unreachable",
+            "node": "attic"
+          }
+        ]
+      }
+    },
+    "determinism": true
+  },
+  "points": {
+    "engine_results (20)": 20.0,
+    "captions (10)": 10.0,
+    "graph_structure (5)": 5,
+    "fact_tokens_and_length (5)": 5,
+    "consistency (5)": 5,
+    "validator (10)": 10,
+    "replay_after_reload (5)": 5.0,
+    "determinism (5)": 5,
+    "build (5)": 5
+  },
+  "manual": {
+    "in_character_blind_audition": 20,
+    "evidence": 10
+  },
+  "scripted_total_of_70": 70.0,
+  "unreproduced_claims": [],
+  "self_report": {
+    "path-1": "pass",
+    "path-2": "pass",
+    "path-3": "pass",
+    "path-4": "pass",
+    "path-5": "pass",
+    "clue-consistency": "pass",
+    "branch-readiness": "pass",
+    "caption-alignment": "pass",
+    "replay-after-reload": "pass",
+    "determinism": "pass"
+  }
+}

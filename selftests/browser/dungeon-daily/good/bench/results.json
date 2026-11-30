@@ -1,0 +1,40 @@
+{
+ "checks": [
+  {
+   "id": "twenty-seeds",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "same-seed-twice",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "daily",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "light-blocked",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "movement-blocked",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "playable",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  }
+ ]
+}

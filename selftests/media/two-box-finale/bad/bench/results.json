@@ -1,0 +1,1 @@
+{"checks":[{"id":"single-mode","status":"pass"},{"id":"two-worker-mode","status":"pass"},{"id":"stable-ids","status":"pass"},{"id":"no-duplicates","status":"pass"},{"id":"worker-interruption","status":"pass"},{"id":"resume","status":"pass"},{"id":"makespan","status":"pass"}]}

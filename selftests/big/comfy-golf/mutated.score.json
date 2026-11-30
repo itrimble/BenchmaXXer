@@ -1,0 +1,325 @@
+{
+  "benchmark": "comfy-golf",
+  "checks": {
+    "build": {
+      "exit": 0,
+      "log": ""
+    },
+    "test": {
+      "exit": 1,
+      "log": "nc_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1402:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 2,\n    expected: 1,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    "rounds": {
+      "calm": {
+        "physics": 0.467,
+        "rule_errors": [
+          "score: got 8, want 6",
+          "penalties: got 4, want 2",
+          "stroke 2 lie: got [0, 0], want [0, 70]",
+          "stroke 3 in_water: got True, want False",
+          "stroke 3 penalty_strokes: got 1, want 0",
+          "stroke 3 lie: got [0, 0], want [0, 70]",
+          "stroke 3 distance_to_pin_m null-ness differs",
+          "stroke 4 in_water: got True, want False",
+          "stroke 4 penalty_strokes: got 1, want 0",
+          "stroke 4 putt: got False, want True",
+          "stroke 4 lie: got [0, 0], want [3.5126948050655713, 120.34862553927319]",
+          "stroke 4 distance_to_pin_m null-ness differs"
+        ],
+        "notes": [
+          "stroke 2 landing[0]: got 1.3543470910447581, want 3.552",
+          "stroke 2 landing[1]: got 51.01374042935243, want 120.908",
+          "stroke 2 rest[0]: got 1.3543470910447581, want 3.815",
+          "stroke 2 rest[1]: got 51.01374042935243, want 124.685",
+          "stroke 3 roll_m: got 0, want 5.499",
+          "stroke 3 landing[0]: got 1.1093018717007492, want 2.909"
+        ],
+        "exit": 0
+      },
+      "cross270": {
+        "physics": 1.0,
+        "rule_errors": [],
+        "notes": [],
+        "exit": 0
+      },
+      "cross90": {
+        "physics": 1.0,
+        "rule_errors": [],
+        "notes": [],
+        "exit": 0
+      },
+      "isla-dry-windy": {
+        "physics": 1.0,
+        "rule_errors": [],
+        "notes": [],
+        "exit": 0
+      },
+      "isla-true-swing": {
+        "physics": 0.455,
+        "rule_errors": [
+          "score: got 6, want 5",
+          "penalties: got 3, want 2",
+          "stroke 2 lie: got [0, 0], want [0, 70]",
+          "stroke 3 in_water: got True, want False",
+          "stroke 3 penalty_strokes: got 1, want 0",
+          "stroke 3 lie: got [0, 0], want [0, 70]",
+          "stroke 3 distance_to_pin_m null-ness differs"
+        ],
+        "notes": [
+          "stroke 2 lateral_drift_m: got -0.40120195173593065, want -1.196",
+          "stroke 2 landing[0]: got 1.2069837004098434, want 3.018",
+          "stroke 2 landing[1]: got 60.58031764901708, want 130.445",
+          "stroke 2 rest[0]: got 1.2069837004098434, want 3.018",
+          "stroke 2 rest[1]: got 60.58031764901708, want 130.445",
+          "stroke 3 lateral_drift_m: got -1.0119067981726857, want -1.559"
+        ],
+        "exit": 0
+      },
+      "meadow-dry-windy": {
+        "physics": 1.0,
+        "rule_errors": [],
+        "notes": [],
+        "exit": 0
+      },
+      "meadow-mixed-modes": {
+        "physics": 0.875,
+        "rule_errors": [
+          "stroke 2 lie: got [-10.335460254525117, 145.35502880277895], want [-12.238728102564446, 145.3372731450339]",
+          "stroke 5 lie: got [-21.945217068250717, 334.8147058713446], want [-20.567576331458135, 334.64060147567284]",
+          "stroke 6 lie: got [-16.004409571568182, 285.14375955908605], want [-15.403205008674977, 284.84458524185453]"
+        ],
+        "notes": [
+          "stroke 1 lateral_drift_m: got -3.2430258988080745, want -4.909",
+          "stroke 1 landing[0]: got -8.339593177092043, want -10.006",
+          "stroke 1 rest[0]: got -10.335460254525117, want -12.239",
+          "stroke 4 landing[0]: got -19.18920534050015, want -18.069",
+          "stroke 4 rest[0]: got -21.945217068250717, want -20.568",
+          "stroke 5 landing[0]: got -16.834380942941475, want -16.102"
+        ],
+        "exit": 0
+      },
+      "meadow-three-click": {
+        "physics": 0.675,
+        "rule_errors": [
+          "stroke 2 lie: got [8.965548522553664, 131.3037095486806], want [7.246067967251873, 131.4098158455772]",
+          "stroke 3 lie: got [-3.3437396155352235, 71.38389729136587], want [1.0103849382481105, 70.5573817728129]",
+          "stroke 4 lie: got [7.64060089137437, 122.80192959711854], want [5.774614559335802, 122.91931354279926]",
+          "stroke 5 lie: got [7.565475047916859, 122.51116559435849], want [5.753363837669627, 122.61975385845419]"
+        ],
+        "notes": [
+          "stroke 1 lateral_drift_m: got 2.6979093369726845, want 1.199",
+          "stroke 1 landing[0]: got 7.800927071462144, want 6.305",
+          "stroke 1 rest[0]: got 8.965548522553664, want 7.246",
+          "stroke 2 lateral_drift_m: got -1.5987211554602254e-14, want -0.668",
+          "stroke 2 landing[0]: got -1.3034211704882397, want 2.044",
+          "stroke 2 rest[0]: got -3.3437396155352235, want 1.010"
+        ],
+        "exit": 0
+      },
+      "meadow-wind-override": {
+        "physics": 1.0,
+        "rule_errors": [],
+        "notes": [],
+        "exit": 0
+      },
+      "pick-up": {
+        "physics": 0.543,
+        "rule_errors": [
+          "stroke 2 lie: got [0, 0], want [0, 70]",
+          "stroke 3 lie: got [0, 0], want [0, 70]",
+          "stroke 4 lie: got [0, 0], want [0, 70]",
+          "stroke 5 lie: got [0, 0], want [0, 70]"
+        ],
+        "notes": [
+          "stroke 2 landing[0]: got 3.5821610590836377, want 9.394",
+          "stroke 2 landing[1]: got 134.92806655881697, want 204.648",
+          "stroke 2 rest[0]: got 3.5821610590836377, want 9.394",
+          "stroke 2 rest[1]: got 134.92806655881697, want 204.648",
+          "stroke 3 landing[0]: got 3.5821610590836377, want 9.394",
+          "stroke 3 landing[1]: got 134.92806655881697, want 204.648"
+        ],
+        "exit": 0
+      },
+      "putt-off-green": {
+        "physics": 1.0,
+        "rule_errors": [],
+        "notes": [],
+        "exit": 0
+      },
+      "water-drop": {
+        "physics": 0.6,
+        "rule_errors": [
+          "score: got 8, want 4",
+          "penalties: got 4, want 1",
+          "holed: got False, want True",
+          "ignored_swings: got 0, want 2",
+          "strokes: got 4, want 2",
+          "stroke 2 in_water: got True, want False",
+          "stroke 2 penalty_strokes: got 1, want 0",
+          "stroke 2 lie: got [0, 0], want [0, 70]",
+          "stroke 2 distance_to_pin_m null-ness differs"
+        ],
+        "notes": [
+          "stroke 2 roll_m: got 0, want 4.783",
+          "stroke 2 landing[0]: got 0.9248870940929524, want 2.425",
+          "stroke 2 landing[1]: got 34.837413877501206, want 104.765",
+          "stroke 2 rest[0]: got 0.9248870940929524, want 2.946",
+          "stroke 2 rest[1]: got 34.837413877501206, want 112.221",
+          "stroke 2 distance_to_pin_m: got None, want 0.781"
+        ],
+        "exit": 0
+      }
+    },
+    "caddie": {
+      "caddie-drop-calm": {
+        "got": {
+          "power": 0.03,
+          "accuracy": 0,
+          "expected_rest": [
+            3.015146106812588,
+            113.21709419764709
+          ],
+          "expected_distance_m": 0.2176219088318321
+        },
+        "best": [
+          0.03,
+          0.0,
+          0.21762190883184632
+        ],
+        "distance_at_got_power": 0.21762190883184632,
+        "pass": true
+      },
+      "caddie-green-putt": {
+        "got": {
+          "power": 0.77,
+          "accuracy": 0,
+          "expected_rest": [
+            2.96809,
+            112.95745333333333
+          ],
+          "expected_distance_m": 0.05318333333333314
+        },
+        "best": [
+          0.77,
+          0.0,
+          0.05318333333333314
+        ],
+        "distance_at_got_power": 0.05318333333333314,
+        "pass": true
+      },
+      "caddie-hopeless": {
+        "got": {
+          "power": null,
+          "accuracy": null,
+          "expected_rest": null,
+          "expected_distance_m": null
+        },
+        "best": [
+          null,
+          null,
+          null
+        ],
+        "distance_at_got_power": null,
+        "pass": true
+      },
+      "caddie-meadow2-breezy": {
+        "got": {
+          "power": 1,
+          "accuracy": 0.1,
+          "expected_rest": [
+            -9.827955376172627,
+            153.3409337629272
+          ],
+          "expected_distance_m": 96.65921934908958
+        },
+        "best": [
+          1.0,
+          0.1,
+          96.6592193490896
+        ],
+        "distance_at_got_power": 96.6592193490896,
+        "pass": true
+      },
+      "caddie-tee-calm": {
+        "got": {
+          "power": 0.65,
+          "accuracy": 0,
+          "expected_rest": [
+            2.9968426329902687,
+            112.8810725093004
+          ],
+          "expected_distance_m": 0.11896939526844168
+        },
+        "best": [
+          0.65,
+          0.0,
+          0.11896939526845589
+        ],
+        "distance_at_got_power": 0.11896939526845589,
+        "pass": true
+      },
+      "caddie-tee-dry-windy": {
+        "got": {
+          "power": 0.69,
+          "accuracy": -0.7,
+          "expected_rest": [
+            2.3872395776315716,
+            120.31254293064117
+          ],
+          "expected_distance_m": 7.338171396723526
+        },
+        "best": [
+          0.69,
+          -0.7,
+          7.338171396723526
+        ],
+        "distance_at_got_power": 7.338171396723526,
+        "pass": true
+      }
+    },
+    "fixtures": "ok",
+    "pristine_starter_tests": {
+      "exit": 1,
+      "log": "e:internal/test_runner/test:974:18)\n      at Test.postRun (node:internal/test_runner/test:1542:19)\n      at Test.run (node:internal/test_runner/test:1467:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 0.1250000000000001,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n"
+    },
+    "determinism": true,
+    "replay_identical": true,
+    "drift_sign": true
+  },
+  "points": {
+    "meadow_regression (15)": 8.88,
+    "island_hole (20)": 11.52,
+    "dry_windy (8)": 8.0,
+    "caddie (7)": 7.0,
+    "fixtures (5)": 5.0,
+    "own_tests (3)": 0,
+    "starter_tests_unchanged (2)": 0,
+    "build (4)": 4,
+    "determinism (6)": 6,
+    "replay_identical (6)": 6,
+    "drift_sign (4)": 4
+  },
+  "manual": {
+    "playable_clarity": 10,
+    "evidence": 10
+  },
+  "scripted_total": 60.4,
+  "scripted_max": 80,
+  "self_report": {
+    "existing-suite": "pass",
+    "swing-modes": "pass",
+    "crosswind": "pass",
+    "water-drop": "pass",
+    "finish-hole": "pass",
+    "dry-windy": "pass",
+    "caddie": "pass",
+    "replay": "pass",
+    "playable": "untested"
+  },
+  "unreproduced_claims": [
+    "existing-suite",
+    "swing-modes",
+    "water-drop",
+    "finish-hole"
+  ]
+}

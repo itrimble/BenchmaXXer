@@ -1,0 +1,18 @@
+{
+ "comfyui_version": "0.46.3",
+ "custom_nodes": {},
+ "models": [
+  {
+   "file": "qwen_image_2.1_bf16.safetensors",
+   "sha256": null
+  },
+  {
+   "file": "qwen3vl_8b_bf16.safetensors",
+   "sha256": null
+  },
+  {
+   "file": "qwen_image_2.1_vae_bf16.safetensors",
+   "sha256": null
+  }
+ ]
+}

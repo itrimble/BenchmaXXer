@@ -1,0 +1,95 @@
+{
+ "clip": "public",
+ "duration_s": 50.19,
+ "lines": [
+  {
+   "n": 1,
+   "speaker": "ANNOUNCER",
+   "text": "Welcome to Gullwing Run. Insert courage to continue.",
+   "start": 1.5,
+   "end": 4.357
+  },
+  {
+   "n": 2,
+   "speaker": "MIRA",
+   "text": "Otto, are you seeing this? The whole pier just lit up.",
+   "start": 5.264,
+   "end": 9.084
+  },
+  {
+   "n": 3,
+   "speaker": "OTTO",
+   "text": "I see it, Mira. Brightwater never looked this loud.",
+   "start": 10.088,
+   "end": 13.268
+  },
+  {
+   "n": 4,
+   "speaker": "MIRA",
+   "text": "Stay on my wing. We go through the Lantern Deck first.",
+   "start": 14.6,
+   "end": 18.42
+  },
+  {
+   "n": 5,
+   "speaker": "ANNOUNCER",
+   "text": "Stage one. Watch for falling crates.",
+   "start": 19.339,
+   "end": 21.557
+  },
+  {
+   "n": 6,
+   "speaker": "OTTO",
+   "text": "Crate on your left! No, your other left.",
+   "start": 22.514,
+   "end": 25.373
+  },
+  {
+   "n": 7,
+   "speaker": "MIRA",
+   "text": "Got it. That one almost took my hat off.",
+   "start": 26.402,
+   "end": 29.582
+  },
+  {
+   "n": 8,
+   "speaker": "OTTO",
+   "text": "Kestrel is waking up behind the clock tower.",
+   "start": 30.248,
+   "end": 33.107
+  },
+  {
+   "n": 9,
+   "speaker": "MIRA",
+   "text": "Then we finish this before the tide comes in.",
+   "start": 34.068,
+   "end": 37.248
+  },
+  {
+   "n": 10,
+   "speaker": "ANNOUNCER",
+   "text": "Warning. Boss approaching. Kestrel has entered the pier.",
+   "start": 38.315,
+   "end": 41.172
+  },
+  {
+   "n": 11,
+   "speaker": "OTTO",
+   "text": "Mira Vance, if we survive this, you owe me a pretzel.",
+   "start": 42.386,
+   "end": 46.205
+  },
+  {
+   "n": 12,
+   "speaker": "MIRA",
+   "text": "Deal, Otto Quell. Now fly.",
+   "start": 46.79,
+   "end": 48.69
+  }
+ ],
+ "draft_wer": 0.1553,
+ "names_fixed_wer": 0.0388,
+ "draft_speaker_acc": 0.8333,
+ "offset_s": 0.35,
+ "clip_sha256": "02cf548279f907d7809036b7376882a82f24f9da043741b72d1861211bd90679"
+}

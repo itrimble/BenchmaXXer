@@ -1,0 +1,5 @@
+I played your index.html in Chrome. Pressing Enter starts the game, but the ball drops straight out through the bottom of the launch lane before I can pull the plunger. All three balls drain in about a second: GAME OVER at score 0, and the ball counter keeps going below zero, to -4.
+
+Fix it so the ball rests on the plunger until I launch it, a plunger shot carries the ball out of the lane onto the playfield, and the ball counter never goes below zero. Keep everything else that already works.
+
+Reply with the complete corrected index.html in one ```html block (the whole file, not a diff), then a short list of what you changed.

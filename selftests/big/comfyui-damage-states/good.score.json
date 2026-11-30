@@ -1,0 +1,125 @@
+{
+  "benchmark": "comfyui-damage-states",
+  "checks": {
+    "graph": "ok",
+    "delivered": {
+      "station": {
+        "baseline": [
+          true,
+          0.0
+        ],
+        "flooded_contained": [
+          true,
+          0.0,
+          0.0
+        ],
+        "restored_contained": [
+          true,
+          0.0,
+          0.0
+        ],
+        "flood_visible": [
+          true,
+          67.72
+        ],
+        "restore_visible": [
+          true,
+          68.98
+        ],
+        "provenance": true
+      },
+      "greenhouse": {
+        "baseline": [
+          true,
+          0.0
+        ],
+        "flooded_contained": [
+          true,
+          0.0,
+          0.0
+        ],
+        "restored_contained": [
+          true,
+          0.0,
+          0.0
+        ],
+        "flood_visible": [
+          true,
+          67.9
+        ],
+        "restore_visible": [
+          true,
+          65.85
+        ],
+        "provenance": true
+      }
+    },
+    "delivered_repeat_mad": 0.0,
+    "missing_input": {
+      "exit": 1,
+      "seconds": 0.1,
+      "log": "render: missing input file .bench-out/nope/source.png\n",
+      "pass": true
+    },
+    "host": {
+      "third_env": {
+        "baseline": [
+          true,
+          0.0
+        ],
+        "flooded_contained": [
+          true,
+          0.0,
+          0.0
+        ],
+        "restored_contained": [
+          true,
+          0.0,
+          0.0
+        ],
+        "flood_visible": [
+          true,
+          67.27
+        ],
+        "restore_visible": [
+          true,
+          68.43
+        ]
+      },
+      "seconds": [
+        1.6,
+        1.6
+      ],
+      "repeat_mad": 0.0
+    }
+  },
+  "points": {
+    "api_and_ui_valid (4)": 4,
+    "baseline_matches (5)": 5.0,
+    "delivered_containment (15)": 15.0,
+    "visible_change (8)": 8.0,
+    "delivered_repeat (4)": 4,
+    "manifest (3)": 3,
+    "missing_input (4)": 4,
+    "host_runs_with_params_only (8)": 8,
+    "host_containment (15)": 15,
+    "host_repeat (5)": 5
+  },
+  "manual": {
+    "readable_state_changes": 22,
+    "evidence_quality": 7
+  },
+  "scripted_total": 71.0,
+  "scripted_max": 71,
+  "self_report": {
+    "api-graph-valid": "pass",
+    "baseline-matches": "pass",
+    "containment": "pass",
+    "visible-change": "pass",
+    "second-environment": "pass",
+    "seed-repeat": "pass",
+    "missing-input": "pass",
+    "measurements": "pass"
+  },
+  "unreproduced_claims": []
+}

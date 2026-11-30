@@ -1,0 +1,7 @@
+Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT, Copyright (c) 2026 Hangzhou Tongyi Laboratory Technology Co., Ltd. All Rights Reserved.
+
+The reference plates in fixture/references/ were generated with Qwen-Image 2.1 for this benchmark's evaluation. The full agreement is qwen-image-2.1-research.txt in this directory. Opened from the upstream LICENSE at commit 96d63f2 on 2026-11-27.
+
+Kokoro-82M weights used on the host are Apache-2.0. See licenses.json. The host phonemizer (espeak-ng) is a separate GPL-3.0-or-later program.
+
+MiniMax H3 weights are under the community license copied beside this file from the staged weight directory.

@@ -1,0 +1,61 @@
+{
+ "seed": 7,
+ "actions": [
+  {
+   "do": "teleport",
+   "to": "switch_room"
+  },
+  {
+   "do": "teleport",
+   "to": "main_gate"
+  },
+  {
+   "do": "interact",
+   "target": "main_gate",
+   "hold_s": 0
+  },
+  {
+   "do": "teleport",
+   "to": "breaker"
+  },
+  {
+   "do": "pulse"
+  },
+  {
+   "do": "interact",
+   "target": "breaker",
+   "hold_s": 1.5,
+   "hits": [
+    {
+     "at_s": 0.5,
+     "by": "d1"
+    }
+   ]
+  },
+  {
+   "do": "wait",
+   "s": 1.0
+  },
+  {
+   "do": "wait",
+   "s": 1.2
+  },
+  {
+   "do": "teleport",
+   "to": "rail"
+  },
+  {
+   "do": "teleport",
+   "to": "emergency_stair"
+  },
+  {
+   "do": "interact",
+   "target": "emergency_stair",
+   "hold_s": 0
+  },
+  {
+   "do": "teleport",
+   "to": "stair_top"
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+[
+ {
+  "name": "00-tidepool",
+  "url": "http://127.0.0.1:8794/00-tidepool/index.html",
+  "errors": [],
+  "title": "Tide Pool Simulation",
+  "visible": 40,
+  "canvases": 2,
+  "painted": 1812,
+  "text": "🌊 Tide Pool Simulation\n⚙️ Controls\nAlgae Growth\n50\nCrabs\n5\nSnails\n6\nFish\n4\nReproduction Rate\n50\n🔄 Reset Simulation\n📈 "
+ },
+ {
+  "name": "01-focus-timer",
+  "url": "http://127.0.0.1:8794/01-focus-timer/index.html",
+  "errors": [],
+  "title": "25:00 - Focus",
+  "visible": 19,
+  "canvases": 0,
+  "painted": 0,
+  "text": "FOCUS TIMER\nFOCUS\n25:00\nStart\nReset\nSkip\nCOMPLETED CYCLES TODAY\n0\nTASKS\n+\nNo tasks yet. Add one above!"
+ },
+ {
+  "name": "02-orbit-sandbox",
+  "url": "http://127.0.0.1:8794/02-orbit-sandbox/index.html",
+  "errors": [],
+  "title": "Gravity Sandbox",
+  "visible": 7,
+  "canvases": 1,
+  "painted": 184,
+  "text": "Pause\nReset\nClear Planets\nClick & drag to launch a planet. Drag length = speed.\nbodies: 1"
+ },
+ {
+  "name": "03-markdown-notes",
+  "url": "http://127.0.0.1:8794/03-markdown-notes/index.html",
+  "errors": [],
+  "title": "Markdown Notes",
+  "visible": 22,
+  "canvases": 0,
+  "painted": 0,
+  "text": "📝 Notes\n+ New\nSaved ✓\nSplit\nEditor\nPreview\nMARKDOWN\nPREVIEW\n👋\nSelect or create a note to begin"
+ },
+ {
+  "name": "04-maze-lab",
+  "url": "http://127.0.0.1:8794/04-maze-lab/index.html",
+  "errors": [],
+  "title": "Maze Generator & Solver",
+  "visible": 25,
+  "canvases": 1,
+  "painted": 4158,
+  "text": "Maze Generator & Solver\nSIZE\n30\nSPEED\n50\nGENERATE\nSOLVE\nSTEP\nCLEAR\nPress Generate to create a maze\nGeneration\nSolution P"
+ },
+ {
+  "name": "05-unit-converter",
+  "url": "http://127.0.0.1:8794/05-unit-converter/index.html",
+  "errors": [
+   "TypeError: Cannot read properties of undefined (reading 'replace')"
+  ],
+  "title": "Unit Converter",
+  "visible": 32,
+  "canvases": 0,
+  "painted": 0,
+  "text": "Unit Converter\nLength · Mass · Temperature · Volume · Speed\nLength\nMass\nVolume\nSpeed\nTemp\nFROM\n \nMeters (m)\nKilometers ("
+ },
+ {
+  "name": "06-fireworks",
+  "url": "http://127.0.0.1:8794/06-fireworks/index.html",
+  "errors": [],
+  "title": "Fireworks",
+  "visible": 3,
+  "canvases": 1,
+  "painted": 423,
+  "text": "🔊\nClick anywhere to launch fireworks"
+ },
+ {
+  "name": "07-habit-grid",
+  "url": "http://127.0.0.1:8794/07-habit-grid/index.html",
+  "errors": [],
+  "title": "Habit Tracker",
+  "visible": 16,
+  "canvases": 0,
+  "painted": 0,
+  "text": "Habit Tracker\n\nBuild better habits, one day at a time\n\nAdd Habit\n◀\nNovember 2026\n▶\n🌱\n\nNo habits yet\n\nAdd a habit above "
+ },
+ {
+  "name": "08-rocket-lander",
+  "url": "http://127.0.0.1:8794/08-rocket-lander/index.html",
+  "errors": [],
+  "title": "Rocket Landing",
+  "visible": 8,
+  "canvases": 1,
+  "painted": 2119,
+  "text": "ALT: 0m\nVY: 3.6 (max 1.2)\nVX: -0.6 (max 0.5)\nANG: 0.0° (max 17.2°)\nFUEL: ████████████████████ 100%\nCRASHED!\nMissed the l"
+ },
+ {
+  "name": "09-kanban",
+  "url": "http://127.0.0.1:8794/09-kanban/index.html",
+  "errors": [],
+  "title": "Kanban Board",
+  "visible": 32,
+  "canvases": 0,
+  "painted": 0,
+  "text": "📋 Kanban Board\nTO DO\n2\nWelcome to Kanban\nDrag cards between columns, add, edit or delete them.\nTry adding a card\nClick "
+ },
+ {
+  "name": "10-sort-visualiser",
+  "url": "http://127.0.0.1:8794/10-sort-visualiser/index.html",
+  "errors": [],
+  "title": "Sorting Visualizer",
+  "visible": 78,
+  "canvases": 0,
+  "painted": 0,
+  "text": "Sorting Visualizer\nSize:\n50\nSpeed:\n50\nBubble Sort\nInsertion Sort\nMerge Sort\nQuick Sort\nReset\nCOMPARISONS\n0\nSWAPS\n0\nALGOR"
+ },
+ {
+  "name": "11-typing-trainer",
+  "url": "http://127.0.0.1:8794/11-typing-trainer/index.html",
+  "errors": [],
+  "title": "Typing Trainer",
+  "visible": 262,
+  "canvases": 0,
+  "painted": 0,
+  "text": "⌨\nTyping Trainer\nSPEED & ACCURACY\nTIME\n0s\nWPM\n0\nACC\n100%\nBEST WPM\n0\nCoding is a conversation between a person and a mach"
+ },
+ {
+  "name": "12-pixel-editor",
+  "url": "http://127.0.0.1:8794/12-pixel-editor/index.html",
+  "errors": [],
+  "title": "Pixel Art Editor",
+  "visible": 82,
+  "canvases": 1,
+  "painted": 2683,
+  "text": "🎨 Pixel Art Editor\n✏️ Pencil\n🪣 Fill\n🧹 Eraser\n↩️ Undo\n💾 Export PNG\n🗑️ Clear\nPalette\nLeft-click to draw • Right-click"
+ },
+ {
+  "name": "13-ore-drone",
+  "url": "http://127.0.0.1:8794/13-ore-drone/index.html",
+  "errors": [],
+  "title": "Asteroid Miner",
+  "visible": 1,
+  "canvases": 1,
+  "painted": 454,
+  "text": ""
+ },
+ {
+  "name": "14-expense-splitter",
+  "url": "http://127.0.0.1:8794/14-expense-splitter/index.html",
+  "errors": [],
+  "title": "Expense Splitter",
+  "visible": 32,
+  "canvases": 0,
+  "painted": 0,
+  "text": "💰 Expense Splitter\nPEOPLE\nAdd Person\nNo people added yet\nADD EXPENSE\nDescription\nPaid by\nAmount\nSplit between (check wh"
+ },
+ {
+  "name": "15-weather-board",
+  "url": "http://127.0.0.1:8794/15-weather-board/index.html",
+  "errors": [],
+  "title": "Weather Dashboard",
+  "visible": 116,
+  "canvases": 0,
+  "painted": 0,
+  "text": "⛅ Weather Dashboard\nNew York\nLondon\nTokyo\nSydney\nDubai\nParis\nMumbai\nSão Paulo\n💨\n8°C\nNew York\n\nWindy · Feels like 10°C\n\n"
+ }
+]

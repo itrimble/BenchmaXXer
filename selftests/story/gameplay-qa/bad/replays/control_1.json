@@ -1,0 +1,1 @@
+{"level": "vault", "inputs": [[5, ""], [35, "R"], [1, "RD"], [5, "R"], [10, "R"], [1, "RJ"], [30, "R"], [40, "R"]], "expect": {"complete": true, "has_key": true}}

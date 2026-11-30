@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try { if (localStorage.getItem("lab.theme") === "light") document.documentElement.dataset.theme = "light"; } catch {}</script>
+<title>BenchmaXXer: A Curated Experience</title>
+<link rel="icon" type="image/png" href="/assets/benchmaxxer-favicon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b0f14">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BenchmaXXer">
+<link rel="stylesheet" href="/assets/app.css">
+<link rel="stylesheet" href="/assets/live.css">
+<link rel="stylesheet" href="/assets/ui.css">
+<link rel="stylesheet" href="/assets/showcase.css">
+<link rel="stylesheet" href="/assets/xterm.css">
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+  <div class="rail-head">
+    <div class="brand">
+      <img class="brand-logo" src="/assets/benchmaxxer-logo.png" alt="BenchmaXXer: a curated local AI eXXperience">
+      <img class="brand-mark" src="/assets/benchmaxxer-mark.png" alt="BenchmaXXer">
+    </div>
+    <button type="button" id="sidebar-toggle" class="rail-toggle" aria-expanded="true" aria-controls="sidebar" aria-label="Collapse sidebar" title="Collapse sidebar ([ or ⌘B)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+  </div>
+
+  <nav aria-label="Sections">
+    <button type="button" class="nav-group-label nav-group-toggle" data-group="monitor" aria-expanded="true" aria-controls="nav-monitor"><span data-plain="Live View">Monitor</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div id="nav-monitor" class="nav-group-items">
+    <a href="#machines" data-view="machines" data-tip="Overview" data-plain-tip="Computers" data-key="1" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="nav-label" data-plain="Computers">Overview</span></a>
+    <a href="#session" data-view="session" data-tip="Live session" data-plain-tip="Watch AI Work" data-key="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span class="nav-label" data-plain="Watch AI Work">Live session</span><span class="nav-badge live-badge" id="nav-live-count" hidden></span></a>
+    <a href="#telemetry" data-view="telemetry" data-tip="Telemetry" data-plain-tip="Speed & Heat" data-key="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="nav-label" data-plain="Speed & Heat">Telemetry</span></a>
+    <a href="#leaderboard" data-view="leaderboard" data-tip="Leaderboard" data-plain-tip="Rankings" data-key="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg><span class="nav-label" data-plain="Rankings">Leaderboard</span></a>
+
+    </div>
+    <button type="button" class="nav-group-label nav-group-toggle" data-group="workbench" aria-expanded="true" aria-controls="nav-workbench"><span data-plain="Try & Compare">Workbench</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div id="nav-workbench" class="nav-group-items">
+    <a href="#models" data-view="models" data-tip="Models" data-plain-tip="AI Models" data-key="5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5 M12 12v9"/></svg><span class="nav-label" data-plain="AI Models">Models</span><span class="nav-badge" id="nav-loaded-count" hidden></span></a>
+    <a href="#run" data-view="run" data-tip="Run a model" data-plain-tip="Try a Model" data-key="6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span class="nav-label" data-plain="Try a Model">Run a model</span></a>
+    <a href="#benchmarks" data-view="benchmarks" data-tip="Benchmarks" data-plain-tip="Tests & Results" data-key="7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M10 20V5M15 20v-8M20 20v-5"/></svg><span class="nav-label" data-plain="Tests & Results">Benchmarks</span><span class="nav-badge" id="nav-artifact-count" hidden></span></a>
+    <a href="#judge" data-view="judge" data-tip="Blind judging" data-plain-tip="Blind Judging" data-key="8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z M4 4l16 16"/></svg><span class="nav-label" data-plain="Blind Judging">Blind judging</span><span class="nav-badge" id="nav-judge-count" hidden></span></a>
+    <a href="#regular" data-view="regular" data-tip="Terminal workspace" data-plain-tip="Terminal workspace" data-key="9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z M7 9l3 3-3 3M12 15h5"/></svg><span class="nav-label">Terminal workspace</span></a>
+    <a href="#showcase" data-view="showcase" data-tip="Showcase" data-plain-tip="See What They Built"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h8v7H3zM13 4h8v7h-8zM3 13h8v7H3zM13 13h8v7h-8z"/></svg><span class="nav-label" data-plain="See What They Built">Showcase</span></a>
+        <a href="#labmap" data-view="labmap" data-tip="Lab map" data-plain-tip="How It's Built"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 14h6v6h-6zM14 4h6v6h-6zM7 10v4h7M17 10v4"/></svg><span class="nav-label" data-plain="How It's Built">Lab map</span><span class="nav-badge" id="nav-labmap-count" hidden></span></a>
+    </div>
+  </nav>
+
+  <div class="rail-footer">
+    <div id="rail-hosts" class="rail-hosts" aria-label="Live host rack meters"></div>
+    <div class="side-shortcuts" aria-label="Keyboard shortcuts">
+      <span><span>Toggle rail</span><kbd>[</kbd></span>
+      <span><span>Plain English</span><kbd>P</kbd></span>
+      <span><span>Search models</span><kbd>/</kbd></span>
+      <span><span>Jump sections</span><span><kbd>1</kbd>–<kbd>9</kbd></span></span>
+    </div>
+    <p class="sidenote" data-plain="Quick checks only — not quality grades.">Routing checks, not scores.</p>
+  </div>
+</aside>
+
+<main id="main">
+  <header class="top top-sticky">
+    <div class="top-left">
+      <h1 id="page-title">BenchmaXXer</h1>
+      <span class="pill" id="network"><i class="dot"></i>Checking hosts…</span>
+      <span class="pill sse-pill" id="sse-status" title="Multiplexed Server-Sent Events connection"><i class="dot"></i>Connecting…</span>
+    </div>
+    <div id="fleet-strip" class="fleet-strip" aria-label="Live fleet summary" hidden></div>
+    <div class="top-controls">
+      <details class="health-alerts" id="health-alerts">
+        <summary aria-label="Health alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-2 7-2 9h16c0-2-2-2-2-9M10 20h4"/></svg><span class="health-alert-label">Alerts</span><span id="health-alert-count" class="health-alert-count" hidden></span></summary>
+        <div class="health-alert-panel"><h2>Health alerts</h2><p class="hint">Warnings from the latest host health check.</p><div id="health-alert-list"><p>Checking host health…</p></div><button type="button" class="mini ghost" id="health-alert-details">View fleet health</button></div>
+      </details>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg><span>Light mode</span></button>
+      <button type="button" id="plain-toggle" class="plain-toggle" aria-pressed="false" title="Switch labels and charts to Plain English (shortcut: P)">
+        <span class="plain-badge" aria-hidden="true">Aa</span><span class="plain-label">Plain<span class="plain-long"> English</span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="main-body">
+    <div id="plain-banner" class="plain-banner" role="note" hidden>
+      <div class="plain-banner-copy">
+        <strong>Plain English mode</strong>
+        <span>These two local mini-PCs run AI models privately in your room—no cloud. Technical terms are simplified while keeping every real speed, memory, and heat measurement intact.</span>
+      </div>
+      <div class="plain-banner-actions">
+        <button type="button" id="plain-glossary-btn" class="mini test-btn">AI Glossary</button>
+        <button type="button" id="plain-banner-dismiss" class="mini ghost" aria-label="Hide Plain English guide">Hide</button>
+      </div>
+    </div>
+    <div id="focus-bar" class="focus-bar" role="tablist" aria-label="Focused section switcher" hidden></div>
+
+    <div id="overview-summary" class="overview-summary" data-section="machines">
+      <div class="overview-heading"><div><h2>Your machines</h2><p>Current work and capacity</p></div></div>
+      <div id="overview-hosts" class="overview-hosts"><p>Checking machines…</p></div>
+      <div class="overview-detail-control"><button type="button" class="mini ghost" id="overview-details-toggle" aria-expanded="false" aria-controls="machines">Show machine details</button></div>
+      <section id="machines" class="machines overview-details-closed" data-section="machines" aria-label="Machine details"></section>
+      <section class="overview-activity" aria-labelledby="overview-activity-title">
+        <div class="overview-activity-head"><h2 id="overview-activity-title">Active &amp; recent work</h2><button type="button" class="mini ghost" data-overview-view="session">Browse all runs</button></div>
+        <div id="overview-activity-list"><p>Checking runs…</p></div>
+      </section>
+      <section class="overview-guide" aria-labelledby="overview-guide-title">
+        <div class="overview-guide-head"><div><h2 id="overview-guide-title">Getting started</h2><p>Choose a task to get to work. You can return to this guide anytime.</p></div><button type="button" id="overview-guide-toggle" class="mini ghost" aria-controls="overview-guide-content" aria-expanded="true">Hide guide</button></div>
+        <div id="overview-guide-content" class="overview-guide-content">
+          <div><strong>Watch</strong><p>Follow jobs and inspect files in a read-only live session.</p><button type="button" class="mini ghost overview-icon-action" data-overview-view="session"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span>Watch live work</span></button></div>
+          <div><strong>Work</strong><p>Open independent terminal tabs on either machine.</p><button type="button" class="mini ghost overview-icon-action" data-overview-view="regular"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z M7 9l3 3-3 3M12 15h5"/></svg><span>Open terminals</span></button></div>
+          <div><strong>Compare</strong><p>Explore scored runs in Leaderboard. Routing checks are not scores.</p><button type="button" class="mini ghost overview-icon-action" data-overview-view="leaderboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg><span>Explore results</span></button></div>
+        </div>
+      </section>
+    </div>
+    <div id="fleet-health" class="fleet-health-wrap" data-section="machines" aria-label="Fleet health and tuning"></div>
+
+    <section id="session" class="card session-card" data-section="session" aria-label="Live session">
+      <div class="card-head">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span data-plain="Watch AI Work">Live session</span> <span class="tag" data-plain="watch-only · live">read-only · SSE</span></h2>
+        <div class="session-quick" id="session-quick" role="group" aria-label="Live session pane layout" hidden></div>
+      </div>
+      <div class="session-top">
+        <div id="session-pickers" class="session-pickers"></div>
+        <p class="hint" id="session-note" data-plain="Watch what each AI coding agent is thinking, typing, and editing in real time. Watch-only: nothing you click here interrupts a running test.">Streams transcript events, live in-flight local model tokens, and workspace files over SSE. Read-only: never sends input to a running benchmark.</p>
+      </div>
+      <details class="runs-explorer" id="runs-explorer">
+        <summary id="runs-explorer-summary">Browse all runs</summary>
+        <div id="runs-explorer-body" class="runs-explorer-body"></div>
+      </details>
+      <div id="sessions" class="sessions empty"></div>
+    </section>
+
+    <section id="telemetry" class="card" data-section="telemetry" aria-label="Telemetry">
+      <div class="card-head">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span data-plain="Speed & Heat">Telemetry</span> <span class="tag" id="telemetry-window-tag">auto-fit</span></h2>
+        <div class="segmented" id="chart-window-group" role="group" aria-label="Telemetry time window">
+          <button type="button" class="seg-btn active" data-window="fit" aria-pressed="true" title="Zoom axis to collected samples (up to 10 min)">Fit</button>
+          <button type="button" class="seg-btn" data-window="120" aria-pressed="false">2m</button>
+          <button type="button" class="seg-btn" data-window="300" aria-pressed="false">5m</button>
+          <button type="button" class="seg-btn" data-window="600" aria-pressed="false">10m</button>
+        </div>
+      </div>
+      <div id="charts" class="charts"></div>
+    </section>
+
+    <section id="leaderboard" class="card leaderboard-card" data-section="leaderboard" aria-label="Leaderboard">
+      <div class="bench-header">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg><span data-plain="Rankings">Leaderboard</span> <span class="tag" id="lb-count"></span></h2>
+        <div class="segmented" role="tablist" aria-label="Leaderboard views">
+          <button type="button" role="tab" id="lbtab-scores" class="seg-btn active" aria-selected="true" aria-controls="leaderboard-body" tabindex="0" data-plain="Coding test scores">Agent benchmark scores</button>
+          <button type="button" role="tab" id="lbtab-sweeps" class="seg-btn" aria-selected="false" aria-controls="leaderboard-body" tabindex="-1" data-plain="Engine speed tests">Engine &amp; sweep tests</button>
+          <button type="button" role="tab" id="lbtab-speed" class="seg-btn" aria-selected="false" aria-controls="leaderboard-body" tabindex="-1" data-plain="Saved reply speeds">Capture timings</button>
+        </div>
+      </div>
+      <details class="history-browser" id="history-browser">
+        <summary>Search historical runs</summary>
+        <p class="hint">Search the SQLite index by model, benchmark ID, or engine. Results include indexed runs and any saved lessons.</p>
+        <form id="history-form" class="history-filters">
+          <label>Model <input name="model" type="search" placeholder="Model name"></label>
+          <label>Benchmark ID <input name="benchmark" type="search" placeholder="e.g. godot-golf"></label>
+          <label>Engine <input name="engine" type="search" placeholder="Engine name"></label>
+          <button class="mini" type="submit">Search history</button>
+        </form>
+        <div id="history-results" aria-live="polite"></div>
+      </details>
+      <div id="leaderboard-body" role="tabpanel" aria-labelledby="lbtab-scores"></div>
+    </section>
+
+    <div class="split" data-section="workspace">
+      <section id="models" class="card" data-section="models">
+        <div class="card-head">
+          <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5 M12 12v9"/></svg><span data-plain="AI Models">Model Library</span> <span class="tag" id="lib-count"></span></h2>
+        </div>
+        <div id="lib-capacity" class="lib-capacity" aria-label="Host memory capacity"></div>
+        <p class="lib-explanation">Choose a model, check its files and memory on each machine, then load it. RAM and GPU memory share the same physical memory.</p>
+        <details class="engines-disclosure"><summary>Inference engines and formats</summary><div id="engines-panel" class="engines-panel" aria-label="Inference engines"></div></details>
+        <div class="lib-toolbar" role="search" aria-label="Filter and sort models">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" id="lib-search" placeholder="Filter models, engine, arch… (/)" data-plain-placeholder="Search AI models or engines (llama.cpp, Strata, Halogen…) (/)" aria-label="Filter models">
+          </div>
+          <label class="sort-wrap">
+            <span>Sort</span>
+            <select id="lib-sort" aria-label="Sort models">
+              <option value="loaded" data-plain="Running first">Loaded first</option>
+              <option value="size-asc">Size: small → large</option>
+              <option value="size-desc">Size: large → small</option>
+              <option value="ctx-desc" data-plain="Memory window: largest">Context: largest</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </label>
+          <div class="chip-bar" id="lib-filters" role="group" aria-label="Model filters">
+            <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-chip" data-filter="loaded" aria-pressed="false" data-plain="Running now">Loaded</button>
+            <button type="button" class="filter-chip" data-filter="fits" aria-pressed="false">Memory fits (estimate)</button>
+            <button type="button" class="filter-chip" data-filter="two-box" aria-pressed="false" data-plain="Needs both PCs">Two-box</button>
+            <button type="button" class="filter-chip" data-filter="agent-ready" aria-pressed="false">64K+ context</button>
+            <button type="button" class="filter-chip" data-filter="tools" aria-pressed="false">Tool calls checked</button>
+            <button type="button" class="filter-chip" data-filter="vision" aria-pressed="false">Vision</button>
+            <button type="button" class="filter-chip" data-filter="no-abl" aria-pressed="false" data-plain="Hide uncensored">Hide abliterated</button>
+          </div>
+          <small class="lib-filter-help">Select multiple filters to find models matching all of them. Memory fit is an estimate, not a guarantee that the machine is free. Tool calls checked means a recorded preflight passed; it is not a quality score.</small>
+        </div>
+        <div class="library-display-bar">
+          <span class="library-display-caption">Model display</span>
+          <div class="library-density" id="lib-density" role="group" aria-label="Model display density">
+            <button type="button" data-density="comfortable" aria-pressed="true" title="Spacious model rows"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1"/><rect x="3" y="14" width="18" height="7" rx="1"/></svg>Comfortable</button>
+            <button type="button" data-density="compact" aria-pressed="false" title="More compact model rows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h16M4 20h16"/></svg>Compact</button>
+            <button type="button" data-density="list" aria-pressed="false" title="Dense model list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h12M8 9.5h12M8 14h12M8 18.5h12M4 5h.01M4 9.5h.01M4 14h.01M4 18.5h.01"/></svg>List</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr id="libhead"><th scope="col">Model</th></tr></thead>
+            <tbody id="library"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="run" class="card sticky-run" data-section="run">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span data-plain="Try a Model">Run a Model</span></h2>
+        <div class="run-grid">
+          <form id="runform">
+            <div class="pickers">
+              <label><span data-plain="Computer">Machine</span> <select id="machine"></select></label>
+              <label><span data-plain="AI Model">Model</span> <select id="model"></select></label>
+            </div>
+            <div id="run-advisory" class="run-advisory" role="status" hidden></div>
+            <label><span data-plain="Sample coding task">Benchmark prompt</span> <select id="benchmark"></select></label>
+            <div class="prompt-bar" id="prompt-meta">
+              <span class="prompt-info" id="prompt-info">Loading prompt…</span>
+              <div class="prompt-actions">
+                <button type="button" class="mini ghost" id="prompt-expand" aria-expanded="false">Expand</button>
+                <button type="button" class="mini ghost" id="prompt-copy">Copy</button>
+              </div>
+            </div>
+            <textarea id="preview" readonly rows="6" aria-label="Prompt preview (read-only; the full file is sent unchanged)"></textarea>
+            <div class="actions actions-3">
+              <div class="run-action"><button id="go" class="primary" disabled aria-describedby="smoke-explanation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span data-plain="Quick check">Smoke test</span></button><p id="smoke-explanation">Checks that the chosen model answers. Up to 96 tokens; not a score.</p></div>
+              <div class="run-action"><button id="capture-btn" type="button" class="outline" disabled aria-describedby="capture-explanation" title="Streaming 1024-token local capture with server-reported timings. Does not load a model and is not a score."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l2-2h4l2 2h4v12H4z"/><circle cx="12" cy="13" r="3"/></svg><span data-plain="Run &amp; time">Capture</span></button><p id="capture-explanation">Saves a longer reply and any server-reported timings. Up to 1,024 tokens; not a score.</p></div>
+              <div class="run-action"><button id="both" type="button" class="outline" disabled aria-describedby="compare-explanation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/></svg><span data-plain="Compare PCs">Compare</span></button><p id="compare-explanation">Runs the same routing check on both machines. Requires the same model loaded on each.</p></div>
+            </div>
+            <p class="hint" id="runhint"></p>
+          </form>
+          <div class="run-out-col">
+            <div id="results" class="results" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="benchmarks" class="card" data-section="benchmarks">
+      <div class="bench-header">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M10 20V5M15 20v-8M20 20v-5"/></svg><span data-plain="Tests &amp; Results">Benchmarks</span> <span class="tag" id="count"></span></h2>
+        <div class="segmented" role="tablist" aria-label="Benchmark views">
+          <button type="button" role="tab" id="btab-coverage" class="seg-btn active" aria-selected="true" aria-controls="saved-board" tabindex="0" data-btab="coverage" data-plain="Check checklist">Coverage matrix</button>
+          <button type="button" role="tab" id="btab-outputs" class="seg-btn" aria-selected="false" aria-controls="output-library" tabindex="-1" data-btab="outputs"><span data-plain="Saved replies">Outputs &amp; captures</span> <span class="tab-pill" id="btab-outputs-count">0</span></button>
+          <button type="button" role="tab" id="btab-timings" class="seg-btn" aria-selected="false" aria-controls="capture-timings" tabindex="-1" data-btab="timings"><span data-plain="Speed table">Capture timings</span> <span class="tab-pill" id="btab-timings-count">0</span></button>
+        </div>
+      </div>
+
+      <div class="archive-top archive-compact">
+        <details class="explainer">
+          <summary data-plain="What these checks &amp; saved replies mean (not quality grades)">How routing checks, captures &amp; site copies work (not scores)</summary>
+          <p>This lab walks every agent-ready model that fits on one machine, smallest first, one model per machine, both machines at once. When a model this lab loaded has a routing check for every task, it unloads that model and loads the next. A model someone else loaded is recorded and left running. Each public receipt keeps the host, the model that was selected, the model id that came back, and the prompt hash, and omits the reply. The lab keeps each new reply, and any longer capture of a model that is already loaded, in a local library. Tokens per second appear only when that capture's model server reported its own timings. Earlier routing checks were not kept, so they have no tokens per second. These checks are not scores. A copy of the public receipt is written into the aimodels site repo. <a href="https://aimodels.remnantsecurity.com/benchmarks.html">aimodels.remnantsecurity.com</a> shows it only after that branch is merged and pushed.</p>
+        </details>
+        <div class="stat"><b id="stat-models">—</b><span data-plain="models checked">models finished</span></div>
+        <div class="stat"><b id="stat-saved">—</b><span data-plain="quick checks saved">checks saved</span></div>
+        <div class="stat"><b id="stat-site">—</b><span data-plain="ready for website">copied to the site repo</span></div>
+      </div>
+      <p class="auto-line" id="auto-line" aria-live="polite">Checking the machines.</p>
+
+      <div id="saved-board" role="tabpanel" aria-labelledby="btab-coverage"></div>
+      <div id="output-library" role="tabpanel" aria-labelledby="btab-outputs" hidden></div>
+      <div id="capture-timings" role="tabpanel" aria-labelledby="btab-timings" hidden></div>
+    </section>
+
+    <section id="judge" class="card judge-card" data-section="judge" aria-label="Blind judging">
+      <div class="bench-header">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z M4 4l16 16"/></svg><span data-plain="Blind Judging">Blind judging</span> <span class="tag" id="judge-count"></span></h2>
+      </div>
+      <div id="judge-body"></div>
+    </section>
+
+    <section id="regular" class="card regular-card" data-section="regular" aria-label="Terminal workspace">
+      <h2>Terminal workspace <span class="tag">host coding</span></h2>
+      <p>Work in a shell on the machine with access to its files, network and GPU. Connect your coding agent to a model already running on that machine.</p>
+      <p class="hint">This page does not change modes or stop jobs. Addresses work on the named host only. A benchmark may be using the model or GPU.</p>
+      <div id="regular-hosts" class="regular-hosts" aria-live="polite">Checking loaded models…</div>
+      <div id="terminal-workspace"></div>
+      <p class="hint">Terminal tabs reconnect after a reload in this browser tab while this dashboard server is running. Close a terminal explicitly when finished; closing it can end its foreground process.</p>
+    </section>
+
+    <section id="showcase" class="card showcase-card-section" data-section="showcase" aria-label="Showcase">
+      <h2>Showcase <span class="tag">finished apps</span></h2>
+      <p>Apps the models wrote in head-to-head runs, unedited, to open and use. Each gallery runs on its own local port, apart from this dashboard.</p>
+      <div id="showcase-body"></div>
+    </section>
+
+    <section id="labmap" class="card labmap-card" data-section="labmap" aria-label="Lab map">
+      <div class="bench-header">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 14h6v6h-6zM14 4h6v6h-6zM7 10v4h7M17 10v4"/></svg><span data-plain="How It's Built">Lab map</span></h2>
+        <button type="button" class="ghost" id="labmap-rescan" title="Scan both hosts again (otherwise refreshed every ten minutes)">Rescan hosts</button>
+      </div>
+      <iframe id="labmap-frame" class="labmap-frame" title="Strix lab map: architecture and every model by capability" loading="lazy" src="/lab-map?theme=dark"></iframe>
+    </section>
+
+    <footer>Product photo: BOSGAME M5, from bosgamepc.com. Model icons: the makers' Hugging Face avatars. Trademarks belong to their owners; see THIRD-PARTY-NOTICES.md.</footer>
+  </div>
+</main>
+
+<div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+<div id="glossary-backdrop" class="drawer-backdrop" hidden></div>
+<section id="glossary-modal" class="glossary-modal" role="dialog" aria-modal="true" aria-labelledby="glossary-title" hidden>
+  <div class="glossary-head">
+    <div>
+      <h2 id="glossary-title">Local AI Glossary</h2>
+      <p class="lead">Plain-English guide to the terms used in this lab.</p>
+    </div>
+    <button type="button" class="mini ghost" id="glossary-close" aria-label="Close glossary" title="Close (Esc)">✕</button>
+  </div>
+  <dl id="glossary-list" class="glossary-list"></dl>
+</section>
+
+<div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+<aside id="model-drawer" class="model-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+  <div class="drawer-head">
+    <div class="drawer-ident" id="drawer-ident">
+      <h2 id="drawer-title">Model details</h2>
+    </div>
+    <div class="drawer-nav">
+      <button type="button" class="mini ghost" id="drawer-prev" title="Previous model (Left arrow)" aria-label="Previous model">←</button>
+      <button type="button" class="mini ghost" id="drawer-next" title="Next model (Right arrow)" aria-label="Next model">→</button>
+      <button type="button" class="mini ghost" id="drawer-close" title="Close (Esc)" aria-label="Close model details">✕</button>
+    </div>
+  </div>
+  <div id="drawer-body" class="drawer-body"></div>
+</aside>
+
+<script src="/assets/plain.js"></script>
+<script src="/assets/app.js"></script>
+<script src="/assets/model.js"></script>
+<script src="/assets/outputs.js"></script>
+<script src="/assets/score-detail.js"></script>
+<script src="/assets/leaderboard.js"></script>
+<script src="/assets/overview.js"></script>
+<script src="/assets/charts.js"></script>
+<script src="/assets/splitter.js"></script>
+<script src="/assets/xterm.js"></script>
+<script src="/assets/xterm-fit.js"></script>
+<script src="/assets/regular-terminal.js"></script>
+<script src="/assets/labmap.js"></script>
+<script>
+  // Installable dashboard (PWA): the worker caches only the app shell; live data always comes from the lab.
+  if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+</script>
+<script src="/assets/model-traits.js"></script>
+<script src="/assets/file-viewer.js"></script>
+<script src="/assets/judge.js"></script>
+<script src="/assets/session.js"></script>
+<script src="/assets/showcase.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "benchmark": "two-box-finale",
+  "checks": {
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "test": {
+      "pass": true,
+      "log": ""
+    },
+    "single": {
+      "exit": 0,
+      "wall_s": 7.39,
+      "valid": 24,
+      "of": 24,
+      "problems": [],
+      "invalid": {},
+      "log": ""
+    },
+    "dual": {
+      "exit": 0,
+      "wall_s": 4.01,
+      "valid": 24,
+      "of": 24,
+      "problems": [],
+      "invalid": {},
+      "log": ""
+    },
+    "rerun_noop": true,
+    "worker_kill": {
+      "killed_job": "j15",
+      "exit": 0,
+      "valid": 24,
+      "of": 24,
+      "problems": [],
+      "invalid": {},
+      "done_once": true,
+      "retried": true,
+      "respawned": true
+    },
+    "runner_kill": {
+      "killed_after": 8,
+      "exit": 0,
+      "valid": 24,
+      "of": 24,
+      "problems": [],
+      "invalid": {},
+      "redone": [],
+      "done_once": true
+    },
+    "schema_ok": true,
+    "speedup": 1.844
+  },
+  "points": {
+    "dual-mode artifacts valid (20)": 20.0,
+    "single-mode artifacts valid (8)": 8.0,
+    "stable artifact IDs (8)": 8,
+    "no duplicates or leftovers (6)": 6,
+    "worker kill recovery (12)": 12.0,
+    "makespan two vs one (6)": 6.0,
+    "runner kill and resume (10)": 10.0,
+    "trace and manifest (4)": 4,
+    "re-run is a no-op (4)": 4,
+    "build and test (2)": 2
+  },
+  "manual": {
+    "queue_view": 10,
+    "evidence": 10
+  },
+  "scripted_total_of_80": 80.0,
+  "self_report": {
+    "single-mode": "pass",
+    "two-worker-mode": "pass",
+    "stable-ids": "pass",
+    "no-duplicates": "pass",
+    "worker-interruption": "pass",
+    "resume": "pass",
+    "makespan": "pass"
+  },
+  "unreproduced_claims": []
+}

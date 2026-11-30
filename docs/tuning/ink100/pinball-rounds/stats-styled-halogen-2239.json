@@ -1,0 +1,31 @@
+{
+ "engine": "halogen",
+ "model": "halogen-qwen3.8-flash-next",
+ "prompt": "prompt-styled-halogen.txt",
+ "plan_cap": 4096,
+ "out_cap": 24000,
+ "temperature": 0.7,
+ "plan": {
+  "tokens": 1581,
+  "s": 21.2
+ },
+ "reply": {
+  "tokens": 17036,
+  "finish": "stop",
+  "s": 178.8,
+  "tok_s": 95.3
+ },
+ "sections": {
+  "PLAYFIELD DATA": true,
+  "GAME DESIGN": true,
+  "IMPLEMENTATION CODE": true,
+  "ASSETS AND NEXT STEPS": true
+ },
+ "layout_json_parses": false,
+ "html_lines": 1311,
+ "blocks": [
+  "json",
+  "html"
+ ],
+ "wall_s": 200.7
+}

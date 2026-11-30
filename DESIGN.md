@@ -1,0 +1,263 @@
+---
+name: Local AI Lab
+description: Night instrument rail for two local AI machines.
+colors:
+  signal-teal: "#36d6c3"
+  ink-on-teal: "#08201c"
+  focus-blue: "#60a9ff"
+  ready-green: "#4cd38c"
+  warning-amber: "#f5b951"
+  failure-red: "#f19186"
+  session-purple: "#a78bfa"
+  text: "#eaf0f6"
+  text-dim: "#8a9eb3"
+  text-nav: "#a8bacd"
+  bg: "#0b0f14"
+  rail: "#0f151c"
+  rail-face: "#101720"
+  panel: "#131a22"
+  panel-raised: "#19222c"
+  drawer: "#111820"
+  line: "#212e3b"
+  line-strong: "#2e4052"
+  hover: "#1e2a36"
+typography:
+  title:
+    fontFamily: "\"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 700
+    lineHeight: 1.3
+    letterSpacing: "-0.02em"
+  headline:
+    fontFamily: "\"Space Grotesk\", -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, system-ui, sans-serif"
+    fontSize: "1.15rem"
+    fontWeight: 700
+    lineHeight: 1.3
+    letterSpacing: "-0.02em"
+  body:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, system-ui, sans-serif"
+    fontSize: "14.5px"
+    fontWeight: 400
+    lineHeight: 1.45
+    letterSpacing: "0em"
+  label:
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "0.66rem"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "0.09em"
+rounded:
+  card: "0.68rem"
+  nav: "0.48rem"
+  control: "0.45rem"
+  pill: "999px"
+spacing:
+  rail: "0.85rem 0.65rem 0.9rem"
+  page: "1.15rem 1.4rem 1.8rem"
+  card: "1.05rem 1.2rem"
+  section: "1.4rem"
+components:
+  button-primary:
+    backgroundColor: "{colors.signal-teal}"
+    textColor: "{colors.ink-on-teal}"
+    rounded: "{rounded.control}"
+    padding: "0.7rem 1rem"
+  button-outline:
+    backgroundColor: "transparent"
+    textColor: "{colors.text}"
+    rounded: "{rounded.control}"
+    padding: "0.7rem 1rem"
+  button-hit:
+    backgroundColor: "transparent"
+    textColor: "{colors.text}"
+    rounded: "{rounded.control}"
+    padding: "0.55rem 0.9rem"
+    height: "44px"
+  button-ghost:
+    backgroundColor: "transparent"
+    textColor: "{colors.text-dim}"
+    rounded: "{rounded.control}"
+    padding: "0.25rem 0.8rem"
+  card:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.card}"
+  input:
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.control}"
+    padding: "0.38rem 0.6rem 0.38rem 1.9rem"
+  chip:
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.text-dim}"
+    rounded: "{rounded.pill}"
+    padding: "0.22rem 0.58rem"
+  nav-link:
+    backgroundColor: "transparent"
+    textColor: "{colors.text-nav}"
+    rounded: "{rounded.nav}"
+    padding: "0.56rem 0.68rem"
+---
+
+# Design System: Local AI Lab
+
+## Overview
+
+**Creative North Star: "The Instrument Rail"**
+
+The Instrument Rail is the left column of the Local AI Lab. It tells you which section you are in, whether a host is up, and that a routing check is not a grade. The rest of the page is the bench: machines, models, and the records those machines produced.
+
+Plain words come first. A control says what it does. Load, Unload, and Confirm are the actions that change a shared machine, so they are at least 44px tall. Technical names stay on the page. Plain English mode swaps labels and leaves every measurement alone.
+
+Depth is a stack of tones. The page is darkest, the rail is a step up, and a card is a step up from that. Signal teal marks a live host, the selected section, and a primary action. Cards do not float. A shadow appears on a toast or a tooltip, which actually sit above the page.
+
+**Key Characteristics:**
+
+- Rail is 228px, 64px when collapsed, and a top bar below 52rem.
+- Signal teal is `#36d6c3`. It is the live color and the primary action.
+- Body type is 14.5px SF Pro Text. Labels and meters use ui-monospace.
+- Load, Unload, and Confirm are at least 44px tall. Other small buttons stay small.
+- Reduced motion stops the slot shimmer and the rail's width transition.
+
+## Colors
+
+Night panels, one signal color, and four status colors. Normative values live in `assets/ui.css` `:root`. `assets/app.css` has an older palette; `ui.css` loads last and wins.
+
+### Primary
+
+- **Signal teal** (`#36d6c3`): Live host dot, selected rail item, primary button, and ready engine text. Text on a signal-teal fill is **Ink on teal** (`#08201c`).
+
+### Secondary
+
+- **Focus blue** (`#60a9ff`): Keyboard focus ring, 2px, 2px outside the control. The same hex is the info blue.
+
+### Tertiary
+
+- **Ready green** (`#4cd38c`): A model or host that is up.
+- **Warning amber** (`#f5b951`): Tight memory, a guardrail, a wait.
+- **Failure red** (`#f19186`): Offline, failed, or a destructive confirm.
+- **Session purple** (`#a78bfa`): A live session count. It is a status, not a second brand color.
+
+### Neutral
+
+- **Text** (`#eaf0f6`): Body copy on night panels.
+- **Dim text** (`#8a9eb3`): Secondary meter labels, including "Kernel & Power". Passes on a panel (`#131a22`).
+- **Nav text** (`#a8bacd`): Rail links, group labels, and the sentence "Routing checks, not scores." Passes on the rail face (`#101720`).
+- **Night** (`#0b0f14`): Page background.
+- **Rail** (`#0f151c`): Rail token. The painted rail runs from **Rail face** (`#101720`) down to `#0d131a`.
+- **Panel** (`#131a22`): Card and table ground. Cards add a top tone of `#141c24`.
+- **Raised panel** (`#19222c`): Inset wells and receipts.
+- **Drawer** (`#111820`): Model drawer and dialog ground.
+- **Hairline** (`#212e3b`): Default border.
+- **Strong hairline** (`#2e4052`): Inputs, the rail toggle, and toasts.
+- **Hover** (`#1e2a36`): Hover fill on rail controls and rows.
+
+**The Signal Rule.** Signal teal is for live state and the primary action. Status green, amber, red, and purple report a condition. They do not decorate a card.
+
+## Typography
+
+**Display font:** Space Grotesk (SIL OFL 1.1, bundled as `assets/space-grotesk.ttf`, no web requests) for titles,
+headings and dialog titles; added 27 Nov at Ian's request for more character than the system font.
+**Body font:** SF Pro Text, then Inter, then system-ui.
+**Label font:** ui-monospace, for meters, shortcuts, and group labels.
+
+**Character:** Plain sentences at body size. Uppercase mono labels mark a group or a meter name. They are not headlines.
+
+### Hierarchy
+
+- **Headline** (700, 1.15rem, −0.02em): The sticky page title.
+- **Title** (700, 1.25rem): One section heading. Machine cards are a smaller title under the Machines heading, not a second page title.
+- **Body** (400, 14.5px, line-height 1.45): Explanations, table cells, and the routing-check reminder. The reminder is 0.875rem (14px) so it stays body text.
+- **Label** (700, 0.66rem, 0.09em, uppercase): Rail group names and meter keys such as Kernel & Power.
+
+### Named Rules
+
+**The Plain Label Rule.** A control uses the action's name. Plain English mode may shorten the surrounding words. It does not change a number, a unit, or a host name.
+
+## Layout
+
+The page is two columns: a sticky rail and a scrolling bench. The rail holds eight sections, the host shortcut line, and the routing-check reminder. The bench order is Machines, Live session, Telemetry, Leaderboard, Models, Run a model, Benchmarks, then Blind judging, then the publishing footer.
+
+Below 82rem, fleet chips wrap the engine name instead of clipping it. Below 70rem, the run form stacks. Below 52rem, the rail becomes a horizontal top bar, the shortcut line and the reminder stay visible, and the duplicate host meters in the rail hide because the header already shows the hosts. Below 34rem, the fleet chip hides the model name and keeps the host.
+
+The network pill ("n/n online") stays in the header at every width. Sections clear the sticky header by 4.6rem when jumped to.
+
+## Elevation & Depth
+
+Depth is tonal. A card is lighter than the page and edged with a hairline. It does not cast a shadow. The active rail item and a running model row keep a 3px inset stripe because that state is easy to miss in a dense list. Decorative left stripes are not part of the system.
+
+### Shadow Vocabulary
+
+- **Toast** (`box-shadow: 0 12px 28px #000b`): A floating notice at the bottom right.
+- **Tooltip** (`box-shadow: 0 10px 26px #000a`): The collapsed-rail label and the mini meter tip.
+
+### Named Rules
+
+**The Tonal Layer Rule.** Panels separate by tone and a 1px edge. A shadow means the thing is floating above the page.
+
+## Shapes
+
+Corners are small and consistent. Cards are 0.68rem. Buttons, inputs, and drawers are about 0.45rem. Filter chips and status pills are full pills. The rail does not use large radii.
+
+Focus is a 2px focus-blue ring, 2px outside the control. It is the same ring on links, buttons, inputs, and summaries.
+
+## Components
+
+### Buttons
+
+- **Shape:** 0.45rem radius.
+- **Primary:** Signal teal fill, ink-on-teal label, 0.7rem 1rem, weight 600. Used for Smoke test.
+- **Outline:** Transparent fill, signal-teal border, same padding. Used for Capture and Compare.
+- **Hit:** Transparent fill, at least 44px tall, padding 0.55rem 0.9rem. Used for Load, Unload, and Confirm only.
+- **Ghost:** Hairline border, dim text, the original compact padding. Used for Copy, Expand, and transcript tools.
+- **Hover / Focus:** Hover lightens the fill to the hover tone or strengthens the border. Focus always draws the focus-blue ring.
+
+### Chips
+
+- **Style:** Pill, night fill, hairline, dim label.
+- **State:** The selected chip is `#143332` with a `#2c746c` border and signal-teal text.
+
+### Cards / Containers
+
+- **Corner style:** 0.68rem.
+- **Background:** Panel, with a slightly lighter top (`#141c24` to `#111820`).
+- **Shadow strategy:** None. See Elevation.
+- **Border:** 1px hairline.
+- **Internal padding:** 1.05rem 1.2rem.
+
+### Inputs / Fields
+
+- **Style:** Night fill, strong hairline, 0.45rem radius. Search has a leading icon and 1.9rem of left padding.
+- **Focus:** Focus-blue ring.
+- **Error / Disabled:** Disabled controls drop to 45% opacity. A failed action uses failure red for the message.
+
+### Navigation
+
+- **Style:** Eight text links with a 1.12rem icon. Group labels say Monitor and Workbench. Active item uses a teal inset stripe and the wash `#163336` to `#13252a`.
+- **Keyboard:** 1–8 jump sections. `[` or ⌘B collapses the rail. P toggles Plain English. `/` focuses model search. Arrow keys move inside a tab list.
+- **Dialogs:** The glossary and the model drawer trap Tab, set the page inert, and return focus to the control that opened them. Escape closes the glossary first, then the drawer.
+- **Phone:** The rail is a scrolling top bar. Shortcuts and "Routing checks, not scores." stay on screen.
+
+### Toast
+
+- **Style:** Raised night fill at 95% opacity, strong hairline, 0.48rem radius, the toast shadow.
+- **Motion:** Enters in 0.18s. Reduced motion does not add a new entrance. The slot shimmer on a loading meter is off when the user asks for less motion.
+
+## Do's and Don'ts
+
+### Do:
+
+- **Do** keep the rail as the way to move between the eight sections.
+- **Do** use Signal teal for a live state and the primary action.
+- **Do** keep Load, Unload, and Confirm at least 44px tall.
+- **Do** keep the network pill and the line "Routing checks, not scores." visible on a phone.
+- **Do** separate panels by tone and a hairline.
+
+### Don't:
+
+- **Don't** add brochure chrome: hero metrics, gradient text, glass panels, or marketing cards.
+- **Don't** grow every compact button to 44px. Copy and transcript tools stay compact.
+- **Don't** hide the engine name by clipping the fleet chip.
+- **Don't** put a left stripe on a card that already has a full border and a text label.
+- **Don't** report a routing check as a score.

@@ -1,0 +1,279 @@
+{
+ "jobs": [
+  {
+   "id": "j01",
+   "type": "transcode",
+   "input": "cap_03.mp4",
+   "in_s": 4.3,
+   "out_s": 10.6
+  },
+  {
+   "id": "j02",
+   "type": "poster",
+   "input": "cap_04.mp4",
+   "at_s": 3.9
+  },
+  {
+   "id": "j03",
+   "type": "poster",
+   "input": "cap_05.mp4",
+   "at_s": 2.6
+  },
+  {
+   "id": "j04",
+   "type": "transcode",
+   "input": "cap_02.mp4",
+   "in_s": 0.3,
+   "out_s": 5.0
+  },
+  {
+   "id": "j05",
+   "type": "transcode",
+   "input": "cap_03.mp4",
+   "in_s": 8.0,
+   "out_s": 12.2
+  },
+  {
+   "id": "j06",
+   "type": "poster",
+   "input": "cap_03.mp4",
+   "at_s": 19.5
+  },
+  {
+   "id": "j07",
+   "type": "poster",
+   "input": "cap_06.mp4",
+   "at_s": 10.0
+  },
+  {
+   "id": "j08",
+   "type": "caption",
+   "input": "cap_04.mp4",
+   "in_s": 1.3,
+   "out_s": 8.3,
+   "cues": [
+    {
+     "start_s": 0.3,
+     "end_s": 2.2,
+     "text": "Doors are sealed"
+    },
+    {
+     "start_s": 2.6,
+     "end_s": 4.1,
+     "text": "Two more gears"
+    },
+    {
+     "start_s": 4.9,
+     "end_s": 6.9,
+     "text": "Nice save!"
+    }
+   ]
+  },
+  {
+   "id": "j09",
+   "type": "transcode",
+   "input": "cap_04.mp4",
+   "in_s": 1.0,
+   "out_s": 7.6
+  },
+  {
+   "id": "j10",
+   "type": "caption",
+   "input": "cap_05.mp4",
+   "in_s": 2.5,
+   "out_s": 7.2,
+   "cues": [
+    {
+     "start_s": 0.3,
+     "end_s": 1.7,
+     "text": "Tide's turning"
+    },
+    {
+     "start_s": 2.4,
+     "end_s": 3.6,
+     "text": "Again? Again."
+    }
+   ]
+  },
+  {
+   "id": "j11",
+   "type": "transcode",
+   "input": "cap_04.mp4",
+   "in_s": 2.9,
+   "out_s": 7.7
+  },
+  {
+   "id": "j12",
+   "type": "transcode",
+   "input": "cap_05.mp4",
+   "in_s": 2.8,
+   "out_s": 10.9
+  },
+  {
+   "id": "j13",
+   "type": "caption",
+   "input": "cap_02.mp4",
+   "in_s": 5.1,
+   "out_s": 14.7,
+   "cues": [
+    {
+     "start_s": 0.3,
+     "end_s": 2.1,
+     "text": "Again? Again."
+    },
+    {
+     "start_s": 2.8,
+     "end_s": 3.9,
+     "text": "Again? Again."
+    },
+    {
+     "start_s": 4.4,
+     "end_s": 5.6,
+     "text": "Doors are sealed"
+    },
+    {
+     "start_s": 6.2,
+     "end_s": 7.6,
+     "text": "Tide's turning"
+    },
+    {
+     "start_s": 8.1,
+     "end_s": 9.5,
+     "text": "Hold the bridge"
+    }
+   ]
+  },
+  {
+   "id": "j14",
+   "type": "transcode",
+   "input": "cap_02.mp4",
+   "in_s": 3.4,
+   "out_s": 9.8
+  },
+  {
+   "id": "j15",
+   "type": "caption",
+   "input": "cap_06.mp4",
+   "in_s": 0.8,
+   "out_s": 8.2,
+   "cues": [
+    {
+     "start_s": 0.3,
+     "end_s": 2.1,
+     "text": "Out of ammo"
+    },
+    {
+     "start_s": 2.3,
+     "end_s": 4.1,
+     "text": "Out of ammo"
+    },
+    {
+     "start_s": 4.4,
+     "end_s": 5.9,
+     "text": "Wave three incoming"
+    }
+   ]
+  },
+  {
+   "id": "j16",
+   "type": "caption",
+   "input": "cap_02.mp4",
+   "in_s": 7.3,
+   "out_s": 15.1,
+   "cues": [
+    {
+     "start_s": 0.3,
+     "end_s": 2.0,
+     "text": "Nice save!"
+    },
+    {
+     "start_s": 2.7,
+     "end_s": 3.8,
+     "text": "Reroute power to the lamp"
+    },
+    {
+     "start_s": 4.6,
+     "end_s": 5.5,
+     "text": "Again? Again."
+    },
+    {
+     "start_s": 6.1,
+     "end_s": 6.9,
+     "text": "Two more gears"
+    }
+   ]
+  },
+  {
+   "id": "j17",
+   "type": "poster",
+   "input": "cap_02.mp4",
+   "at_s": 10.6
+  },
+  {
+   "id": "j18",
+   "type": "poster",
+   "input": "cap_01.mp4",
+   "at_s": 1.8
+  },
+  {
+   "id": "j19",
+   "type": "poster",
+   "input": "cap_01.mp4",
+   "at_s": 0.8
+  },
+  {
+   "id": "j20",
+   "type": "poster",
+   "input": "cap_06.mp4",
+   "at_s": 16.1
+  },
+  {
+   "id": "j21",
+   "type": "transcode",
+   "input": "cap_03.mp4",
+   "in_s": 12.2,
+   "out_s": 17.0
+  },
+  {
+   "id": "j22",
+   "type": "caption",
+   "input": "cap_02.mp4",
+   "in_s": 4.0,
+   "out_s": 12.1,
+   "cues": [
+    {
+     "start_s": 0.3,
+     "end_s": 1.1,
+     "text": "Combo x12"
+    },
+    {
+     "start_s": 1.3,
+     "end_s": 3.3,
+     "text": "Nice save!"
+    },
+    {
+     "start_s": 4.1,
+     "end_s": 4.9,
+     "text": "Combo x12"
+    },
+    {
+     "start_s": 5.5,
+     "end_s": 7.2,
+     "text": "Checkpoint reached"
+    }
+   ]
+  },
+  {
+   "id": "j23",
+   "type": "poster",
+   "input": "cap_01.mp4",
+   "at_s": 3.9
+  },
+  {
+   "id": "j24",
+   "type": "poster",
+   "input": "cap_05.mp4",
+   "at_s": 10.5
+  }
+ ]
+}

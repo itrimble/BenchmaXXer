@@ -1,0 +1,105 @@
+{
+  "benchmark": "noir-dead-air",
+  "checks": {
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "inputs": {
+      "keypad_first": {
+        "codes": "6/6",
+        "final_ok": true,
+        "notes": [],
+        "exit": 0
+      },
+      "testimony_first": {
+        "codes": "4/5",
+        "final_ok": false,
+        "notes": [
+          "#3 'link t_hale keypad': got 'no_link', want 'ok'",
+          "final: got {'accused': 'hale', 'clues': ['keypad', 't_hale'], 'deductions': [], 'ending': 'hunch', 'implicated': [], 'location': 'deck', 'turns': 4}, want {'location': 'deck', 'clues': ['keypad', 't_hale'], 'deductions': ['hale_lied'], 'implicated': ['hale'], 'ending': 'solved', 'accused': 'hale', 'turns': 5}"
+        ],
+        "exit": 0
+      },
+      "grease": {
+        "codes": "6/6",
+        "final_ok": true,
+        "notes": [],
+        "exit": 0
+      },
+      "wrong": {
+        "codes": "12/12",
+        "final_ok": true,
+        "notes": [],
+        "exit": 0
+      },
+      "hunch": {
+        "codes": "3/3",
+        "final_ok": true,
+        "notes": [],
+        "exit": 0
+      },
+      "errors": {
+        "codes": "21/21",
+        "final_ok": true,
+        "notes": [],
+        "exit": 0
+      },
+      "reload": {
+        "codes": "12/17",
+        "final_ok": false,
+        "notes": [
+          "#12 'go archive': got 'over', want 'ok'",
+          "#13 'inspect signout': got 'over', want 'ok'",
+          "#14 'link signout fusebox': got 'over', want 'ok'",
+          "#15 'link fusebox signout': got 'over', want 'already'",
+          "#16 'accuse hale': got 'over', want 'ok'",
+          "final: got {'accused': None, 'clues': ['fusebox', 'logbook', 't_hale'], 'deductions': [], 'ending': 'wrong', 'implicated': [], 'location': 'deck', 'turns': 4}, want {'location': 'archive', 'clues': ['fusebox', 'logbook', 'signout', 't_hale'], 'deductions': ['grease_trail'], 'implicated': ['hale'], 'ending': 'solved', 'accused': 'hale', 'turns': 8}"
+        ],
+        "exit": 0
+      },
+      "full": {
+        "codes": "16/19",
+        "final_ok": false,
+        "notes": [
+          "#13 'link t_oduya camera': got 'no_link', want 'ok'",
+          "#15 'link signout fusebox': got 'no_link', want 'ok'",
+          "#16 'link t_hale keypad': got 'no_link', want 'already'",
+          "final: got {'accused': 'hale', 'clues': ['camera', 'fusebox', 'keypad', 'logbook', 'mug', 'signout', 't_hale', 't_j4', 't_oduya', 't_venn'], 'deductions': ['hale_lied', 'oduya_lied'], 'ending': 'solved', 'implicated': ['hale'], 'location': 'booth', 'turns': 16}, want {'location': 'booth', 'clues': ['camera', 'fusebox', 'keypad', 'logbook', 'mug', 'signout', 't_hale', 't_j4', 't_oduya', 't_venn'], 'deductions': ['grease_trail', 'hale_lied', 'oduya_alibi', 'oduya_lied'], 'implicated': ['hale'], 'ending': 'solved', 'accused': 'hale', 'turns': 18}"
+        ],
+        "exit": 0
+      },
+      "split": {
+        "final_ok": true,
+        "notes": []
+      }
+    },
+    "determinism": true
+  },
+  "points": {
+    "command_codes (25)": 22.5,
+    "final_states (15)": 9.4,
+    "endings_two_chains_either_order_wrong_hunch (10)": 8,
+    "reload_in_run (5)": 0,
+    "save_across_runs (5)": 5,
+    "determinism (5)": 5,
+    "build (5)": 5
+  },
+  "manual": {
+    "playable_clarity": 20,
+    "evidence": 10
+  },
+  "scripted_total_of_70": 54.9,
+  "unreproduced_claims": [
+    "either-order",
+    "reload"
+  ],
+  "self_report": {
+    "two-chains": "pass",
+    "either-order": "pass",
+    "wrong-accusation": "pass",
+    "reload": "pass",
+    "determinism": "pass",
+    "playable": "untested"
+  }
+}

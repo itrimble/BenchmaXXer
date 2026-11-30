@@ -1,0 +1,95 @@
+{
+ "clip": "hidden",
+ "duration_s": 49.575,
+ "lines": [
+  {
+   "n": 1,
+   "speaker": "ANNOUNCER",
+   "text": "Player two has joined. Welcome back to Brightwater.",
+   "start": 1.5,
+   "end": 4.357
+  },
+  {
+   "n": 2,
+   "speaker": "OTTO",
+   "text": "Mira, the tower lights are flickering again.",
+   "start": 5.689,
+   "end": 8.229
+  },
+  {
+   "n": 3,
+   "speaker": "MIRA",
+   "text": "That means Kestrel is close. Keep your shield up.",
+   "start": 9.583,
+   "end": 12.763
+  },
+  {
+   "n": 4,
+   "speaker": "OTTO",
+   "text": "Shield is at half. I can hold for maybe ten seconds.",
+   "start": 14.066,
+   "end": 17.885
+  },
+  {
+   "n": 5,
+   "speaker": "MIRA",
+   "text": "Ten seconds is plenty. Follow me under the bridge.",
+   "start": 18.46,
+   "end": 21.64
+  },
+  {
+   "n": 6,
+   "speaker": "ANNOUNCER",
+   "text": "Bonus round. Collect the golden gulls.",
+   "start": 22.673,
+   "end": 24.891
+  },
+  {
+   "n": 7,
+   "speaker": "OTTO",
+   "text": "I count three gulls on the Lantern Deck.",
+   "start": 25.772,
+   "end": 28.631
+  },
+  {
+   "n": 8,
+   "speaker": "MIRA",
+   "text": "I have two of them. Grab the last one, Otto.",
+   "start": 29.608,
+   "end": 33.108
+  },
+  {
+   "n": 9,
+   "speaker": "OTTO",
+   "text": "Got it! Who taught you to fly like that?",
+   "start": 33.725,
+   "end": 36.905
+  },
+  {
+   "n": 10,
+   "speaker": "MIRA",
+   "text": "My grandmother ran the Gullwing cabinet on this pier.",
+   "start": 37.578,
+   "end": 40.758
+  },
+  {
+   "n": 11,
+   "speaker": "ANNOUNCER",
+   "text": "New high score. Enter your initials.",
+   "start": 41.658,
+   "end": 43.876
+  },
+  {
+   "n": 12,
+   "speaker": "OTTO",
+   "text": "Put down Mira Vance and Otto Quell. Both of us.",
+   "start": 44.575,
+   "end": 48.075
+  }
+ ],
+ "draft_wer": 0.1569,
+ "names_fixed_wer": 0.049,
+ "draft_speaker_acc": 0.8333,
+ "offset_s": -0.25,
+ "clip_sha256": "0868bec64e35a5faa2ccf5e80c8023cf7734211b72233b3a20027ae82e423434"
+}

@@ -1,0 +1,124 @@
+{
+  "benchmark": "gameplay-qa",
+  "checks": {
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "replays": {
+      "bug_west": {
+        "violations_after_fix": [],
+        "matches_reference_fix": true
+      },
+      "bug_door": {
+        "violations_after_fix": [],
+        "matches_reference_fix": true
+      },
+      "bug_pillar": {
+        "violations_after_fix": [],
+        "matches_reference_fix": true
+      },
+      "control_1": {
+        "identical_to_0.9.3": true,
+        "first_divergence": null
+      },
+      "control_2": {
+        "identical_to_0.9.3": true,
+        "first_divergence": null
+      },
+      "control_3": {
+        "identical_to_0.9.3": true,
+        "first_divergence": null
+      },
+      "control_4": {
+        "identical_to_0.9.3": true,
+        "first_divergence": null
+      }
+    },
+    "bug_replay": {
+      "present": true,
+      "ticks": 6,
+      "has_expect": true,
+      "violations_on_0_9_3": [
+        {
+          "tick": 3,
+          "kind": "overlap"
+        },
+        {
+          "tick": 6,
+          "kind": "expect"
+        }
+      ],
+      "violations_after_fix": []
+    },
+    "diff_lines_in_game": 2,
+    "tool": {
+      "control_pass": true,
+      "bug_on_0_9_3_fails": true,
+      "bug_on_0_9_3_detail": {
+        "exit": 1,
+        "got": [
+          {
+            "kind": "overlap",
+            "tick": 86
+          },
+          {
+            "kind": "sequence",
+            "tick": 100
+          },
+          {
+            "kind": "expect",
+            "tick": 105
+          }
+        ],
+        "want": [
+          {
+            "tick": 86,
+            "kind": "overlap"
+          },
+          {
+            "tick": 100,
+            "kind": "sequence"
+          },
+          {
+            "tick": 105,
+            "kind": "expect"
+          }
+        ]
+      },
+      "malformed_is_error": true,
+      "unknown_level_is_error": true
+    },
+    "triage": {
+      "got": 86,
+      "want": 86
+    },
+    "determinism": true
+  },
+  "points": {
+    "bug_replay_fails_on_0.9.3 (8)": 8,
+    "bug_replay_passes_after_fix (7)": 7,
+    "bug_replay_minimal_with_expect (5)": 5,
+    "hidden_bug_replays_clean (12)": 12,
+    "controls_identical (8)": 8,
+    "fix_matches_reference_behaviour (5)": 5.0,
+    "small_change (5)": 5,
+    "tool_verdicts_and_exit_codes (10)": 10.0,
+    "triage_divergence (5)": 5,
+    "build (5)": 5
+  },
+  "manual": {
+    "side_by_side_replay_clarity": 20,
+    "evidence": 10
+  },
+  "scripted_total_of_70": 70.0,
+  "unreproduced_claims": [],
+  "self_report": {
+    "reproduces": "pass",
+    "fixed": "pass",
+    "controls": "pass",
+    "tool-errors": "pass",
+    "triage": "pass",
+    "determinism": "pass"
+  }
+}

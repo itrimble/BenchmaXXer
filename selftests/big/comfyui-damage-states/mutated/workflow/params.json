@@ -1,0 +1,48 @@
+{
+ "source": [
+  "10",
+  "image"
+ ],
+ "flood_mask": [
+  "11",
+  "image"
+ ],
+ "restore_mask": [
+  "12",
+  "image"
+ ],
+ "seed": [
+  [
+   "32",
+   "seed"
+  ],
+  [
+   "42",
+   "seed"
+  ],
+  [
+   "62",
+   "seed"
+  ]
+ ],
+ "strength": [
+  [
+   "32",
+   "denoise"
+  ],
+  [
+   "42",
+   "denoise"
+  ],
+  [
+   "62",
+   "denoise"
+  ]
+ ],
+ "default_strength": 0.8,
+ "outputs": {
+  "baseline": "50",
+  "flooded": "51",
+  "restored": "52"
+ }
+}

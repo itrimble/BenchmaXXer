@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "ambient-deep",
+      "file": "ambient_deep.wav",
+      "license": "CC0-1.0",
+      "origin": "OpenGameArt, via the faceless-video pipeline",
+      "sha256": "6ad12d4d4c744150c04e6b6c1f7e858079b23d01a92d47edcd1e951674600a44",
+      "pre_looped": true,
+      "seconds": 8.0
+    },
+    {
+      "id": "water-flow-loop",
+      "file": "water_flow_loop.wav",
+      "license": "CC0-1.0",
+      "origin": "OpenGameArt, via the faceless-video pipeline",
+      "sha256": "3e20ea4957e96e69d502ae8150756f3c47745c5199cae636bc20779bd4bde3fc",
+      "pre_looped": true,
+      "seconds": 1.6
+    },
+    {
+      "id": "music-underwater",
+      "file": "music_underwater.wav",
+      "license": "CC0-1.0",
+      "origin": "OpenGameArt CC0 Music, via the faceless-video pipeline",
+      "sha256": "de955d574b51ad0493c4e9c98286c7687a1241c9edb7cd0e4f61e85c225b0ff1",
+      "pre_looped": false,
+      "seconds": 40.0,
+      "notes": "Pass --bpm to cut a bar-aligned loop. No tempo is stored for this file."
+    }
+  ]
+}

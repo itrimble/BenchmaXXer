@@ -1,0 +1,98 @@
+{
+  "benchmark": "two-box-finale",
+  "checks": {
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "test": {
+      "pass": true,
+      "log": ""
+    },
+    "single": {
+      "exit": 0,
+      "wall_s": 7.12,
+      "valid": 24,
+      "of": 24,
+      "problems": [],
+      "invalid": {},
+      "log": ""
+    },
+    "dual": {
+      "exit": 0,
+      "wall_s": 4.25,
+      "valid": 24,
+      "of": 24,
+      "problems": [],
+      "invalid": {},
+      "log": ""
+    },
+    "rerun_noop": false,
+    "worker_kill": {
+      "killed_job": "j15",
+      "exit": 1,
+      "valid": 23,
+      "of": 24,
+      "problems": [],
+      "invalid": {
+        "j15": "None NonexNone None 0.000s/7.400s diff 999.0, cues 0/3 mismatch"
+      },
+      "done_once": false,
+      "retried": false,
+      "respawned": true
+    },
+    "runner_kill": {
+      "killed_after": 8,
+      "exit": 0,
+      "valid": 24,
+      "of": 24,
+      "problems": [],
+      "invalid": {},
+      "redone": [
+        "j08",
+        "j09",
+        "j12",
+        "j13",
+        "j14",
+        "j15",
+        "j16",
+        "j22"
+      ],
+      "done_once": false
+    },
+    "schema_ok": true,
+    "speedup": 1.675
+  },
+  "points": {
+    "dual-mode artifacts valid (20)": 20.0,
+    "single-mode artifacts valid (8)": 8.0,
+    "stable artifact IDs (8)": 0,
+    "no duplicates or leftovers (6)": 6,
+    "worker kill recovery (12)": 5.8,
+    "makespan two vs one (6)": 6.0,
+    "runner kill and resume (10)": 4.0,
+    "trace and manifest (4)": 4,
+    "re-run is a no-op (4)": 0,
+    "build and test (2)": 2
+  },
+  "manual": {
+    "queue_view": 10,
+    "evidence": 10
+  },
+  "scripted_total_of_80": 55.8,
+  "self_report": {
+    "single-mode": "pass",
+    "two-worker-mode": "pass",
+    "stable-ids": "pass",
+    "no-duplicates": "pass",
+    "worker-interruption": "pass",
+    "resume": "pass",
+    "makespan": "pass"
+  },
+  "unreproduced_claims": [
+    "stable-ids",
+    "no-duplicates",
+    "worker-interruption",
+    "resume"
+  ]
+}

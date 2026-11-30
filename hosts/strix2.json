@@ -1,0 +1,219 @@
+{
+ "host": "strix2",
+ "checked_at": "2026-11-26T17:14:00Z",
+ "generated_by": "bench-setup inventory.py (stdlib, run over ssh)",
+ "os": {
+  "kernel": "7.2.15-4-omarchy",
+  "omarchy": "4.5.0-3"
+ },
+ "compilers": {
+  "gcc": {
+   "path": "/usr/bin/gcc",
+   "version": "16.2.1"
+  },
+  "g++": {
+   "path": "/usr/bin/g++",
+   "version": "16.2.1"
+  },
+  "clang": {
+   "path": "/usr/bin/clang",
+   "version": "23.1.3"
+  },
+  "rocm_clang": {
+   "path": "/opt/rocm/lib/llvm/bin/clang",
+   "version": "22.0.0git"
+  }
+ },
+ "build": {
+  "cmake": {
+   "path": "/usr/bin/cmake",
+   "version": "4.4.4"
+  },
+  "ninja": {
+   "path": "/usr/bin/ninja",
+   "version": "1.13.2"
+  },
+  "make": {
+   "path": "/usr/bin/make",
+   "version": "4.4.1"
+  },
+  "pkg-config": {
+   "path": "/usr/bin/pkg-config",
+   "version": "3.0.10"
+  },
+  "git": {
+   "path": "/usr/bin/git",
+   "version": "2.56.0"
+  },
+  "glslc": {
+   "path": "/usr/bin/glslc",
+   "version": "2026.4"
+  }
+ },
+ "rocm": {
+  "hipconfig": "7.2.53211-9999",
+  "path": "/opt/rocm"
+ },
+ "libraries": {
+  "sdl2": {
+   "pkg_config": "sdl2",
+   "version": "2.32.74"
+  },
+  "sdl3": {
+   "pkg_config": "sdl3",
+   "version": "3.4.18"
+  },
+  "raylib": {
+   "pkg_config": "raylib",
+   "version": "6.2.0"
+  },
+  "glfw": {
+   "pkg_config": "glfw3",
+   "version": "3.5.1"
+  },
+  "glew": {
+   "pkg_config": "glew",
+   "version": "2.3.1"
+  },
+  "openal": {
+   "pkg_config": "openal",
+   "version": "1.25.2"
+  },
+  "sndfile": {
+   "pkg_config": "sndfile",
+   "version": "1.2.2"
+  },
+  "vulkan": {
+   "pkg_config": "vulkan",
+   "version": "1.4.363"
+  }
+ },
+ "engines": {
+  "godot": {
+   "path": "/usr/bin/godot",
+   "version": "4.7.2.stable.arch_linux.ed1daf0bf"
+  },
+  "blender": {
+   "path": "/usr/bin/blender",
+   "version": "5.2.2"
+  },
+  "Xvfb": {
+   "path": "/usr/bin/Xvfb",
+   "version": "21.1.25-2"
+  },
+  "xvfb_package": "21.1.25-2"
+ },
+ "media": {
+  "ffmpeg": {
+   "path": "/usr/bin/ffmpeg",
+   "version": "9.0.2"
+  },
+  "sox": {
+   "path": "/usr/bin/sox",
+   "version": "14.8.0.1"
+  }
+ },
+ "runtimes": {
+  "node": {
+   "path": "/usr/bin/node",
+   "version": "26.12.0"
+  },
+  "npm": {
+   "path": "/usr/bin/npm",
+   "version": "12.2.1"
+  },
+  "python3": {
+   "path": "/usr/bin/python3",
+   "version": "3.14.8"
+  },
+  "uv": {
+   "path": "/home/ian/.local/share/mise/installs/uv/latest/uv-x86_64-unknown-linux-gnu/uv",
+   "version": "0.13.9",
+   "shim": "/home/ian/.local/share/mise/shims/uv"
+  },
+  "docker": {
+   "path": "/usr/bin/docker",
+   "version": "29.9.2"
+  }
+ },
+ "browsers": {
+  "chromium": {
+   "path": "/usr/bin/chromium",
+   "version": "155.0.8059.84"
+  },
+  "playwright_cache": {
+   "path": "/home/ian/.cache/ms-playwright",
+   "builds": [
+    "chromium-1254",
+    "chromium_headless_shell-1254",
+    "ffmpeg-1013"
+   ]
+  },
+  "playwright_cli": {
+   "path": "/home/ian/.cache/bench-setup/playwright-1.65.0/node_modules/playwright",
+   "version": "1.65.0"
+  }
+ },
+ "whisper": {
+  "whisper-cli": "/home/ian/.local/src/whisper.cpp/build/bin/whisper-cli",
+  "on_path_link": "/home/ian/.local/bin/whisper-cli",
+  "tag": "v1.9.6",
+  "commit": "96ec4d9823e9d0211944172da35f9f29134af990",
+  "backend": "hip",
+  "model": {
+   "path": "/home/ian/models/media/whisper.cpp-ggml/ggml-large-v3-turbo.bin",
+   "bytes": 1624555275
+  },
+  "hf_weights_dir": "/home/ian/models/media/openai-whisper-large-v3-turbo"
+ },
+ "comfyui": {
+  "path": "/home/ian/.local/share/fleet-ai/ComfyUI",
+  "version": "0.46.3",
+  "venv_python": "/home/ian/.local/share/fleet-ai/venv/bin/python",
+  "custom_nodes": [
+   "ComfyUI-GGUF"
+  ],
+  "diffusion_models": [
+   {
+    "path": "/home/ian/models/extras/qwen-image-2.1-q4km/qwen-image-2.1-Q4_K_M.gguf",
+    "bytes": 4604557984
+   }
+  ],
+  "text_encoders": [
+   {
+    "path": "/home/ian/.local/share/fleet-ai/ComfyUI/models/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+    "bytes": 9350798360
+   }
+  ],
+  "vae": [
+   {
+    "path": "/home/ian/.local/share/fleet-ai/ComfyUI/models/vae/qwen_image_2.1_vae_bf16.safetensors",
+    "bytes": 675509688
+   }
+  ],
+  "extra_model_paths": "/home/ian/.local/share/fleet-ai/ComfyUI/extra_model_paths.yaml"
+ },
+ "hermes": {
+  "path": "/home/ian/.local/bin/hermes",
+  "version": "Hermes Agent v0.23.3+1139.g084538c (2026.9.24) \u00b7 stable \u00b7 local 084538cdb605",
+  "commit": "084538cdb605f3aeacbbeb32903bceefed59a905"
+ },
+ "llama_cpp": {
+  "path": "/home/ian/.local/src/llama.cpp",
+  "tag": "b12779",
+  "commit": "28148b5f06666bf44e0975f2980960672c1f94d9",
+  "hip_bin": "/home/ian/.local/src/llama.cpp/build/bin",
+  "vulkan_bin": "/home/ian/.local/src/llama.cpp/build-vk/bin"
+ },
+ "npm_offline_cache": {
+  "cache": "/home/ian/.npm/_cacache",
+  "fixtures": [
+   "NotepadClone2",
+   "_lockfiles-from-strix1",
+   "golfprompt-minimax",
+   "product-diary",
+   "sprout-clockwork-orchard",
+   "tex-murphy-book-gumroad"
+  ]
+ }
+}

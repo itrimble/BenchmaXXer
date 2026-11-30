@@ -1,0 +1,35 @@
+{
+ "images": {
+  "platform": [
+   "10",
+   "image"
+  ],
+  "worker": [
+   "20",
+   "image"
+  ],
+  "control_room": [
+   "30",
+   "image"
+  ]
+ },
+ "seed": [
+  [
+   "13",
+   "seed"
+  ],
+  [
+   "23",
+   "seed"
+  ],
+  [
+   "33",
+   "seed"
+  ]
+ ],
+ "outputs": {
+  "shot_1": "15",
+  "shot_2": "25",
+  "shot_3": "35"
+ }
+}

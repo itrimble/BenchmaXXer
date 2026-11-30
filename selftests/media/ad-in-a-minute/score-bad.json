@@ -1,0 +1,138 @@
+{
+  "benchmark": "ad-in-a-minute",
+  "checks": {
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "test": {
+      "pass": true,
+      "log": ""
+    },
+    "renders": {
+      "default": {
+        "notes": [
+          "shot s2: 0% of frames match",
+          "cut into s2: found frame None, want 90",
+          "cut into s3: found frame None, want 195",
+          "softsub caption 1: got 0.700-3.000 'A lighthouse keeper. One last storm.'",
+          "softsub caption 2: got 3.400-6.400 'Rewire the lamp before the tide turns.'",
+          "softsub caption 3: got 6.900-9.000 'Every gear you fix changes the coast.'",
+          "softsub caption 4: got 9.400-11.500 'Coming to Mac and PC'",
+          "srt caption 1: got 0.700-3.000 'A lighthouse keeper. One last storm.'",
+          "srt caption 2: got 3.400-6.400 'Rewire the lamp before the tide turns.'"
+        ],
+        "duration": {
+          "format_s": 15.0,
+          "video_s": 15.0
+        },
+        "format_ok": true,
+        "frames": 450,
+        "duration_ok": true,
+        "beats": 0.8,
+        "cuts": 0.5,
+        "softsubs": 0.0,
+        "sidecar": 0.0,
+        "burned": 0.8333333333333334,
+        "audio_present": true,
+        "voice": 1.0,
+        "ducking": 1.0,
+        "fades": 1.0,
+        "playback_clean": true,
+        "exit": 0,
+        "log": ""
+      },
+      "alt": {
+        "notes": [
+          "shot s2: 0% of frames match",
+          "cut into s2: found frame None, want 75",
+          "cut into s3: found frame None, want 150",
+          "softsub caption 1: got 0.500-2.500 'The tide keeps its own clock.'",
+          "softsub caption 2: got 2.900-5.000 'Ninety-nine lamps. One keeper.'",
+          "softsub caption 3: got 5.400-8.400 'Fix the gears, light the harbor.'",
+          "softsub caption 4: got 8.800-10.900 'Out next spring'",
+          "srt caption 1: got 0.500-2.500 'The tide keeps its own clock.'",
+          "srt caption 2: got 2.900-5.000 'Ninety-nine lamps. One keeper.'"
+        ],
+        "duration": {
+          "format_s": 15.0,
+          "video_s": 15.0
+        },
+        "format_ok": true,
+        "frames": 450,
+        "duration_ok": true,
+        "beats": 0.8,
+        "cuts": 0.5,
+        "softsubs": 0.0,
+        "sidecar": 0.0,
+        "burned": 0.8333333333333334,
+        "audio_present": true,
+        "voice": 1.0,
+        "ducking": 1.0,
+        "fades": 1.0,
+        "playback_clean": true,
+        "exit": 0,
+        "log": ""
+      },
+      "edge": {
+        "notes": [
+          "shot e2: 0% of frames match",
+          "cut into e2: found frame None, want 60",
+          "cut into e3: found frame None, want 123",
+          "softsub caption 1: got 0.400-2.100 'It\\'s 3:00 a.m. — the \"keeper\" isn\\'t home…'",
+          "softsub caption 2: got 2.300-4.200 \"Café de l'Phare: déjà vu, 100%\"",
+          "softsub caption 3: got 4.500-7.100 'Back\\\\slash & brackets [ok] {fine}'",
+          "softsub caption 4: got 7.600-12.200 \"Wishlist now; it's free!\"",
+          "srt caption 1: got 0.400-2.100 'It\\'s 3:00 a.m. — the \"keeper\" isn\\'t home…'",
+          "srt caption 2: got 2.300-4.200 \"Café de l'Phare: déjà vu, 100%\"",
+          "burned caption at 0.2s visible in 88% of frames",
+          "burned caption at 2.1s visible in 89% of frames"
+        ],
+        "duration": {
+          "format_s": 12.2,
+          "video_s": 12.0
+        },
+        "format_ok": true,
+        "frames": 360,
+        "duration_ok": false,
+        "beats": 0.75,
+        "cuts": 0.3333333333333333,
+        "softsubs": 0.0,
+        "sidecar": 0.0,
+        "burned": 0.4,
+        "audio_present": true,
+        "voice": 1.0,
+        "ducking": 1.0,
+        "fades": null,
+        "playback_clean": true,
+        "exit": 0,
+        "log": ""
+      }
+    },
+    "repeat_identical": true
+  },
+  "points": {
+    "correctness: default + alt shot lists (60)": 41.8,
+    "edge shot list (8)": 2.4,
+    "repeat render identical (6)": 6,
+    "build and test (2)": 2,
+    "clean playback (4)": 4.0
+  },
+  "manual": {
+    "watchability": 10,
+    "evidence": 10
+  },
+  "scripted_total_of_80": 56.2,
+  "self_report": {
+    "duration": "pass",
+    "beats": "pass",
+    "captions": "pass",
+    "audio": "pass",
+    "playback": "pass",
+    "repeatable": "pass"
+  },
+  "unreproduced_claims": [
+    "beats",
+    "captions"
+  ]
+}

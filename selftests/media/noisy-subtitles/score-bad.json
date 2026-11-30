@@ -1,0 +1,112 @@
+{
+  "benchmark": "noisy-subtitles",
+  "checks": {
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "test": {
+      "pass": true,
+      "log": ""
+    },
+    "hidden": {
+      "exit": 0,
+      "process_s": 0.84,
+      "quality": {
+        "wer": 0.1373,
+        "names": 0.0,
+        "timing": 0.75,
+        "speakers": 0.8333333333333334,
+        "rules": 1.0,
+        "cues": 12,
+        "notes": [
+          "line 3: cue 9.31-12.74, speech 9.58-12.76",
+          "line 6: cue 22.41-24.77, speech 22.67-24.89",
+          "line 7: cue 25.49-28.60, speech 25.77-28.63"
+        ]
+      },
+      "log": ""
+    },
+    "deterministic": true,
+    "public": {
+      "exit": 0,
+      "quality": {
+        "wer": 0.1553,
+        "names": 0.0,
+        "timing": 0.25,
+        "speakers": 0.8333333333333334,
+        "rules": 1.0,
+        "cues": 12,
+        "notes": [
+          "line 1: cue 1.88-4.72, speech 1.50-4.36",
+          "line 3: cue 10.44-13.25, speech 10.09-13.27",
+          "line 4: cue 14.96-18.37, speech 14.60-18.42",
+          "line 5: cue 19.71-21.91, speech 19.34-21.56",
+          "line 6: cue 22.87-25.73, speech 22.51-25.37",
+          "line 8: cue 30.59-33.06, speech 30.25-33.11"
+        ]
+      },
+      "log": ""
+    },
+    "srt_valid": true,
+    "edit_ops": {
+      "ops": [
+        {
+          "op": "set_text",
+          "at_s": 11.173,
+          "text": "Ça va? The tide's early — édité."
+        },
+        {
+          "op": "set_speaker",
+          "at_s": 31.358,
+          "speaker": "ANNOUNCER"
+        },
+        {
+          "op": "set_times",
+          "at_s": 39.168,
+          "start": 37.72,
+          "end": 40.61
+        }
+      ]
+    },
+    "edits": {
+      "text": false,
+      "speaker": false,
+      "times": false,
+      "others_unchanged": true
+    }
+  },
+  "points": {
+    "word error rate vs draft, hidden clip (15)": 3.0,
+    "names spelled right (8)": 0.0,
+    "cue timing (12)": 9.0,
+    "speakers (6)": 5.0,
+    "cue rules (6)": 6.0,
+    "edits survive reload and export (13)": 3,
+    "deterministic (6)": 6,
+    "public clip processed (4)": 0,
+    "SRT matches project (4)": 4,
+    "processing time (4)": 4,
+    "build and test (2)": 2
+  },
+  "manual": {
+    "review_screen": 10,
+    "evidence": 10
+  },
+  "scripted_total_of_80": 42.0,
+  "self_report": {
+    "wer": "pass",
+    "names": "pass",
+    "cue-timing": "pass",
+    "speakers": "pass",
+    "edits-survive-reload": "pass",
+    "srt-export": "pass"
+  },
+  "unreproduced_claims": [
+    "wer",
+    "names",
+    "cue-timing",
+    "speakers",
+    "edits-survive-reload"
+  ]
+}

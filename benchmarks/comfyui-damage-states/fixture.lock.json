@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "benchmark": "comfyui-damage-states",
+ "kind": "image-cache",
+ "generated_at": "2026-11-28T20:52:47-0600",
+ "generator": "benchmarks/comfyui-damage-states/evaluator/make_fixtures.py, bf16 Qwen-Image 2.1 on strix1 (ComfyUI 0.46.3, Comfy Kitchen attention)",
+ "reviewed": "stills and sources picked by Ian on 28 Nov from bf16 test renders (seeds in make_fixtures.py)",
+ "note": "Lives in the controller's cache (~/.cache/bench-fixtures/<id>/ or BENCH_FIXTURE_ROOT), never in the repo or under work/. fixture/ is the candidate and scorer copy; hidden/ is the scorer's only.",
+ "file_count": 14,
+ "files": {
+  "fixture/masks/greenhouse_flood.png": "a2e4059634c1a8db70dab5c31f4d3241998b47fdfc0252582e620fe19ec3a312",
+  "fixture/masks/greenhouse_restore.png": "4f1413db30f6aa372fb70bdb3f03eac6eaac778d01a49e6a48a8da7de188ab21",
+  "fixture/masks/station_flood.png": "7c6107d7ab162da7c7c4fc85e94d97b94611f49b17095a15253e6d6a5ee644ae",
+  "fixture/masks/station_restore.png": "2f42b0a340a7e48237122da00e8f5a27fed05821e1ec277ffef6c1b252e3e868",
+  "fixture/models.json": "546a919059fac238699eaba6d1c21555dfaa7d7bf1267d6a0be16aeff8743918",
+  "fixture/sources/greenhouse.png": "2f0c2851d6cab456ac3848f233e075f8cd56c82e776a8c3442d62c6680a7339d",
+  "fixture/sources/station.png": "e4221e272a245e855d12ec6ecc9884ac0c9527ac1826dbc24e106bd21775d41a",
+  "hidden/fixture_hashes.json": "6fd680af2427fe4fe3f5f1cdd4474ee4c4d9b4144020acc3bb845268cf2a1439",
+  "hidden/graphs/foundry.api.json": "0adf9baeded264c1c2d04123091eac5878333739fea61a25fb40e389158668ef",
+  "hidden/graphs/greenhouse.api.json": "c1c16a3882a9f0d5e8ea857866f5fc54d30db44f6c8ccd08593dbf6a4c420411",
+  "hidden/graphs/station.api.json": "1b037f47f5551aee5348dc95a642c862a60f5f0810294937f4894b3579308f7d",
+  "hidden/masks/foundry_flood.png": "7efa318a2c66160f18d2beef6cb42d7aebb188e7b607ec3033cff3aa68dd1e58",
+  "hidden/masks/foundry_restore.png": "42cca47e90d75afdc59352698cd8823c9311fcf9c3da527f0a7a24b04631a3fa",
+  "hidden/sources/foundry.png": "2ca2e546e5416be8267950ea8dbe9b7ec7d44c38af1a8b54215d5631c5ffba5b"
+ }
+}

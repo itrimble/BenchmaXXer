@@ -1,0 +1,65 @@
+{
+ "schema": 1,
+ "benchmark": "noisy-subtitles",
+ "generated_at": "2026-11-28T15:55:09+00:00",
+ "generator": "benchmarks/noisy-subtitles/evaluator/make_speech.py (strix2, Kokoro 0.9.4 on CPU) + make_fixture.py (this Mac)",
+ "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+ "dest": "fixture",
+ "stage_subdir": "public/candidate",
+ "hash_order": "posix-path",
+ "note": "The whole tree is the scorer's --fixture-root; only public/candidate is copied into work/fixture. hidden/ and every truth.json stay with the evaluator. speech.json records the Kokoro model and voice hashes.",
+ "tree_sha256": "fc0a2e8691046cc7e636686f601202ac7c716a4236fb4fdc683cbfa0e0de70e0",
+ "file_count": 12,
+ "total_bytes": 6894867,
+ "files": {
+  "SHA256SUMS": {
+   "sha256": "209ee5dba5f3526093531cdabacfb39fe56f4f43a752ccac935ce02439741f3d",
+   "bytes": 1028
+  },
+  "hidden/candidate/clip.mp4": {
+   "sha256": "9bb06acd48c61abb1bd33d9dc3caa63eb3d354fbec8d427b2a917e9ac974c1be",
+   "bytes": 3413382
+  },
+  "hidden/candidate/draft.json": {
+   "sha256": "2fa270c0c913f3a0c190f1d1a793ac716aca59943fc99d3590650c17a65022de",
+   "bytes": 10069
+  },
+  "hidden/candidate/glossary.json": {
+   "sha256": "166b03efab0de0208794d4455997dff5182523cb045a989fce622f218c6902d8",
+   "bytes": 227
+  },
+  "hidden/candidate/speakers.json": {
+   "sha256": "0454f1679597872489a75f7e1229cb035318bf024f8476387c14a9f55c1db8fe",
+   "bytes": 59
+  },
+  "hidden/truth.json": {
+   "sha256": "a5136769c898423f54ef22cf2d1583882638de9a56c314c43a4af54f93186dfa",
+   "bytes": 1923
+  },
+  "public/candidate/clip.mp4": {
+   "sha256": "90be1cd4a34077867401d25e417c3813908aef780c3bfb233d202a10378e3075",
+   "bytes": 3455516
+  },
+  "public/candidate/draft.json": {
+   "sha256": "89f3b76f1e33e6d313aba138f37ad02d0475f84fdbc71b3f010921d56d3303a2",
+   "bytes": 9789
+  },
+  "public/candidate/glossary.json": {
+   "sha256": "166b03efab0de0208794d4455997dff5182523cb045a989fce622f218c6902d8",
+   "bytes": 227
+  },
+  "public/candidate/speakers.json": {
+   "sha256": "0454f1679597872489a75f7e1229cb035318bf024f8476387c14a9f55c1db8fe",
+   "bytes": 59
+  },
+  "public/truth.json": {
+   "sha256": "1d0ca5e44b1733dcfa23f23cf56fc096d1c08a7542996ff85ffede17db488c3f",
+   "bytes": 1932
+  },
+  "speech.json": {
+   "sha256": "781f6bd5211fe24d0e4461a47ded56b8648f798a30e10549f170366cc4198da1",
+   "bytes": 656
+  }
+ },
+ "sha256sums": "9bb06acd48c61abb1bd33d9dc3caa63eb3d354fbec8d427b2a917e9ac974c1be  ./hidden/candidate/clip.mp4\n2fa270c0c913f3a0c190f1d1a793ac716aca59943fc99d3590650c17a65022de  ./hidden/candidate/draft.json\n166b03efab0de0208794d4455997dff5182523cb045a989fce622f218c6902d8  ./hidden/candidate/glossary.json\n0454f1679597872489a75f7e1229cb035318bf024f8476387c14a9f55c1db8fe  ./hidden/candidate/speakers.json\na5136769c898423f54ef22cf2d1583882638de9a56c314c43a4af54f93186dfa  ./hidden/truth.json\n90be1cd4a34077867401d25e417c3813908aef780c3bfb233d202a10378e3075  ./public/candidate/clip.mp4\n89f3b76f1e33e6d313aba138f37ad02d0475f84fdbc71b3f010921d56d3303a2  ./public/candidate/draft.json\n166b03efab0de0208794d4455997dff5182523cb045a989fce622f218c6902d8  ./public/candidate/glossary.json\n0454f1679597872489a75f7e1229cb035318bf024f8476387c14a9f55c1db8fe  ./public/candidate/speakers.json\n1d0ca5e44b1733dcfa23f23cf56fc096d1c08a7542996ff85ffede17db488c3f  ./public/truth.json\n781f6bd5211fe24d0e4461a47ded56b8648f798a30e10549f170366cc4198da1  ./speech.json\n"
+}

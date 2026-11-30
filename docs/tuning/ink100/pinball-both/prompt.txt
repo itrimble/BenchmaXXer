@@ -1,0 +1,23 @@
+You are an expert game developer. Write a complete, playable, original
+space-themed pinball game (your own table design and name; do not copy any
+existing pinball game) as a SINGLE self-contained index.html file using only
+HTML5 canvas and vanilla JavaScript. No libraries, no external assets, no
+explanations before or after the code.
+
+Requirements:
+- 600x800 canvas, fixed-timestep physics (120 Hz) with a render loop on
+  requestAnimationFrame.
+- Ball physics: gravity, velocity, circle-vs-line-segment and circle-vs-circle
+  collisions with restitution, sub-stepping to prevent tunneling.
+- Table: curved top arch, left/right slingshots, inlanes/outlanes, a plunger lane.
+- Two flippers (Z / left arrow, / or right arrow) with angular velocity
+  transferred to the ball on hit.
+- Spacebar plunger: hold to charge, release to launch.
+- Three round pop bumpers, drop targets, and a spinner, each with score values.
+- HUD: score, ball number (3 balls), high score saved to localStorage.
+- Missions: lighting all rollover lanes gives a bonus multiplier.
+- Procedural sound effects with the Web Audio API (no audio files).
+- Game over and restart on Enter.
+- Clean, commented, modular code (Vec2, Ball, Flipper, Table, Game classes).
+
+Output only the complete code block.

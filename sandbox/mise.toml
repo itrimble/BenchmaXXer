@@ -1,0 +1,12 @@
+# Agent CLIs inside the benchmark sandbox: the exact versions strix1/strix2 ran on 2026-11-25, from the same
+# backends Omarchy uses (/etc/mise/conf.d/omarchy-tools.toml). Pinned, never auto-updated, so a run is repeatable.
+# Bump these together with the hosts and note the change in environments/linux-sandbox.md.
+[tools]
+claude = "2.1.332"
+codex = "0.172.0"
+opencode = "2.4.1"
+pi = "1.6.1"  # mise registry: aqua:earendil-works/pi, as on the hosts
+grok = "1.0.92"
+antigravity-cli = "1.5.17"
+"npm:@deepseek-ai/dsh" = "0.2.2-rc.5"
+"npm:@minimax-ai/code" = { version = "0.7.9", allow_builds = "better-sqlite3" }

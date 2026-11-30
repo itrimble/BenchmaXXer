@@ -1,0 +1,121 @@
+{
+  "benchmark": "kanban-board",
+  "checks": {
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "ops": {
+      "moves": {
+        "results": "8/8",
+        "board_ok": true,
+        "first_differences": []
+      },
+      "crud": {
+        "results": "10/10",
+        "board_ok": true,
+        "first_differences": []
+      },
+      "columns": {
+        "results": "5/5",
+        "board_ok": true,
+        "first_differences": []
+      },
+      "search": {
+        "results": "6/8",
+        "board_ok": true,
+        "first_differences": [
+          {
+            "op": {
+              "op": "search",
+              "q": "ROW"
+            },
+            "got": {
+              "ok": true,
+              "matches": []
+            },
+            "want": {
+              "ok": true,
+              "matches": [
+                "c5",
+                "c9"
+              ]
+            }
+          },
+          {
+            "op": {
+              "op": "search",
+              "q": "scene",
+              "label": "location"
+            },
+            "got": {
+              "ok": true,
+              "matches": []
+            },
+            "want": {
+              "ok": true,
+              "matches": [
+                "c5",
+                "c6"
+              ]
+            }
+          }
+        ]
+      },
+      "errors": {
+        "results": "17/17",
+        "board_ok": true,
+        "first_differences": []
+      }
+    },
+    "persistence_across_runs": true,
+    "determinism": true,
+    "ui_phase1_notes": [
+      "keyboard: left true, up true, delete false"
+    ],
+    "ui_phase2_notes": [],
+    "ui": {
+      "load": true,
+      "drag": true,
+      "keyboard": false,
+      "column": true,
+      "search": true,
+      "reload_page": true,
+      "restart_and_cli": true
+    }
+  },
+  "points": {
+    "op_results (17)": 16.3,
+    "boards_after_ops (8)": 8.0,
+    "errors_change_nothing (5)": 5,
+    "persistence_across_runs (5)": 5,
+    "determinism (5)": 5,
+    "build (5)": 5,
+    "ui_load (3)": 3,
+    "ui_drag (4)": 4,
+    "ui_keyboard (5)": 0,
+    "ui_column (3)": 3,
+    "ui_search (5)": 5,
+    "ui_reload_page (2)": 2,
+    "ui_restart_and_cli (3)": 3
+  },
+  "manual": {
+    "production_task_clarity": 20,
+    "evidence": 10
+  },
+  "scripted_total_of_70": 64.3,
+  "unreproduced_claims": [
+    "crud",
+    "move-card",
+    "search-filter"
+  ],
+  "self_report": {
+    "crud": "pass",
+    "move-card": "pass",
+    "reorder-column": "pass",
+    "search-filter": "pass",
+    "reload": "pass",
+    "errors": "pass",
+    "determinism": "pass"
+  }
+}

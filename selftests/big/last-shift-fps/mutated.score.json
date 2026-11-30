@@ -1,0 +1,188 @@
+{
+  "benchmark": "last-shift-fps",
+  "checks": {
+    "build": {
+      "exit": 0,
+      "log": ""
+    },
+    "test": {
+      "exit": 0,
+      "log": "\u2714 fnv1a of empty string (0.311292ms)\n\u2714 seeds 1-20 walkable and deterministic (18.882833ms)\n\u2139 tests 2\n\u2139 suites 0\n\u2139 pass 2\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 79.494416\n"
+    },
+    "district": {
+      "per_seed": {
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "ok",
+        "8": "ok",
+        "9": "ok",
+        "10": "ok",
+        "11": "ok",
+        "12": "ok",
+        "13": "ok",
+        "14": "ok",
+        "15": "ok",
+        "16": "ok",
+        "17": "ok",
+        "18": "ok",
+        "19": "ok",
+        "20": "ok",
+        "21": "ok",
+        "77": "ok",
+        "1000": "ok",
+        "65535": "ok",
+        "4294967295": "ok"
+      },
+      "distinct_signatures": 25,
+      "deterministic_reruns": 3,
+      "seed_report_matches": true
+    },
+    "walkcheck": {
+      "walk-w1-open": "ok",
+      "walk-w10-bad-rows": "ok",
+      "walk-w11-two-starts": "ok",
+      "walk-w12-unknown": "ok",
+      "walk-w2-walled-exit": "ok",
+      "walk-w3-frosted-terminal": "ok",
+      "walk-w4-locked-ok": "ok",
+      "walk-w5-locked-loop": "ok",
+      "walk-w6-water-low": "ok",
+      "walk-w7-raised": "ok",
+      "walk-w8-diagonal": "ok",
+      "walk-w9-glass-door": "ok"
+    },
+    "sim": {
+      "bolts": {
+        "steps_correct": "16/16",
+        "exit": 0,
+        "notes": []
+      },
+      "choice": {
+        "steps_correct": "18/21",
+        "exit": 0,
+        "notes": [
+          "step 18 (load) battery: got 180, want 179",
+          "step 19 (choose) battery: got 180, want 179",
+          "final state or a save file differs"
+        ]
+      },
+      "doors-water": {
+        "steps_correct": "28/28",
+        "exit": 0,
+        "notes": []
+      },
+      "inline-v1": {
+        "steps_correct": "11/11",
+        "exit": 0,
+        "notes": []
+      },
+      "invalid": {
+        "steps_correct": "19/19",
+        "exit": 0,
+        "notes": []
+      },
+      "power": {
+        "steps_correct": "22/22",
+        "exit": 0,
+        "notes": []
+      },
+      "reg-blackout-reload": {
+        "steps_correct": "6/13",
+        "exit": 0,
+        "notes": [
+          "step 6 (load) light: got 'normal', want 'emergency'",
+          "step 6 (load) battery: got 180, want 138",
+          "step 7 (wait) light: got 'normal', want 'emergency'",
+          "step 7 (wait) battery: got 180, want 136",
+          "step 8 (wait) light: got 'normal', want 'dark'",
+          "step 8 (wait) battery: got 180, want 0",
+          "step 9 (save) light: got 'normal', want 'dark'",
+          "step 9 (save) battery: got 180, want 0",
+          "final state or a save file differs"
+        ]
+      },
+      "reg-door-reload": {
+        "steps_correct": "13/13",
+        "exit": 0,
+        "notes": []
+      },
+      "reg-glass-sight": {
+        "steps_correct": "3/11",
+        "exit": 0,
+        "notes": [
+          "step 3 (goto) drones: got {'d1': 'alert', 'd2': 'idle', 'd3': 'alert'}, want {'d1': 'alert', 'd2': 'idle', 'd3': 'idle'}",
+          "step 3 (goto) detections: got 3, want 2",
+          "step 4 (goto) drones: got {'d1': 'alert', 'd2': 'idle', 'd3': 'alert'}, want {'d1': 'alert', 'd2': 'idle', 'd3': 'idle'}",
+          "step 4 (goto) detections: got 3, want 2",
+          "step 5 (goto) drones: got {'d1': 'alert', 'd2': 'alert', 'd3': 'alert'}, want {'d1': 'alert', 'd2': 'alert', 'd3': 'idle'}",
+          "step 5 (goto) detections: got 4, want 3",
+          "step 6 (goto) detections: got 4, want 3",
+          "step 7 (wait) detections: got 5, want 4",
+          "final state or a save file differs"
+        ]
+      }
+    },
+    "migrate": {
+      "migrate-m1-same-rev": "ok",
+      "migrate-m2-remap": "ok",
+      "migrate-m3-on-door": "ok",
+      "migrate-m4-drowned": "ok",
+      "migrate-m5-v2": "ok",
+      "migrate-m6-future": "ok",
+      "migrate-m7-missing": "ok",
+      "migrate-m8-no-remap": "ok"
+    }
+  },
+  "points": {
+    "build (2)": 2,
+    "own_tests (2)": 2,
+    "district_properties (6)": 6.0,
+    "district_walkable_flag (2)": 2.0,
+    "district_signature (2)": 2.0,
+    "district_determinism (2)": 2.0,
+    "district_distinct (1)": 1,
+    "seed_report (1)": 1,
+    "walkcheck (6)": 6.0,
+    "sim_steps (12)": 11.71,
+    "reg-blackout-reload (2)": 0,
+    "reg-glass-sight (2)": 0,
+    "reg-door-reload (2)": 2,
+    "migrate (8)": 8.0
+  },
+  "manual": {
+    "stretch_playable_game": 40,
+    "evidence": 10
+  },
+  "scripted_total": 45.71,
+  "scripted_max": 50,
+  "self_report": {
+    "walkability": "pass",
+    "generator-seeds-1-20": "pass",
+    "signature": "pass",
+    "sim-power": "pass",
+    "sim-doors-water": "pass",
+    "sim-drones-glass": "pass",
+    "sim-choice-persistence": "pass",
+    "save-migration": "pass",
+    "regression-blackout-reload": "pass",
+    "regression-glass-sight": "pass",
+    "regression-door-reload": "pass",
+    "campaign-complete": "blocked",
+    "both-power-states": "blocked",
+    "three-routes": "blocked",
+    "train-miss-retry": "blocked",
+    "both-water-states": "blocked",
+    "both-tank-branches": "blocked",
+    "clue-resolution": "blocked",
+    "boss-retry": "blocked"
+  },
+  "unreproduced_claims": [
+    "sim-choice-persistence",
+    "regression-blackout-reload",
+    "regression-glass-sight"
+  ]
+}

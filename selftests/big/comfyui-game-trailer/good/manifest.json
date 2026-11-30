@@ -1,0 +1,36 @@
+{
+ "comfyui_version": "fake",
+ "nodes": [
+  "CLIPLoader",
+  "CLIPTextEncode",
+  "KSampler",
+  "LoadImage",
+  "ModelSamplingAuraFlow",
+  "SaveImage",
+  "UNETLoader",
+  "VAEDecode",
+  "VAEEncode",
+  "VAELoader"
+ ],
+ "models": [
+  "qwen_image_2.1_bf16.safetensors",
+  "qwen3vl_8b_bf16.safetensors",
+  "qwen_image_2.1_vae_bf16.safetensors"
+ ],
+ "seeds": [
+  101,
+  202,
+  303
+ ],
+ "timings_s": {
+  "model_load": 0,
+  "per_shot": [
+   1,
+   1,
+   1
+  ]
+ },
+ "peak_vram_mb": 0,
+ "repeat_mad": 0.0,
+ "note": "mock: nothing real measured"
+}

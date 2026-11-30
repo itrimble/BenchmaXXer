@@ -1,0 +1,19 @@
+{
+ "course": "isla",
+ "hole": 1,
+ "preset": "calm",
+ "swings": [
+  {
+   "mode": "direct",
+   "power": 0.8,
+   "accuracy": 0
+  }
+ ],
+ "expect": {
+  "carry_m": 113.43332031116404,
+  "landing": [
+   3.010443337513805,
+   113.39336571302027
+  ]
+ }
+}

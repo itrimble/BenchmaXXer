@@ -1,0 +1,36 @@
+{
+  "voices": {"MIRA": "af_heart", "OTTO": "am_michael", "ANNOUNCER": "bm_george"},
+  "stub_f0": {"MIRA": 210, "OTTO": 120, "ANNOUNCER": 92},
+  "glossary": {"names": ["Mira Vance", "Otto Quell", "Mira", "Otto", "Brightwater", "Gullwing", "Kestrel", "Lantern Deck"],
+               "note": "Characters and places in the arcade game Gullwing Run, played on Brightwater Pier."},
+  "draft_confusions": {"mira": "mirror", "vance": "vans", "otto": "auto", "quell": "well", "brightwater": "bright water",
+                        "gullwing": "gull wing", "kestrel": "castrel"},
+  "clips": {
+    "public": {"seed": 11, "offset_s": 0.35, "flip_lines": [6, 9], "lines": [
+      ["ANNOUNCER", "Welcome to Gullwing Run. Insert courage to continue."],
+      ["MIRA", "Otto, are you seeing this? The whole pier just lit up."],
+      ["OTTO", "I see it, Mira. Brightwater never looked this loud."],
+      ["MIRA", "Stay on my wing. We go through the Lantern Deck first."],
+      ["ANNOUNCER", "Stage one. Watch for falling crates."],
+      ["OTTO", "Crate on your left! No, your other left."],
+      ["MIRA", "Got it. That one almost took my hat off."],
+      ["OTTO", "Kestrel is waking up behind the clock tower."],
+      ["MIRA", "Then we finish this before the tide comes in."],
+      ["ANNOUNCER", "Warning. Boss approaching. Kestrel has entered the pier."],
+      ["OTTO", "Mira Vance, if we survive this, you owe me a pretzel."],
+      ["MIRA", "Deal, Otto Quell. Now fly."]]},
+    "hidden": {"seed": 23, "offset_s": -0.25, "flip_lines": [4, 8], "lines": [
+      ["ANNOUNCER", "Player two has joined. Welcome back to Brightwater."],
+      ["OTTO", "Mira, the tower lights are flickering again."],
+      ["MIRA", "That means Kestrel is close. Keep your shield up."],
+      ["OTTO", "Shield is at half. I can hold for maybe ten seconds."],
+      ["MIRA", "Ten seconds is plenty. Follow me under the bridge."],
+      ["ANNOUNCER", "Bonus round. Collect the golden gulls."],
+      ["OTTO", "I count three gulls on the Lantern Deck."],
+      ["MIRA", "I have two of them. Grab the last one, Otto."],
+      ["OTTO", "Got it! Who taught you to fly like that?"],
+      ["MIRA", "My grandmother ran the Gullwing cabinet on this pier."],
+      ["ANNOUNCER", "New high score. Enter your initials."],
+      ["OTTO", "Put down Mira Vance and Otto Quell. Both of us."]]}
+  }
+}

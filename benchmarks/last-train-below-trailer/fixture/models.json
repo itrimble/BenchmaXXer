@@ -1,0 +1,409 @@
+{
+ "comfyui_version": "0.46.3",
+ "launch": "Started by the runner with Comfy Kitchen attention (--use-ck-attention), loopback only.",
+ "video": [
+  {
+   "role": "diffusion",
+   "file": "minimax_h3_fl2va_pruned_bf16.safetensors",
+   "loader": "UNETLoader",
+   "weight_dtype": "default",
+   "license": "MiniMax H3 Community License Agreement, 2 August 2026",
+   "bytes": 40225724176,
+   "sha256": "a32572fb90b5508b201ec7c2eddcc184b13ddfd3c6f6d2cf06a0b46535d541b4",
+   "source": "Comfy-Org/MiniMax-H3@4b53a351"
+  },
+  {
+   "role": "text_encoder",
+   "file": "qwen3vl_32b_minimax_h3_bf16.safetensors",
+   "loader": "CLIPLoader",
+   "clip_type": "minimax",
+   "bytes": 51506295256,
+   "sha256": "600d567f6a9629c8574e8e7041b199bdd9c59a986afa7906910a81919610607d",
+   "source": "Comfy-Org/MiniMax-H3@4b53a351"
+  },
+  {
+   "role": "video_vae",
+   "file": "minimax_h3_video_vae_fp16.safetensors",
+   "loader": "VAELoader",
+   "bytes": 5207808496,
+   "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522",
+   "source": "Comfy-Org/MiniMax-H3@4b53a351"
+  },
+  {
+   "role": "audio_vae",
+   "file": "minimax_h3_audio_vae_fp32.safetensors",
+   "loader": "VAELoader",
+   "bytes": 605254808,
+   "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48",
+   "source": "Comfy-Org/MiniMax-H3@4b53a351"
+  },
+  {
+   "role": "turbo_lora",
+   "file": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+   "loader": "LoraLoaderModelOnly",
+   "steps": 8,
+   "bytes": 1956193000,
+   "sha256": "2339acdf19bfe123f46b971ea35d367a84adb85de43627e1eceafa5a5b2b111e",
+   "source": "Comfy-Org/MiniMax-H3@4b53a351"
+  },
+  {
+   "role": "turbo_lora",
+   "file": "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+   "loader": "LoraLoaderModelOnly",
+   "steps": 4,
+   "bytes": 1956192992,
+   "sha256": "c396a9a06f58399e9df9754b18299818d84a2ddd371724ba48fe4a41221437dc",
+   "source": "Comfy-Org/MiniMax-H3@4b53a351"
+  }
+ ],
+ "music": {
+  "models": [
+   {
+    "role": "diffusion",
+    "file": "minimax_music3_dit_fp16.safetensors",
+    "loader": "UNETLoader",
+    "weight_dtype": "default",
+    "license": "MiniMax-Music3 Community License",
+    "bytes": 4914197682,
+    "sha256": "45494a2b6b69af115902ff28eaf54118d19067aa54da01000f3e3efce7ba0e34",
+    "source": "Comfy-Org/MiniMax-Music-3@9e364ccd"
+   },
+   {
+    "role": "text_encoder",
+    "file": "minimax_music3_text_encoder_pruned_bf16.safetensors",
+    "loader": "CLIPLoader",
+    "clip_type": "minimax",
+    "bytes": 16706629398,
+    "sha256": "e81e469c92af324dc69b77e5a11179e22542a6d628f2b205c8cf6143e510d976",
+    "source": "Comfy-Org/MiniMax-Music-3@9e364ccd"
+   },
+   {
+    "role": "audio_vae",
+    "file": "minimax_music3_dav.safetensors",
+    "loader": "VAELoader",
+    "bytes": 216696128,
+    "sha256": "2a32155b769be01445fcc2a8663b910fc9e1751e18dc1c3ec528064512d9ef0c",
+    "source": "Comfy-Org/MiniMax-Music-3@9e364ccd"
+   }
+  ],
+  "beds": {
+   "path": "music",
+   "license": "CC0-1.0"
+  }
+ },
+ "voice": {
+  "engine": "Kokoro-82M on CPU",
+  "route": "POST http://127.0.0.1:18082/speak with {\"text\", \"voice\"}; GET /voices lists them",
+  "weights": {
+   "file": "kokoro-v1_0.pth",
+   "bytes": 327212226,
+   "sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4"
+  },
+  "voices": [
+   {
+    "name": "af_alloy",
+    "accent": "American",
+    "gender": "female",
+    "grade": "C",
+    "sha256": "6d877149dd8b348fbad12e5845b7e43d975390e9f3b68a811d1d86168bef5aa3"
+   },
+   {
+    "name": "af_aoede",
+    "accent": "American",
+    "gender": "female",
+    "grade": "C+",
+    "sha256": "c03bd1a4c3716c2d8eaa3d50022f62d5c31cfbd6e15933a00b17fefe13841cc4"
+   },
+   {
+    "name": "af_bella",
+    "accent": "American",
+    "gender": "female",
+    "grade": "A-",
+    "sha256": "8cb64e02fcc8de0327a8e13817e49c76c945ecf0052ceac97d3081480e8e48d6"
+   },
+   {
+    "name": "af_heart",
+    "accent": "American",
+    "gender": "female",
+    "grade": "A",
+    "sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff"
+   },
+   {
+    "name": "af_jessica",
+    "accent": "American",
+    "gender": "female",
+    "grade": "D",
+    "sha256": "cdfdccb8cc975aa34ee6b89642963b0064237675de0e41a30ae64cc958dd4e87"
+   },
+   {
+    "name": "af_kore",
+    "accent": "American",
+    "gender": "female",
+    "grade": "C+",
+    "sha256": "8bfbc512321c3db49dff984ac675fa5ac7eaed5a96cc31104d3a9080e179d69d"
+   },
+   {
+    "name": "af_nicole",
+    "accent": "American",
+    "gender": "female",
+    "grade": "B-",
+    "sha256": "c5561808bcf5250fe8c5f5de32caf2d94f27e57e95befdb098c5c85991d4c5da"
+   },
+   {
+    "name": "af_nova",
+    "accent": "American",
+    "gender": "female",
+    "grade": "C",
+    "sha256": "e0233676ddc21908c37a1f102f6b88a59e4e5c1bd764983616eb9eda629dbcd2"
+   },
+   {
+    "name": "af_river",
+    "accent": "American",
+    "gender": "female",
+    "grade": "D",
+    "sha256": "e149459bd9c084416b74756b9bd3418256a8b839088abb07d463730c369dab8f"
+   },
+   {
+    "name": "af_sarah",
+    "accent": "American",
+    "gender": "female",
+    "grade": "C+",
+    "sha256": "49bd364ea3be9eb3e9685e8f9a15448c4883112a7c0ff7ab139fa4088b08cef9"
+   },
+   {
+    "name": "af_sky",
+    "accent": "American",
+    "gender": "female",
+    "grade": "C-",
+    "sha256": "c799548aed06e0cb0d655a85a01b48e7f10484d71663f9a3045a5b9362e8512c"
+   },
+   {
+    "name": "am_adam",
+    "accent": "American",
+    "gender": "male",
+    "grade": "F+",
+    "sha256": "ced7e284aba12472891be1da3ab34db84cc05cc02b5889535796dbf2d8b0cb34"
+   },
+   {
+    "name": "am_echo",
+    "accent": "American",
+    "gender": "male",
+    "grade": "D",
+    "sha256": "8bcfdc852bc985fb45c396c561e571ffb9183930071f962f1b50df5c97b161e8"
+   },
+   {
+    "name": "am_eric",
+    "accent": "American",
+    "gender": "male",
+    "grade": "D",
+    "sha256": "ada66f0eefff34ec921b1d7474d7ac8bec00cd863c170f1c534916e9b8212aae"
+   },
+   {
+    "name": "am_fenrir",
+    "accent": "American",
+    "gender": "male",
+    "grade": "C+",
+    "sha256": "98e507eca1db08230ae3b6232d59c10aec9630022d19accac4f5d12fcec3c37a"
+   },
+   {
+    "name": "am_liam",
+    "accent": "American",
+    "gender": "male",
+    "grade": "D",
+    "sha256": "c82550757ddb31308b97f30040dda8c2d609a9e2de6135848d0a948368138518"
+   },
+   {
+    "name": "am_michael",
+    "accent": "American",
+    "gender": "male",
+    "grade": "C+",
+    "sha256": "9a443b79a4b22489a5b0ab7c651a0bcd1a30bef675c28333f06971abbd47bd37"
+   },
+   {
+    "name": "am_onyx",
+    "accent": "American",
+    "gender": "male",
+    "grade": "D",
+    "sha256": "e8452be16cd0f6da7b4579eaf7b1e4506e92524882053d86d72b96b9a7fed584"
+   },
+   {
+    "name": "am_puck",
+    "accent": "American",
+    "gender": "male",
+    "grade": "C+",
+    "sha256": "dd1d8973f4ce4b7d8ae407c77a435f485dabc052081b80ea75c4f30b84f36223"
+   },
+   {
+    "name": "am_santa",
+    "accent": "American",
+    "gender": "male",
+    "grade": "D-",
+    "sha256": "7f2f7582fa2b1f160e90aafe6d0b442a685e773608b6667e545d743b073e97a7"
+   },
+   {
+    "name": "bf_alice",
+    "accent": "British",
+    "gender": "female",
+    "grade": "D",
+    "sha256": "d292651b6af6c0d81705c2580dcb4463fccc0ff7b8d618a471dbb4e45655b3f3"
+   },
+   {
+    "name": "bf_emma",
+    "accent": "British",
+    "gender": "female",
+    "grade": "B-",
+    "sha256": "d0a423deabf4a52b4f49318c51742c54e21bb89bbbe9a12141e7758ddb5da701"
+   },
+   {
+    "name": "bf_isabella",
+    "accent": "British",
+    "gender": "female",
+    "grade": "C",
+    "sha256": "cdd4c37003805104d1d08fb1e05855c8fb2c68de24ca6e71f264a30aaa59eefd"
+   },
+   {
+    "name": "bf_lily",
+    "accent": "British",
+    "gender": "female",
+    "grade": "D",
+    "sha256": "6e09c2e481e2d53004d7e5ae7d3a325369e130a6f45c35a6002de75084be9285"
+   },
+   {
+    "name": "bm_daniel",
+    "accent": "British",
+    "gender": "male",
+    "grade": "D",
+    "sha256": "fc3fce4e9c12ed4dbc8fa9680cfe51ee190a96444ce7c3ad647549a30823fc5d"
+   },
+   {
+    "name": "bm_fable",
+    "accent": "British",
+    "gender": "male",
+    "grade": "C",
+    "sha256": "d44935f3135257a9064df99f007fc1342ff1aa767552b4a4fa4c3b2e6e59079c"
+   },
+   {
+    "name": "bm_george",
+    "accent": "British",
+    "gender": "male",
+    "grade": "C",
+    "sha256": "f1bc812213dc59774769e5c80004b13eeb79bd78130b11b2d7f934542dab811b"
+   },
+   {
+    "name": "bm_lewis",
+    "accent": "British",
+    "gender": "male",
+    "grade": "D+",
+    "sha256": "b5204750dcba01029d2ac9cec17aec3b20a6d64073c579d694a23cb40effbd0e"
+   }
+  ],
+  "license": {
+   "spdx": "Apache-2.0",
+   "published": "2025-01-27",
+   "source": "https://huggingface.co/hexgrad/Kokoro-82M",
+   "weights_sha256_matches_card": true,
+   "opened": "2026-11-27"
+  }
+ },
+ "image_provenance": {
+  "note": "The reference plates were made with these files. They are not loaded on this server.",
+  "files": [
+   "qwen-image-2.1-Q4_K_M.gguf",
+   "qwen3vl_8b_int8_convrot.safetensors",
+   "qwen_image_2.1_vae_bf16.safetensors"
+  ]
+ },
+ "references": {
+  "path": "references",
+  "plates": "plates.json"
+ },
+ "licenses": "licenses.json and licenses/",
+ "measured": {
+  "date": "2026-11-28",
+  "host": "strix2 (Ryzen AI Max+ 395, Radeon 8060S)",
+  "h3_shot": "1344x768, 124 frames (5.2 s), image-to-video, 8-step turbo LoRA: 1071 s from a cold start (about 116 s per step)",
+  "h3_text_only": "the same shot as text-to-video: about 104 s per step",
+  "music_cue": "Music 3 with a 45 s maximum: 72-154 s; the model ended each cue early (10-23 s)",
+  "peak_gpu_memory_gib": 94,
+  "h3_turbo4": "1344x768, 124 frames, image-to-video, 4-step turbo LoRA: 608 s cold (about 115 s per step); no visible loss against 8 steps",
+  "h3_960x544": "960x544, 124 frames, image-to-video, 8 steps: 430 s cold (about 42 s per step); softer once scaled to 1920x1080"
+ },
+ "nodes": [
+  "BasicGuider",
+  "BasicScheduler",
+  "CFGGuider",
+  "CFGNorm",
+  "CLIPLoader",
+  "CLIPLoaderGGUF",
+  "CLIPTextEncode",
+  "ConditioningCombine",
+  "ConditioningSetTimestepRange",
+  "ConditioningZeroOut",
+  "CreateVideo",
+  "CropMask",
+  "EmptyLatentImage",
+  "EmptyMiniMaxH3LatentAV",
+  "EmptyMiniMaxMusic3LatentAudio",
+  "EmptySD3LatentImage",
+  "FeatherMask",
+  "GrowMask",
+  "ImageBatch",
+  "ImageBlend",
+  "ImageBlur",
+  "ImageCompositeMasked",
+  "ImageCrop",
+  "ImageInvert",
+  "ImagePadForOutpaint",
+  "ImageScale",
+  "ImageScaleBy",
+  "ImageScaleToTotalPixels",
+  "ImageSharpen",
+  "ImageToMask",
+  "InpaintModelConditioning",
+  "InvertMask",
+  "KSampler",
+  "KSamplerAdvanced",
+  "KSamplerSelect",
+  "LatentUpscale",
+  "LatentUpscaleBy",
+  "LoadAudio",
+  "LoadImage",
+  "LoadImageMask",
+  "LoraLoaderModelOnly",
+  "MaskComposite",
+  "MaskToImage",
+  "MiniMaxH3AddGuide",
+  "MiniMaxH3ContextWindows",
+  "MiniMaxH3ImageConditioning",
+  "MiniMaxH3ImageToVideo",
+  "MiniMaxH3ReferenceToVideo",
+  "MiniMaxH3SigmaShift",
+  "MiniMaxMusic3TextEncode",
+  "ModelSamplingAuraFlow",
+  "PreviewImage",
+  "PrimitiveBoolean",
+  "PrimitiveFloat",
+  "PrimitiveInt",
+  "PrimitiveString",
+  "RandomNoise",
+  "ReferenceLatent",
+  "SamplerCustomAdvanced",
+  "SaveAudio",
+  "SaveImage",
+  "SaveVideo",
+  "SetLatentNoiseMask",
+  "SolidMask",
+  "TextEncodeQwenImageEdit",
+  "TextEncodeQwenImageEditPlus",
+  "ThresholdMask",
+  "UNETLoader",
+  "UnetLoaderGGUF",
+  "VAEDecode",
+  "VAEDecodeAudio",
+  "VAEDecodeAudioTiled",
+  "VAEEncode",
+  "VAEEncodeAudio",
+  "VAEEncodeForInpaint",
+  "VAELoader"
+ ]
+}

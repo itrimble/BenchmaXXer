@@ -1,0 +1,7 @@
+# Paths left out of the public repository by scripts/export-public.sh (globs, relative to the repository root).
+# Unpublished blog and X drafts; they go out through the blog's own review and signing pipeline.
+content
+# Remotion source for those drafts' clips.
+posts
+# Qwen-Image 2.1 output under its research licence (non-commercial only). plates.json stays, so the run fails closed.
+benchmarks/last-train-below-trailer/fixture/references/*.png

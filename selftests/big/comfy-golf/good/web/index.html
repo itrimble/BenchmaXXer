@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Comfy Golf</title>
+<style>
+  body { margin: 0; background: #20303a; color: #eef; font: 15px system-ui, sans-serif; display: flex; }
+  #side { width: 260px; padding: 12px; } canvas { background: #3f7a3a; cursor: crosshair; }
+  select, button { font: inherit; margin: 2px 0; } pre { font-size: 13px; }
+  #meter { height: 14px; background: #123; position: relative; margin: 8px 0; }
+  #meter div { position: absolute; top: 0; bottom: 0; background: #fc6; }
+</style></head>
+<body>
+<div id="side">
+  <h2>Comfy Golf</h2>
+  <label>Course <select id="course"></select></label><br>
+  <label>Hole <select id="hole"></select></label><br>
+  <label>Preset <select id="preset"></select></label><br>
+  <label>Swing <select id="mode"><option value="three_click">Three-click</option><option value="true_swing">TrueSwing</option></select></label>
+  <div id="meter"><div id="bar"></div></div>
+  <div id="status">Click (or press Space) three times to swing.</div>
+  <pre id="card"></pre>
+</div>
+<canvas id="view" width="900" height="700"></canvas>
+<script type="module" src="./main.js"></script>
+</body></html>

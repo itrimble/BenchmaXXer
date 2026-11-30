@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "benchmark": "two-box-finale",
+  "generated_at": "2026-11-27T16:55:28+00:00",
+  "generator": "benchmarks/two-box-finale/evaluator/make_fixture.py",
+  "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "dest": "fixture",
+  "hash_order": "posix-path",
+  "tree_sha256": "e964b17021feaa5b1c5844f05ae680b83e25d4ec098ba484e6ff10e8d52ecf5e",
+  "file_count": 8,
+  "total_bytes": 25429469,
+  "files": {
+    "SHA256SUMS": {
+      "sha256": "4fd79ee3ce76d8c22a88d14d3b928fb48f15f3adb08deb12702c96c8297512fc",
+      "bytes": 538
+    },
+    "cap_01.mp4": {
+      "sha256": "5db545e6fb891cc76aa61337c9132f61fef1eda157650a9d96175247fe35d21a",
+      "bytes": 3429459
+    },
+    "cap_02.mp4": {
+      "sha256": "3eca3fe09abd78afd7327475ac2a50c5b6171129b34c039fc6a6872c9beea19a",
+      "bytes": 4581154
+    },
+    "cap_03.mp4": {
+      "sha256": "a8216370982eef84cb87d8135f8ef6c445b4c65c5d43fac1b10fb04e561844f2",
+      "bytes": 5725492
+    },
+    "cap_04.mp4": {
+      "sha256": "561070e9946331d78ababe034a25d63747e260c0420381785b612222c68dd8fa",
+      "bytes": 2574428
+    },
+    "cap_05.mp4": {
+      "sha256": "a5692837baf7c092ca578c2c73a3a7dcf8202a09cc4897524ec46de98841920b",
+      "bytes": 3986664
+    },
+    "cap_06.mp4": {
+      "sha256": "30b2d50f94ad9888939e9753e59dbe224b68d68ab00307e62024a8bef0e9d67d",
+      "bytes": 5127749
+    },
+    "jobs.json": {
+      "sha256": "bb499bd39f861b9140322736b2cffeabcd7a3f39f3ff3ecc23883cd5e0d97f77",
+      "bytes": 3985
+    }
+  },
+  "sha256sums": "5db545e6fb891cc76aa61337c9132f61fef1eda157650a9d96175247fe35d21a  cap_01.mp4\n3eca3fe09abd78afd7327475ac2a50c5b6171129b34c039fc6a6872c9beea19a  cap_02.mp4\na8216370982eef84cb87d8135f8ef6c445b4c65c5d43fac1b10fb04e561844f2  cap_03.mp4\n561070e9946331d78ababe034a25d63747e260c0420381785b612222c68dd8fa  cap_04.mp4\na5692837baf7c092ca578c2c73a3a7dcf8202a09cc4897524ec46de98841920b  cap_05.mp4\n30b2d50f94ad9888939e9753e59dbe224b68d68ab00307e62024a8bef0e9d67d  cap_06.mp4\nbb499bd39f861b9140322736b2cffeabcd7a3f39f3ff3ecc23883cd5e0d97f77  jobs.json"
+}

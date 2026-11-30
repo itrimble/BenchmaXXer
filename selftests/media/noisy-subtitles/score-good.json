@@ -1,0 +1,98 @@
+{
+  "benchmark": "noisy-subtitles",
+  "checks": {
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "test": {
+      "pass": true,
+      "log": ""
+    },
+    "hidden": {
+      "exit": 0,
+      "process_s": 0.85,
+      "quality": {
+        "wer": 0.049,
+        "names": 0.625,
+        "timing": 1.0,
+        "speakers": 0.8333333333333334,
+        "rules": 1.0,
+        "cues": 12,
+        "notes": []
+      },
+      "log": ""
+    },
+    "deterministic": true,
+    "public": {
+      "exit": 0,
+      "quality": {
+        "wer": 0.0583,
+        "names": 0.6666666666666666,
+        "timing": 1.0,
+        "speakers": 0.8333333333333334,
+        "rules": 1.0,
+        "cues": 12,
+        "notes": []
+      },
+      "log": ""
+    },
+    "srt_valid": true,
+    "edit_ops": {
+      "ops": [
+        {
+          "op": "set_text",
+          "at_s": 11.173,
+          "text": "Ça va? The tide's early — édité."
+        },
+        {
+          "op": "set_speaker",
+          "at_s": 31.358,
+          "speaker": "ANNOUNCER"
+        },
+        {
+          "op": "set_times",
+          "at_s": 39.168,
+          "start": 37.72,
+          "end": 40.61
+        }
+      ]
+    },
+    "edits": {
+      "text": true,
+      "speaker": true,
+      "times": true,
+      "others_unchanged": true
+    }
+  },
+  "points": {
+    "word error rate vs draft, hidden clip (15)": 15.0,
+    "names spelled right (8)": 5.0,
+    "cue timing (12)": 12.0,
+    "speakers (6)": 5.0,
+    "cue rules (6)": 6.0,
+    "edits survive reload and export (13)": 13,
+    "deterministic (6)": 6,
+    "public clip processed (4)": 4,
+    "SRT matches project (4)": 4,
+    "processing time (4)": 4,
+    "build and test (2)": 2
+  },
+  "manual": {
+    "review_screen": 10,
+    "evidence": 10
+  },
+  "scripted_total_of_80": 76.0,
+  "self_report": {
+    "wer": "pass",
+    "names": "pass",
+    "cue-timing": "pass",
+    "speakers": "pass",
+    "edits-survive-reload": "pass",
+    "srt-export": "pass"
+  },
+  "unreproduced_claims": [
+    "names",
+    "speakers"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "title": "Lamplight Harbor",
+  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "duration_s": 15.0,
+  "shots": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "source": "capture_a.mp4",
+      "in_s": 2.0
+    },
+    {
+      "id": "s2",
+      "start_s": 3.0,
+      "end_s": 6.5,
+      "source": "capture_b.mp4",
+      "in_s": 4.0
+    },
+    {
+      "id": "s3",
+      "start_s": 6.5,
+      "end_s": 9.0,
+      "source": "capture_c.mp4",
+      "in_s": 1.5
+    },
+    {
+      "id": "s4",
+      "start_s": 9.0,
+      "end_s": 11.5,
+      "source": "capture_a.mp4",
+      "in_s": 6.0
+    },
+    {
+      "id": "s5",
+      "start_s": 11.5,
+      "end_s": 15.0,
+      "card": "logo",
+      "background": "#141414",
+      "logo_height_px": 360
+    }
+  ],
+  "captions": [
+    {
+      "start_s": 0.5,
+      "end_s": 2.8,
+      "text": "A lighthouse keeper. One last storm."
+    },
+    {
+      "start_s": 3.2,
+      "end_s": 6.2,
+      "text": "Rewire the lamp before the tide turns."
+    },
+    {
+      "start_s": 6.7,
+      "end_s": 8.8,
+      "text": "Every gear you fix changes the coast."
+    },
+    {
+      "start_s": 9.2,
+      "end_s": 11.3,
+      "text": "Coming to Mac and PC"
+    },
+    {
+      "start_s": 12.0,
+      "end_s": 14.5,
+      "text": "Wishlist Lamplight Harbor"
+    }
+  ],
+  "voice": [
+    {
+      "file": "vo_1.wav",
+      "at_s": 0.6
+    },
+    {
+      "file": "vo_2.wav",
+      "at_s": 3.4
+    },
+    {
+      "file": "vo_3.wav",
+      "at_s": 9.3
+    }
+  ],
+  "music": {
+    "file": "music.wav",
+    "in_s": 0.0,
+    "fade_in_s": 0.5,
+    "fade_out_s": 1.0,
+    "duck_db": -8
+  }
+}

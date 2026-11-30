@@ -1,0 +1,28 @@
+{
+ "engine": "inkling",
+ "model": "libstrix-inkling2-mini",
+ "turn": "fix-launch",
+ "previous": "styled-inkling-2238",
+ "fix_message": "fix-msg-inkling.txt",
+ "prompt_tokens": 8919,
+ "plan_cap": 3072,
+ "out_cap": 24000,
+ "temperature": 0.7,
+ "plan": {
+  "tokens": 1239,
+  "finish": "stop",
+  "s": 22.0,
+  "tok_s": 56.3
+ },
+ "reply": {
+  "tokens": 6977,
+  "finish": "stop",
+  "s": 72.9,
+  "tok_s": 95.7
+ },
+ "html_lines": 343,
+ "blocks": [
+  "html"
+ ],
+ "wall_s": 99.3
+}

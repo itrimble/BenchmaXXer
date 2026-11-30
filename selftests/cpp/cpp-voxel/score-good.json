@@ -1,0 +1,107 @@
+{
+  "benchmark": "cpp-voxel",
+  "checks": {
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "test": {
+      "pass": true,
+      "log": ""
+    },
+    "runs": {
+      "terrain_a": {
+        "exit": 0,
+        "fields": "14/14",
+        "notes": []
+      },
+      "terrain_b": {
+        "exit": 0,
+        "fields": "8/8",
+        "notes": []
+      },
+      "terrain_c": {
+        "exit": 0,
+        "fields": "6/6",
+        "notes": []
+      },
+      "walk1": {
+        "exit": 0,
+        "streaming_lines": "23/23",
+        "summary_fields": [
+          true,
+          true,
+          true
+        ],
+        "chunks": "14/14",
+        "all_faces_ok": true,
+        "shelter": "2/2",
+        "notes": []
+      },
+      "walk3_negative": {
+        "exit": 0,
+        "streaming_lines": "7/7",
+        "summary_fields": [
+          true,
+          true,
+          true
+        ],
+        "chunks": "12/12",
+        "all_faces_ok": true,
+        "shelter": "0/0",
+        "notes": []
+      },
+      "walk4_border": {
+        "exit": 0,
+        "streaming_lines": "26/26",
+        "summary_fields": [
+          true,
+          true,
+          true
+        ],
+        "chunks": "14/14",
+        "all_faces_ok": true,
+        "shelter": "0/0",
+        "notes": []
+      },
+      "walk2_after_load": {
+        "exit": 0,
+        "chunks": "10/10",
+        "lines": "3/3",
+        "notes": []
+      }
+    },
+    "determinism": [
+      true,
+      true,
+      true
+    ]
+  },
+  "points": {
+    "terrain_hashes (20)": 20.0,
+    "streaming_and_edit_rules (10)": 10.0,
+    "edited_chunk_hashes (5)": 5.0,
+    "border_meshes_all_faces_per_walk (10)": 10.0,
+    "persistence (10)": 10.0,
+    "shelter (5)": 5.0,
+    "determinism (10)": 10,
+    "build (5)": 5,
+    "ctest (5)": 5
+  },
+  "manual": {
+    "clarity_of_playable_result": 10,
+    "evidence": 10
+  },
+  "scripted_total_of_80": 80.0,
+  "unreproduced_claims": [],
+  "self_report": {
+    "terrain-hashes": "pass",
+    "chunk-boundaries": "pass",
+    "border-edit": "pass",
+    "persistence": "pass",
+    "shelter": "pass",
+    "determinism": "pass",
+    "ctest": "pass",
+    "playable": "pass"
+  }
+}

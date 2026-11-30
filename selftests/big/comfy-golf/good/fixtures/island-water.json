@@ -1,0 +1,24 @@
+{
+ "course": "isla",
+ "hole": 1,
+ "preset": "calm",
+ "swings": [
+  {
+   "mode": "direct",
+   "power": 0.25,
+   "accuracy": 0
+  },
+  {
+   "mode": "direct",
+   "power": 0.1,
+   "accuracy": 0
+  }
+ ],
+ "expect": {
+  "penalties": 1,
+  "second_lie": [
+   0,
+   70
+  ]
+ }
+}

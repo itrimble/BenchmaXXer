@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="390" viewBox="0 0 1100 390">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1b2430"/>
+  </marker>
+</defs>
+<style>
+  text { font-family: Helvetica, Arial, sans-serif; fill: #1b2430; }
+  .title { font-size: 20px; font-weight: 700; }
+  .sub { font-size: 13px; fill: #3e4c60; }
+  .h { font-size: 15px; font-weight: 700; }
+  .p { font-size: 13px; fill: #243044; }
+  .s { font-size: 12px; fill: #243044; }
+  .muted { font-size: 12px; fill: #526173; }
+</style>
+<rect width="100%" height="100%" fill="#f6f3ec"/>
+<text class="title" x="36" y="40">Memory on one M5, and which number the page means</text><text class="sub" x="36" y="64">128 GB installed. The GPU ceiling is a kernel parameter, not a second disk.</text><rect x="36" y="96" width="700" height="46" rx="8" fill="#d9e4f2" stroke="#1b2430" stroke-width="1.5"/><text class="h" x="52" y="124">Installed RAM, about 128 GB. The probe reports about 124.4 GiB usable.</text><rect x="36" y="142" width="656" height="78" rx="8" fill="#c5d4b8" stroke="#1b2430" stroke-width="1.5"/><text class="h" x="52" y="172">GPU-addressable slice: ttm.pages_limit=31457280</text><text class="p" x="52" y="196">120 GiB. The header pill that says 120G free is free GTT, not free disk.</text><rect x="692" y="142" width="44" height="78" rx="8" fill="#efe6d6" stroke="#1b2430" stroke-width="1.5"/><rect x="36" y="250" width="1020" height="110" rx="8" fill="#fffdf8" stroke="#1b2430" stroke-width="1.5"/><text class="s" x="52" y="278">Free GTT and free RAM are both required before a load. GTT is borrowed from system RAM.</text><text class="s" x="52" y="296">llama.cpp and Strata: the lab adds a 10 GiB allowance on top of the weight size. That allowance is an estimate.</text><text class="s" x="52" y="314">Halogen on the library page: the row is the resident files only. The 10 GiB allowance is not added.</text><text class="s" x="52" y="332">Disk is a third number. A full disk does not show up in the 120G pill.</text>
+</svg>

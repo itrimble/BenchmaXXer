@@ -1,0 +1,105 @@
+{
+ "seeds": [
+  {
+   "seed": 1,
+   "signature": "c1298126",
+   "walkable": true
+  },
+  {
+   "seed": 2,
+   "signature": "c4945bac",
+   "walkable": true
+  },
+  {
+   "seed": 3,
+   "signature": "0698219d",
+   "walkable": true
+  },
+  {
+   "seed": 4,
+   "signature": "045655df",
+   "walkable": true
+  },
+  {
+   "seed": 5,
+   "signature": "3fce2788",
+   "walkable": true
+  },
+  {
+   "seed": 6,
+   "signature": "2442f794",
+   "walkable": true
+  },
+  {
+   "seed": 7,
+   "signature": "9b744418",
+   "walkable": true
+  },
+  {
+   "seed": 8,
+   "signature": "aa163b88",
+   "walkable": true
+  },
+  {
+   "seed": 9,
+   "signature": "b9d68aaa",
+   "walkable": true
+  },
+  {
+   "seed": 10,
+   "signature": "96830d7c",
+   "walkable": true
+  },
+  {
+   "seed": 11,
+   "signature": "9791963a",
+   "walkable": true
+  },
+  {
+   "seed": 12,
+   "signature": "7c2c62a0",
+   "walkable": true
+  },
+  {
+   "seed": 13,
+   "signature": "55a2a7de",
+   "walkable": true
+  },
+  {
+   "seed": 14,
+   "signature": "d0dff166",
+   "walkable": true
+  },
+  {
+   "seed": 15,
+   "signature": "01f252eb",
+   "walkable": true
+  },
+  {
+   "seed": 16,
+   "signature": "16a7b941",
+   "walkable": true
+  },
+  {
+   "seed": 17,
+   "signature": "031b9a99",
+   "walkable": true
+  },
+  {
+   "seed": 18,
+   "signature": "99d60bdf",
+   "walkable": true
+  },
+  {
+   "seed": 19,
+   "signature": "f05880e2",
+   "walkable": true
+  },
+  {
+   "seed": 20,
+   "signature": "6d2287f0",
+   "walkable": true
+  }
+ ],
+ "least_readable": 10
+}

@@ -1,0 +1,42 @@
+{
+  "benchmark": "strategy-crisis",
+  "checks": {
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "trails_with_differences": {},
+    "misc": "2/2",
+    "errors": "2/2",
+    "splits": "3/3",
+    "determinism": true
+  },
+  "points": {
+    "turn_records (30)": 30.0,
+    "endings_scores_state (10)": 10.0,
+    "partial_and_ignored (5)": 5.0,
+    "errors (5)": 5.0,
+    "persistence_across_runs (10)": 10.0,
+    "determinism (5)": 5,
+    "build (5)": 5
+  },
+  "manual": {
+    "map_timeline_replay_clarity": 20,
+    "evidence": 10
+  },
+  "scripted_total_of_70": 70.0,
+  "unreproduced_claims": [],
+  "self_report": {
+    "trail-bab": "pass",
+    "trail-cab": "pass",
+    "trail-bcc": "pass",
+    "trail-aca": "pass",
+    "trail-aaa": "pass",
+    "trail-cba": "pass",
+    "persistence": "pass",
+    "effects-match-rules": "pass",
+    "divergent-endings": "pass",
+    "determinism": "pass",
+    "playable": "untested"
+  }
+}

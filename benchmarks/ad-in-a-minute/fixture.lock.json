@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "benchmark": "ad-in-a-minute",
+  "generated_at": "2026-11-27T16:55:28+00:00",
+  "generator": "benchmarks/ad-in-a-minute/evaluator/make_fixture.py",
+  "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "dest": "fixture",
+  "hash_order": "posix-path",
+  "tree_sha256": "27375379aec8f238f59e1ce53cfc24113ad10e58ff470daf105805b61f968963",
+  "file_count": 10,
+  "total_bytes": 10786292,
+  "files": {
+    "SHA256SUMS": {
+      "sha256": "3c65f15c99d4d5771318e445a6bb83623ed702f3ae0c0aebe19db715bc02c538",
+      "bytes": 696
+    },
+    "capture_a.mp4": {
+      "sha256": "343a236ed4f239bc1cf118ca7ea4c9fdf0d3341c7202d4c0928a899d42e636f6",
+      "bytes": 2153141
+    },
+    "capture_b.mp4": {
+      "sha256": "0f38e34a5587b41476294aa887053b2cdde2bca9fa55de0bc52b45e7cfeb81a0",
+      "bytes": 2152236
+    },
+    "capture_c.mp4": {
+      "sha256": "c04f25281616a6fdcbf0989ce630ffc65442a0c19c4a1b5a6e9677a45cfd735d",
+      "bytes": 2152741
+    },
+    "logo.png": {
+      "sha256": "1546e57bc01e5c8f5fcdfed7ce85fbd748e52aa7b13110dd001dc38e8616d7ad",
+      "bytes": 5679
+    },
+    "music.wav": {
+      "sha256": "38a9ecbd4206b341146701a48cfe4b51c24c2ca6c3ecde250831718f0f67b9f4",
+      "bytes": 3840044
+    },
+    "shotlist.json": {
+      "sha256": "2b99efd32eee0880217869d4e1ca031db2ad81fde43757c6d8c9bc6c73dd074c",
+      "bytes": 1623
+    },
+    "vo_1.wav": {
+      "sha256": "7c11d06cfebfaa758409b93d8118701199b5d54248fa68dd2cfcd981ee8ed279",
+      "bytes": 153644
+    },
+    "vo_2.wav": {
+      "sha256": "0bdd6164b25f5c098b1e0b2e18614982b0e63fd473d590d060b9d4b420a2f995",
+      "bytes": 192044
+    },
+    "vo_3.wav": {
+      "sha256": "1bf131ccfa301b046498c0870ab96663a30cda497c8d7a938fac6c5c4668e8f9",
+      "bytes": 134444
+    }
+  },
+  "sha256sums": "343a236ed4f239bc1cf118ca7ea4c9fdf0d3341c7202d4c0928a899d42e636f6  capture_a.mp4\n0f38e34a5587b41476294aa887053b2cdde2bca9fa55de0bc52b45e7cfeb81a0  capture_b.mp4\nc04f25281616a6fdcbf0989ce630ffc65442a0c19c4a1b5a6e9677a45cfd735d  capture_c.mp4\n1546e57bc01e5c8f5fcdfed7ce85fbd748e52aa7b13110dd001dc38e8616d7ad  logo.png\n38a9ecbd4206b341146701a48cfe4b51c24c2ca6c3ecde250831718f0f67b9f4  music.wav\n2b99efd32eee0880217869d4e1ca031db2ad81fde43757c6d8c9bc6c73dd074c  shotlist.json\n7c11d06cfebfaa758409b93d8118701199b5d54248fa68dd2cfcd981ee8ed279  vo_1.wav\n0bdd6164b25f5c098b1e0b2e18614982b0e63fd473d590d060b9d4b420a2f995  vo_2.wav\n1bf131ccfa301b046498c0870ab96663a30cda497c8d7a938fac6c5c4668e8f9  vo_3.wav"
+}

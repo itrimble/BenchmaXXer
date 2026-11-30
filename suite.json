@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "benchmarks": [
+    {
+      "id": "last-shift-fps",
+      "title": "The Last Shift",
+      "prompt": "prompts/01-last-shift-fps.md",
+      "fixture": "original FPS starter or empty workspace"
+    },
+    {
+      "id": "comfy-golf",
+      "title": "Comfy Golf: The Island Green",
+      "prompt": "prompts/02-comfy-golf.md",
+      "fixture": "Comfy Golf at golfprompt/minimax"
+    },
+    {
+      "id": "cpp-typing-tutor",
+      "title": "C++ Typing Tutor: Beat Your Ghost",
+      "prompt": "prompts/03-cpp-typing-tutor.md",
+      "fixture": "NotepadClone2 and the local C++ projects"
+    },
+    {
+      "id": "cpp-pinball",
+      "title": "C++ Pinball: Last Ball",
+      "prompt": "prompts/04-cpp-pinball.md",
+      "fixture": "qix-swift and gameengine"
+    },
+    {
+      "id": "cpp-voxel",
+      "title": "C++ Voxel Storm: Dig to Shelter",
+      "prompt": "prompts/05-cpp-voxel.md",
+      "fixture": "yolkSouls and gameengine"
+    },
+    {
+      "id": "cpp-synth",
+      "title": "C++ Synth: Make the Beat Survive",
+      "prompt": "prompts/06-cpp-synth.md",
+      "fixture": "PrismShift"
+    },
+    {
+      "id": "clockwork-rescue",
+      "title": "Clockwork Rescue: The Floor Keeps Moving",
+      "prompt": "prompts/07-clockwork-rescue.md",
+      "fixture": "sprout-clockwork-orchard"
+    },
+    {
+      "id": "prism-live-mix",
+      "title": "Reactive Arcade: Hear the Combo",
+      "prompt": "prompts/08-prism-live-mix.md",
+      "fixture": "PrismShift"
+    },
+    {
+      "id": "sand-machine",
+      "title": "Sand Machine: Build a Working Factory",
+      "prompt": "prompts/09-sand-machine.md",
+      "fixture": "hermesai/benchmarks/luke-coding"
+    },
+    {
+      "id": "dungeon-daily",
+      "title": "Daily Dungeon: Same Seed, Different Escape",
+      "prompt": "prompts/10-dungeon-daily.md",
+      "fixture": "hermesai/benchmarks/luke-coding and yolkSouls"
+    },
+    {
+      "id": "lantern-workshop",
+      "title": "Lantern Workshop: From Sketch to Real 3D",
+      "prompt": "prompts/11-lantern-workshop.md",
+      "fixture": "hermesai/benchmarks/luke-coding and gameengine/Tools/AssetForge"
+    },
+    {
+      "id": "noir-dead-air",
+      "title": "Noir Mystery: Who Cut the Broadcast?",
+      "prompt": "prompts/12-noir-dead-air.md",
+      "fixture": "tex-murphy-book"
+    },
+    {
+      "id": "strategy-crisis",
+      "title": "Strategy Room: Survive Three Bad Headlines",
+      "prompt": "prompts/13-strategy-crisis.md",
+      "fixture": "balanceofpower"
+    },
+    {
+      "id": "tombstone-run",
+      "title": "The Level Remembers Every Failure",
+      "prompt": "prompts/14-tombstone-run.md",
+      "fixture": "yolkSouls"
+    },
+    {
+      "id": "kanban-board",
+      "title": "Kanban: Run My Actual Shoot",
+      "prompt": "prompts/15-kanban-board.md",
+      "fixture": "hermesai/benchmarks/luke-coding"
+    },
+    {
+      "id": "gameplay-qa",
+      "title": "Catch the Bug With a Replay",
+      "prompt": "prompts/16-gameplay-qa.md",
+      "fixture": "gamevalidator and gameengine"
+    },
+    {
+      "id": "ad-in-a-minute",
+      "title": "From Asset Folder to Watchable Trailer",
+      "prompt": "prompts/17-ad-in-a-minute.md",
+      "fixture": "bosgame and product-diary"
+    },
+    {
+      "id": "noisy-subtitles",
+      "title": "Subtitles That Survive the Arcade",
+      "prompt": "prompts/18-noisy-subtitles.md",
+      "fixture": "Kokoro-TTS-Local and bosgame"
+    },
+    {
+      "id": "character-voice",
+      "title": "Can the NPC Stay in Character?",
+      "prompt": "prompts/19-character-voice.md",
+      "fixture": "Kokoro-TTS-Local and tex-murphy-book"
+    },
+    {
+      "id": "two-box-finale",
+      "title": "Two Workers vs. One: Deliver the Episode",
+      "prompt": "prompts/20-two-box-finale.md",
+      "fixture": "bosgame and aimodels-site"
+    },
+    {
+      "id": "godot-blackout",
+      "title": "Godot: Blackout on Platform 7",
+      "prompt": "prompts/21-godot-blackout.md",
+      "fixture": "Pinned Godot engine, original assets and deterministic replay fixtures"
+    },
+    {
+      "id": "godot-golf",
+      "title": "Godot: The One-Shot Golf Challenge",
+      "prompt": "prompts/22-godot-golf.md",
+      "fixture": "Pinned Godot engine, original assets and deterministic replay fixtures"
+    },
+    {
+      "id": "comfyui-game-trailer",
+      "title": "ComfyUI: Make Three Shots Look Like One Game",
+      "prompt": "prompts/23-comfyui-game-trailer.md",
+      "fixture": "Pinned ComfyUI nodes and model weights, original source images and fixed seeds"
+    },
+    {
+      "id": "comfyui-damage-states",
+      "title": "ComfyUI: The Same World Before and After the Flood",
+      "prompt": "prompts/24-comfyui-damage-states.md",
+      "fixture": "Pinned ComfyUI nodes and model weights, original source images and fixed seeds"
+    },
+    {
+      "id": "last-train-below-trailer",
+      "title": "Movie Trailer: Last Train Below",
+      "prompt": "prompts/25-last-train-below-trailer.md",
+      "fixture": "Original character and station references, cleared media, pinned ComfyUI and editor toolchain",
+      "budget": "4h"
+    }
+  ]
+}

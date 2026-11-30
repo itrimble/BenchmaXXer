@@ -1,0 +1,5 @@
+I played your index.html in Chrome. The ball never reaches the table. When I release the plunger, the ball goes straight up the launch lane, comes straight back down the same lane and drains, and that costs a ball. Every launch does this, at short and long pulls.
+
+Fix the launch so a plunger shot carries the ball out of the top of the lane and onto the playfield, where it can hit the bumpers and targets and come back down to the flippers. Keep everything else that already works.
+
+Reply with the complete corrected index.html in one ```html block (the whole file, not a diff), then a short list of what you changed.

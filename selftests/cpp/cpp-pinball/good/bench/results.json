@@ -1,0 +1,52 @@
+{
+ "checks": [
+  {
+   "id": "no-tunnelling",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "bumper-once",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "multiball-scoring",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "ramp-and-combo",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "flipper-save",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "seeded-replay",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "ctest",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "playable",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  }
+ ]
+}

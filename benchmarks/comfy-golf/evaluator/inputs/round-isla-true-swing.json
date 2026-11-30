@@ -1,0 +1,1 @@
+{"course": "isla", "hole": 1, "preset": "breezy", "swings": [{"mode": "true_swing", "samples": [[0, 400, 300], [0.25, 401, 420], [0.5, 401, 530], [0.7, 399, 430], [0.82, 396, 295]]}, {"mode": "three_click", "clicks": [0.0, 0.3, 0.7]}, {"mode": "three_click", "clicks": [0.0, 0.1, 0.42]}]}

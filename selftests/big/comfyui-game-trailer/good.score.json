@@ -1,0 +1,90 @@
+{
+  "benchmark": "comfyui-game-trailer",
+  "checks": {
+    "graph": "ok",
+    "delivered_repeat_mad": 0.0,
+    "nearest_still": [
+      true,
+      true,
+      true
+    ],
+    "delivered_accents": "18/18",
+    "missing_reference": {
+      "exit": 1,
+      "seconds": 0.1,
+      "log": "render: missing still .bench-out/no-stills/platform.png\n",
+      "pass": true
+    },
+    "host": {
+      "seconds": [
+        2.0,
+        1.5
+      ],
+      "sizes_ok": true,
+      "repeat_mad": 0.0,
+      "accents": [
+        [
+          "platform",
+          "hazard_orange",
+          true
+        ],
+        [
+          "platform",
+          "emergency_teal",
+          true
+        ],
+        [
+          "worker",
+          "hazard_orange",
+          true
+        ],
+        [
+          "worker",
+          "emergency_teal",
+          true
+        ],
+        [
+          "control_room",
+          "hazard_orange",
+          true
+        ],
+        [
+          "control_room",
+          "emergency_teal",
+          true
+        ]
+      ]
+    }
+  },
+  "points": {
+    "api_and_ui_valid (4)": 4,
+    "delivered_sizes (4)": 4,
+    "provenance (3)": 3,
+    "seeds_wired (3)": 3,
+    "delivered_repeat (4)": 4,
+    "derived_from_stills (3)": 3,
+    "delivered_accents (6)": 6.0,
+    "manifest (3)": 3,
+    "missing_reference (5)": 5,
+    "host_runs_with_params_only (6)": 6,
+    "host_repeat (5)": 5,
+    "host_accents (6)": 6.0
+  },
+  "manual": {
+    "silhouette_and_consistency": 23,
+    "shot_briefs": 18,
+    "evidence_quality": 7
+  },
+  "scripted_total": 52.0,
+  "scripted_max": 52,
+  "self_report": {
+    "api-graph-valid": "pass",
+    "three-seeds": "pass",
+    "seed-repeat": "pass",
+    "accents-kept": "pass",
+    "derived-from-stills": "pass",
+    "missing-reference": "pass",
+    "measurements": "pass"
+  },
+  "unreproduced_claims": []
+}

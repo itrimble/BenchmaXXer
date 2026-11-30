@@ -1,0 +1,107 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                   execute_context_0(0)_generation_1(1)         0.00%       0.000us         0.00%       0.000us       0.000us        3.084s        99.63%        3.084s      19.399ms           159  
+void strix::(anonymous namespace)::nvfp4_moe_gemv_ke...         0.00%       0.000us         0.00%       0.000us       0.000us     875.541ms        28.28%     875.541ms     127.222us          6882  
+void wvSplitK_int4_hf_sml_<__hip_bfloat16, 32, 2, 32...         0.00%       0.000us         0.00%       0.000us       0.000us     537.973ms        17.38%     537.973ms      22.770us         23626  
+void strix::(anonymous namespace)::nvfp4_moe_gemv_ke...         0.00%       0.000us         0.00%       0.000us       0.000us     456.155ms        14.73%     456.155ms      66.302us          6880  
+                               strix::w8a16_skinny_gemm         0.03%     946.260us         0.12%       4.206ms      26.289us     327.636ms        10.58%     327.636ms       2.048ms           160  
+void strix::wvSplitK_int8_hf_sml_<__hip_bfloat16, 32...         0.00%       0.000us         0.00%       0.000us       0.000us     327.636ms        10.58%     327.636ms       2.087ms           157  
+                                  _mxfp8_gemv_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us     192.664ms         6.22%     192.664ms     154.378us          1248  
+                                 hipPointerGetAttribute         0.14%       4.821ms         0.14%       4.821ms       0.284us     168.683ms         5.45%     168.683ms       9.941us         16969  
+                  execute_context_1(38)_generation_0(0)         0.00%       0.000us         0.00%       0.000us       0.000us     124.220ms         4.01%     124.220ms     124.220ms             1  
+                                  strix::nvfp4_moe_gemv         0.01%     227.006us         0.02%     565.305us       6.424us      78.017ms         2.52%      78.017ms     886.562us            88  
+                                        _down_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us      76.107ms         2.46%      76.107ms      10.198us          7463  
+                                _route_tokens_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us      73.013ms         2.36%      73.013ms       9.725us          7508  
+                               _rel_attention_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us      68.887ms         2.23%      68.887ms       9.234us          7460  
+                                       _sconv_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us      66.481ms         2.15%      66.481ms       4.427us         15017  
+                                          _up_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us      64.658ms         2.09%      64.658ms       8.664us          7463  
+                                     _k_group_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us      63.995ms         2.07%      63.995ms       8.523us          7509  
+                               _attn_prologue_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us      58.402ms         1.89%      58.402ms       7.779us          7508  
+                                _attn_res_row_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us      56.370ms         1.82%      56.370ms       2.978us         18928  
+                               _split_combine_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us      37.125ms         1.20%      37.125ms       4.977us          7460  
+                              _blend_rms_norm_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us      32.101ms         1.04%      32.101ms       4.301us          7463  
+Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT16x16...         0.00%       0.000us         0.00%       0.000us       0.000us      28.427ms         0.92%      28.427ms      11.435us          2486  
+                                  hipModuleLaunchKernel         1.26%      43.849ms         1.26%      43.849ms      14.704us      18.775ms         0.61%      18.775ms       6.296us          2982  
+                              _mxfp8_bmm_bf16_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us      14.459ms         0.47%      14.459ms       1.807ms             8  
+                                               aten::mm         0.07%       2.487ms         0.12%       4.341ms      25.838us      14.145ms         0.46%      14.145ms      84.198us           168  
+                               _pair_rms_norm_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us      12.536ms         0.40%      12.536ms       1.669us          7511  
+                                     _combine_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us      11.440ms         0.37%      11.440ms       1.524us          7509  
+                                _scatter_bf16_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us      10.563ms         0.34%      10.563ms       1.407us          7509  
+Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT16x16...         0.00%       0.000us         0.00%       0.000us       0.000us       8.468ms         0.27%       8.468ms     176.419us            48  
+                                hipEventRecordWithFlags         0.13%       4.679ms         0.13%       4.679ms       7.310us       8.416ms         0.27%       8.416ms      13.150us           640  
+                                   hipStreamIsCapturing         0.01%     327.064us         0.01%     327.064us       0.256us       4.323ms         0.14%       4.323ms       3.377us          1280  
+                                hipEventCreateWithFlags         0.01%     244.698us         0.01%     244.698us       0.765us       4.186ms         0.14%       4.186ms      13.082us           320  
+                                         hipGraphLaunch         3.42%     119.063ms         3.42%     119.063ms     748.826us       4.167ms         0.13%       4.167ms      26.208us           159  
+Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT16x64...         0.00%       0.000us         0.00%       0.000us       0.000us       3.766ms         0.12%       3.766ms      78.462us            48  
+                                    _blend_up_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us       3.432ms         0.11%       3.432ms      71.507us            48  
+                             __amd_rocclr_copyBuffer.kd         0.00%       0.000us         0.00%       0.000us       0.000us       2.240ms         0.07%       2.240ms       1.191us          1880  
+                                        hipEventDestroy         0.01%     360.182us         0.01%     360.182us       1.126us       2.106ms         0.07%       2.106ms       6.581us           320  
+                                    hipEventSynchronize        88.41%        3.074s        88.41%        3.074s      19.210ms       2.103ms         0.07%       2.103ms      13.142us           160  
+Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT16x64...         0.00%       0.000us         0.00%       0.000us       0.000us       1.738ms         0.06%       1.738ms      31.037us            56  
+                                            aten::copy_         0.17%       6.026ms         0.56%      19.530ms      13.506us       1.696ms         0.05%       1.696ms       1.173us          1446  
+                                   _situ_bf16_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us       1.353ms         0.04%       1.353ms       2.155us           628  
+                                            aten::index         0.12%       4.012ms         0.28%       9.646ms      20.096us       1.090ms         0.04%       1.090ms       2.271us           480  
+                                              aten::bmm         0.04%       1.275ms         0.06%       1.943ms      40.483us       1.005ms         0.03%       1.005ms      20.933us            48  
+                                _seq_metadata_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us     825.919us         0.03%     825.919us       0.877us           942  
+                        strix::inkling_rel_attn_prefill         0.00%     136.430us         0.01%     334.479us       6.968us     793.767us         0.03%     793.767us      16.537us            48  
+void strix::(anonymous namespace)::attn_prefill_kern...         0.00%       0.000us         0.00%       0.000us       0.000us     649.725us         0.02%     649.725us      16.243us            40  
+Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT16x16...         0.00%       0.000us         0.00%       0.000us       0.000us     555.135us         0.02%     555.135us      23.131us            24  
+                                            aten::fill_         0.10%       3.580ms         0.26%       8.999ms      10.044us     533.793us         0.02%     533.793us       0.596us           896  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     475.366us         0.02%     475.366us       3.028us           157  
+                                    _rms_norm_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us     456.237us         0.01%     456.237us       1.453us           314  
+Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT32x16...         0.00%       0.000us         0.00%       0.000us       0.000us     449.653us         0.01%     449.653us      18.736us            24  
+                       _compute_slot_mappings_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us     433.788us         0.01%     433.788us       2.763us           157  
+                         _gather_block_tables_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us     427.064us         0.01%     427.064us       2.720us           157  
+                               _gumbel_sample_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us     413.350us         0.01%     413.350us       2.633us           157  
+                                 _post_update_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us     411.155us         0.01%     411.155us       2.619us           157  
+                                     aten::index_select         0.04%       1.391ms         0.10%       3.576ms      22.348us     392.064us         0.01%     394.543us       2.466us           160  
+void at::native::(anonymous namespace)::indexSelectS...         0.00%       0.000us         0.00%       0.000us       0.000us     392.064us         0.01%     392.064us       2.513us           156  
+                                             aten::tanh         0.02%     737.199us         0.05%       1.574ms       9.836us     382.224us         0.01%     382.224us       2.389us           160  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     382.224us         0.01%     382.224us       2.435us           157  
+void at::native::elementwise_kernel_manual_unroll<12...         0.00%       0.000us         0.00%       0.000us       0.000us     365.593us         0.01%     365.593us       2.329us           157  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     339.822us         0.01%     339.822us       0.939us           362  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     315.537us         0.01%     315.537us       2.010us           157  
+                                              aten::mul         0.03%     931.685us         0.05%       1.810ms      11.312us     314.503us         0.01%     314.503us       1.966us           160  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     314.503us         0.01%     314.503us       2.003us           157  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     307.359us         0.01%     307.359us       1.958us           157  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     299.189us         0.01%     299.189us       1.906us           157  
+                                              aten::div         0.04%       1.258ms         0.07%       2.538ms      15.863us     298.863us         0.01%     298.863us       1.868us           160  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     298.863us         0.01%     298.863us       1.904us           157  
+            _combine_sampled_and_draft_tokens_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us     285.430us         0.01%     285.430us       1.818us           157  
+                _get_num_sampled_and_rejected_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us     282.507us         0.01%     282.507us       1.799us           157  
+                              _gumbel_combine_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us     253.113us         0.01%     253.113us       1.612us           157  
+                                         hipEventRecord         0.08%       2.751ms         0.08%       2.751ms       8.595us     224.435us         0.01%     224.435us       0.701us           320  
+                        _prepare_pos_seq_lens_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us     206.418us         0.01%     206.418us       1.315us           157  
+void at::native::vectorized_elementwise_kernel<16, a...         0.00%       0.000us         0.00%       0.000us       0.000us     193.971us         0.01%     193.971us       1.235us           157  
+                                           aten::arange         0.04%       1.240ms         0.17%       5.890ms      18.406us     176.022us         0.01%     352.044us       1.100us           320  
+void (anonymous namespace)::elementwise_kernel_with_...         0.00%       0.000us         0.00%       0.000us       0.000us     176.022us         0.01%     176.022us       1.121us           157  
+                             _log_scaling_tau_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us     174.534us         0.01%     174.534us       1.112us           157  
+Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT32x32...         0.00%       0.000us         0.00%       0.000us       0.000us     172.956us         0.01%     172.956us      10.810us            16  
+void strix::(anonymous namespace)::attn_prefill_kern...         0.00%       0.000us         0.00%       0.000us       0.000us     144.042us         0.00%     144.042us      18.005us             8  
+                                              aten::sub         0.01%     303.829us         0.02%     650.014us       6.771us     108.432us         0.00%     108.432us       1.129us            96  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     108.272us         0.00%     108.272us       1.128us            96  
+                                           aten::cumsum         0.01%     285.177us         0.01%     462.390us       9.633us      69.956us         0.00%      69.956us       1.457us            48  
+void rocprim::ROCPRIM_400600_NS::detail::trampoline_...         0.00%       0.000us         0.00%       0.000us       0.000us      69.956us         0.00%      69.956us       1.457us            48  
+                                 _apply_write_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us      61.788us         0.00%      61.788us       4.413us            14  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us      59.437us         0.00%      59.437us       1.238us            48  
+                                              aten::add         0.01%     197.560us         0.01%     357.666us       7.451us      59.277us         0.00%      59.277us       1.235us            48  
+                                     aten::floor_divide         0.00%     146.527us         0.01%     347.722us       7.244us      58.520us         0.00%      58.520us       1.219us            48  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      58.520us         0.00%      58.520us       1.219us            48  
+                                     hipStreamWaitEvent         0.03%       1.180ms         0.03%       1.180ms       7.372us      37.389us         0.00%      37.389us       0.234us           160  
+                      _prepare_prefill_inputs_kernel.kd         0.00%       0.000us         0.00%       0.000us       0.000us       6.879us         0.00%       6.879us       6.879us             1  
+                                           aten::gather         0.00%      21.832us         0.00%      41.084us      41.084us       2.479us         0.00%       2.479us       2.479us             1  
+void at::native::vectorized_gather_kernel<16, long>(...         0.00%       0.000us         0.00%       0.000us       0.000us       2.479us         0.00%       2.479us       2.479us             1  
+                  execute_context_1(38)_generation_0(0)         0.79%      27.541ms         1.44%      50.013ms      50.013ms       0.000us         0.00%     167.119ms     167.119ms             1  
+                                            aten::slice         0.15%       5.174ms         0.21%       7.343ms       0.873us       0.000us         0.00%       0.000us       0.000us          8408  
+                                       aten::as_strided         0.10%       3.547ms         0.10%       3.547ms       0.237us       0.000us         0.00%       0.000us       0.000us         14940  
+                                            aten::zeros         0.01%     482.400us         0.08%       2.805ms       8.737us       0.000us         0.00%     137.933us       0.430us           321  
+                                            aten::empty         0.14%       4.763ms         0.16%       5.477ms       1.645us       0.000us         0.00%       0.000us       0.000us          3329  
+                                          hipEventQuery         0.02%     699.482us         0.02%     699.482us       0.488us       0.000us         0.00%       0.000us       0.000us          1434  
+                            hipDevicePrimaryCtxGetState         0.01%     185.896us         0.01%     185.896us       0.193us       0.000us         0.00%       0.000us       0.000us           962  
+                                          hipHostMalloc         0.00%     123.832us         0.00%     123.832us     123.832us       0.000us         0.00%       0.000us       0.000us             1  
+                                            aten::zero_         0.01%     228.400us         0.06%       2.149ms       5.153us       0.000us         0.00%     184.809us       0.443us           417  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 3.476s
+Self CUDA time total: 3.096s
+

@@ -1,0 +1,23 @@
+[
+ {
+  "name": "both-inkling-2040",
+  "errors": [],
+  "distinct_frames": 14,
+  "launched_changed": true,
+  "hud": ""
+ },
+ {
+  "name": "both-halogen-2043",
+  "errors": [],
+  "distinct_frames": 14,
+  "launched_changed": true,
+  "hud": ""
+ },
+ {
+  "name": "run3-two-phase",
+  "errors": [],
+  "distinct_frames": 14,
+  "launched_changed": true,
+  "hud": "Z / ArrowLeft = left flipper  |  / / ArrowRight = right flipper  |  SPACE (hold & release) = plunger  |  ENTER = restart"
+ }
+]

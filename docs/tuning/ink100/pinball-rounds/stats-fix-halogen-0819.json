@@ -1,0 +1,26 @@
+{
+ "engine": "halogen",
+ "model": "halogen-qwen3.8-flash-next",
+ "turn": "fix-launch",
+ "previous": "styled-halogen-2239",
+ "fix_message": "fix-msg-halogen.txt",
+ "prompt_tokens": 17896,
+ "plan_cap": 3072,
+ "out_cap": 24000,
+ "temperature": 0.7,
+ "plan": {
+  "tokens": 3097,
+  "s": 35.7
+ },
+ "reply": {
+  "tokens": 13658,
+  "finish": "stop",
+  "s": 130.7,
+  "tok_s": 104.5
+ },
+ "html_lines": 1283,
+ "blocks": [
+  "html"
+ ],
+ "wall_s": 174.2
+}

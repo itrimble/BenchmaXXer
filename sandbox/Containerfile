@@ -1,0 +1,69 @@
+# Benchmark sandbox: the machine every candidate (frontier or local model, any harness) works in.
+# Matches environments/linux-sandbox.md; change both together. Build on an x86_64 host (strix1/strix2):
+#   podman build -t bench-sandbox:2026-11-25 -f sandbox/Containerfile sandbox/
+# No credentials are baked in: harness logins are passed per run by the runner, never stored in the image.
+FROM docker.io/library/archlinux:base-devel
+
+# Toolchain from Arch's official repositories (same versions as the host packages on 2026-11-25).
+RUN pacman -Syu --noconfirm --needed \
+      clang cmake ninja pkgconf git jq sdl2 sdl3 raylib glfw glew openal libsndfile \
+      godot nodejs npm python uv ffmpeg sox blender chromium xorg-server-xvfb mesa \
+      ttf-dejavu unzip which procps-ng \
+    && pacman -Scc --noconfirm
+
+# Godot export templates for the Arch godot package's version (4.7.2.stable), checked against Godot's SHA512-SUMS.txt.
+ARG GODOT_TPZ=https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz
+ARG GODOT_TPZ_SHA512=ca4d71c4d7b81dfc15d1a98baa07534aa95b03fdda78a0075b06672e1648d2e5f40980c9adc28d23e1b92e732ee7bf3461997aa804af74ec2fcd7a93ccb84079
+RUN useradd -m -u 1000 -s /bin/bash bench \
+    && curl -fsSL -o /tmp/t.tpz "$GODOT_TPZ" \
+    && echo "$GODOT_TPZ_SHA512  /tmp/t.tpz" | sha512sum -c - \
+    && mkdir -p /home/bench/.local/share/godot/export_templates/4.7.2.stable \
+    && unzip -q /tmp/t.tpz -d /tmp/t && mv /tmp/t/templates/* /home/bench/.local/share/godot/export_templates/4.7.2.stable/ \
+    && rm -rf /tmp/t /tmp/t.tpz && chown -R bench:bench /home/bench/.local
+
+# Agent harnesses, pinned to the hosts' versions in mise.toml (same backends as Omarchy). Each runs non-interactively;
+# the runner supplies endpoint, model and login per run. Installed for the bench user, shims on PATH.
+RUN pacman -Sy --noconfirm --needed mise && pacman -Scc --noconfirm
+COPY --chown=1000:1000 mise.toml /home/bench/.config/mise/config.toml
+USER bench
+ENV MISE_DATA_DIR=/home/bench/.local/share/mise MISE_YES=1 PATH=/home/bench/.local/share/mise/shims:$PATH
+RUN mise trust /home/bench/.config/mise/config.toml && mise install && mise reshim \
+    && claude --version && codex --version && opencode --version && pi --version && grok --version && dsh --version \
+    && mcode --version
+USER root
+
+# Three.js 0.187.0 (MIT) for The Last Shift stretch view. Other benchmarks are not told this path.
+# The tarball hash was checked against registry.npmjs.org on 2026-11-27. three.module.js imports
+# ./three.core.js, and the addons are examples/jsm under the three/addons/ import-map prefix.
+ARG THREE_TGZ=https://registry.npmjs.org/three/-/three-0.187.0.tgz
+ARG THREE_SHA256=ff540832ded0cfe919764d24a3d88f3e2a05f23303f876423e4f893841e90728
+RUN curl -fsSL -o /tmp/three.tgz "$THREE_TGZ" \
+    && echo "$THREE_SHA256  /tmp/three.tgz" | sha256sum -c - \
+    && mkdir -p /tmp/three-src /opt/three \
+    && tar --no-same-owner --no-same-permissions -xzf /tmp/three.tgz -C /tmp/three-src \
+    && cp /tmp/three-src/package/build/three.module.js /tmp/three-src/package/build/three.core.js /opt/three/ \
+    && cp /tmp/three-src/package/LICENSE /opt/three/LICENSE \
+    && cp -r /tmp/three-src/package/examples/jsm /opt/three/addons \
+    && chown -R root:root /opt/three \
+    && chmod -R a+rX,go-w /opt/three \
+    && rm -rf /tmp/three.tgz /tmp/three-src
+
+# Playwright 1.65.1 (same build as the hosts). Installed globally as root, browsers in /opt/ms-playwright: scorers
+# load it while the candidate's own server runs in the same container as the bench user, so everything a scorer
+# executes must be root-owned and read-only to bench (a copy under $HOME could be swapped mid-check).
+ENV PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
+RUN npm install -g --no-audit --no-fund playwright@1.65.1 \
+    && playwright install chromium chromium-headless-shell ffmpeg \
+    && chmod -R a+rX,go-w /usr/lib/node_modules/playwright /opt/ms-playwright
+
+# Candidates may still `npm install playwright` offline: prime the bench user's npm cache with the same version.
+USER bench
+RUN mkdir -p /tmp/pw-prime && cd /tmp/pw-prime && npm install --no-audit --no-fund playwright@1.65.1 >/dev/null \
+    && cd / && rm -rf /tmp/pw-prime
+USER root
+
+ENV DISPLAY=:99 HOME=/home/bench
+WORKDIR /work
+COPY --chown=bench:bench entrypoint.sh /usr/local/bin/bench-entrypoint
+USER bench
+ENTRYPOINT ["/usr/local/bin/bench-entrypoint"]

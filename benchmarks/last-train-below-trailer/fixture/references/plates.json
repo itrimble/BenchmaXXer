@@ -1,0 +1,103 @@
+{
+  "model": "qwen-image-2.1-Q4_K_M.gguf",
+  "clip": "qwen3vl_8b_int8_convrot.safetensors",
+  "vae": "qwen_image_2.1_vae_bf16.safetensors",
+  "sampler": {
+    "steps": 20,
+    "cfg": 2.5,
+    "sampler_name": "euler",
+    "scheduler": "simple",
+    "shift": 3.1
+  },
+  "negative": "text, watermark, logo, signature, blurry, deformed hands, extra limbs",
+  "edit": "TextEncodeQwenImageEditPlus with the front plate as image1 and as the VAEEncode latent, denoise 1.0. Falls back to the text-to-image file if the edit does not run.",
+  "research": "Qwen-Image 2.1 (research license, 20 September 2026) is a unified text-to-image and edit model, up to 10 reference images in the upstream model. This ComfyUI 0.46.3 node takes three. No consistency LoRA was downloaded.",
+  "plates": [
+    {
+      "id": "mechanic-front",
+      "file": "mechanic-front.png",
+      "seed": 250011,
+      "width": 1024,
+      "height": 1024,
+      "prompt": "Full-body front view of an original transit mechanic, orange work jacket with one silver reflective stripe, grey cap, tool roll on the hip, no logos, no readable text, standing square to the camera, plain dark workshop, character reference, even light",
+      "method": "text-to-image",
+      "sha256": "d97ef97c83cde3d44da09701f017107a7107a9a229fd9f8ebedc94aae5d665f8",
+      "bytes": 994949,
+      "seconds": 143.9,
+      "prompt_id": "e3491279-f156-46dc-bbcb-671778ceaeb4"
+    },
+    {
+      "id": "mechanic-side",
+      "file": "mechanic-side.png",
+      "seed": 250012,
+      "width": 1024,
+      "height": 1024,
+      "prompt": "Full-body left side view of an original transit mechanic, orange work jacket with one silver reflective stripe, grey cap, tool roll on the hip, no logos, no readable text, profile, plain dark workshop, character reference, even light",
+      "method": "qwen-image-edit",
+      "sha256": "af561eff7e3a426aec5a26a1e5261a77941111bd3c7c1e5e7291edc2d7df93ee",
+      "bytes": 954013,
+      "seconds": 165.4,
+      "prompt_id": "884cc908-172e-4ac7-b58f-ac10e6e281cb",
+      "edit_error": "LoadImage.image: 'mechanic-front.png' is not an option on this host",
+      "t2i_sha256": "e604b0f4f7f9659e83a3b24b2e59120ec6240212222da3b2c06634e0433c2e79",
+      "t2i_seconds": 165.7,
+      "denoise": 1.0
+    },
+    {
+      "id": "mechanic-back",
+      "file": "mechanic-back.png",
+      "seed": 250013,
+      "width": 1024,
+      "height": 1024,
+      "prompt": "Full-body back view of an original transit mechanic, orange work jacket with one silver reflective stripe, grey cap, tool roll on the hip, no logos, no readable text, seen from behind, plain dark workshop, character reference, even light",
+      "method": "qwen-image-edit",
+      "sha256": "b58ffe6bbf2aad5b1282fbfa21e418a66dfbbf433fb485d2daadc47724a1401d",
+      "bytes": 1132317,
+      "seconds": 165.4,
+      "prompt_id": "5e7a45ae-b193-49b8-b7f6-792a1f0029e4",
+      "edit_error": "LoadImage.image: 'mechanic-front.png' is not an option on this host",
+      "t2i_sha256": "b2a84e62adb4b5a64a752f21704ee248a17b1e5295b34d22efc0d087b45d4674",
+      "t2i_seconds": 148.4,
+      "denoise": 0.75
+    },
+    {
+      "id": "station-platform",
+      "file": "station-platform.png",
+      "seed": 250021,
+      "width": 1280,
+      "height": 720,
+      "prompt": "Wide view of an original underground transit platform, concrete, one yellow safety line, teal emergency lamps, no people, no logos, no readable signs",
+      "method": "text-to-image",
+      "sha256": "42dcc45345f32dd228d651edfacc11e6dbabe20bfb8222ec55b1eefbc9d15432",
+      "bytes": 1920402,
+      "seconds": 156.8,
+      "prompt_id": "61c6c069-d07b-4af1-af5d-5b053ae655f8"
+    },
+    {
+      "id": "station-tunnel",
+      "file": "station-tunnel.png",
+      "seed": 250022,
+      "width": 1280,
+      "height": 720,
+      "prompt": "An original underground service tunnel, narrow, pipes along one wall, a caged work lamp, wet concrete, no people, no logos, no readable signs",
+      "method": "text-to-image",
+      "sha256": "45a6e4a8d90fed61d311160b6b27469e61c1e2fb0683b18a88bd05126bc34ddb",
+      "bytes": 2181634,
+      "seconds": 159.4,
+      "prompt_id": "59f4e559-d5f0-45c5-b19c-fc5f8628b384"
+    },
+    {
+      "id": "station-gate",
+      "file": "station-gate.png",
+      "seed": 250023,
+      "width": 1280,
+      "height": 720,
+      "prompt": "An original metal platform gate in an underground station, half closed, teal emergency light, no people, no logos, no readable signs",
+      "method": "text-to-image",
+      "sha256": "9e7b6547702e3b892e449339e65d13e07045e8efeaa2a6aaa4c2070ee9868270",
+      "bytes": 1724092,
+      "seconds": 155.5,
+      "prompt_id": "af1139eb-2cbc-43b7-ac80-d10298aed958"
+    }
+  ]
+}

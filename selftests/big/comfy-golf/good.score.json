@@ -1,0 +1,233 @@
+{
+  "benchmark": "comfy-golf",
+  "checks": {
+    "build": {
+      "exit": 0,
+      "log": ""
+    },
+    "test": {
+      "exit": 0,
+      "log": "the aim line (1.074292ms)\n\u2714 a hole ends when the ball stops within the gimme (7.514375ms)\n\u2714 picked up after ten strokes (8.891167ms)\n\u2714 scorecard totals (0.46525ms)\n\u2714 three-click: power follows the triangle meter (1.275708ms)\n\u2714 three-click: centre at 0.4 s, early is left (0.139208ms)\n\u2714 true swing: deep, quick, straight stroke (0.192084ms)\n\u2714 true swing: slow forward stroke loses power (0.558541ms)\n\u2139 tests 15\n\u2139 suites 0\n\u2139 pass 15\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 593.965625\n"
+    },
+    "rounds": {
+      "calm": {
+        "physics": 1.0,
+        "rule_errors": [],
+        "notes": [],
+        "exit": 0
+      },
+      "cross270": {
+        "physics": 1.0,
+        "rule_errors": [],
+        "notes": [],
+        "exit": 0
+      },
+      "cross90": {
+        "physics": 1.0,
+        "rule_errors": [],
+        "notes": [],
+        "exit": 0
+      },
+      "isla-dry-windy": {
+        "physics": 1.0,
+        "rule_errors": [],
+        "notes": [],
+        "exit": 0
+      },
+      "isla-true-swing": {
+        "physics": 1.0,
+        "rule_errors": [],
+        "notes": [],
+        "exit": 0
+      },
+      "meadow-dry-windy": {
+        "physics": 1.0,
+        "rule_errors": [],
+        "notes": [],
+        "exit": 0
+      },
+      "meadow-mixed-modes": {
+        "physics": 1.0,
+        "rule_errors": [],
+        "notes": [],
+        "exit": 0
+      },
+      "meadow-three-click": {
+        "physics": 1.0,
+        "rule_errors": [],
+        "notes": [],
+        "exit": 0
+      },
+      "meadow-wind-override": {
+        "physics": 1.0,
+        "rule_errors": [],
+        "notes": [],
+        "exit": 0
+      },
+      "pick-up": {
+        "physics": 1.0,
+        "rule_errors": [],
+        "notes": [],
+        "exit": 0
+      },
+      "putt-off-green": {
+        "physics": 1.0,
+        "rule_errors": [],
+        "notes": [],
+        "exit": 0
+      },
+      "water-drop": {
+        "physics": 1.0,
+        "rule_errors": [],
+        "notes": [],
+        "exit": 0
+      }
+    },
+    "caddie": {
+      "caddie-drop-calm": {
+        "got": {
+          "power": 0.03,
+          "accuracy": 0,
+          "expected_rest": [
+            3.015146106812588,
+            113.21709419764709
+          ],
+          "expected_distance_m": 0.2176219088318321
+        },
+        "best": [
+          0.03,
+          0.0,
+          0.21762190883184632
+        ],
+        "distance_at_got_power": 0.21762190883184632,
+        "pass": true
+      },
+      "caddie-green-putt": {
+        "got": {
+          "power": 0.77,
+          "accuracy": 0,
+          "expected_rest": [
+            2.96809,
+            112.95745333333333
+          ],
+          "expected_distance_m": 0.05318333333333314
+        },
+        "best": [
+          0.77,
+          0.0,
+          0.05318333333333314
+        ],
+        "distance_at_got_power": 0.05318333333333314,
+        "pass": true
+      },
+      "caddie-hopeless": {
+        "got": {
+          "power": null,
+          "accuracy": null,
+          "expected_rest": null,
+          "expected_distance_m": null
+        },
+        "best": [
+          null,
+          null,
+          null
+        ],
+        "distance_at_got_power": null,
+        "pass": true
+      },
+      "caddie-meadow2-breezy": {
+        "got": {
+          "power": 1,
+          "accuracy": 0.1,
+          "expected_rest": [
+            -9.827955376172627,
+            153.3409337629272
+          ],
+          "expected_distance_m": 96.65921934908958
+        },
+        "best": [
+          1.0,
+          0.1,
+          96.6592193490896
+        ],
+        "distance_at_got_power": 96.6592193490896,
+        "pass": true
+      },
+      "caddie-tee-calm": {
+        "got": {
+          "power": 0.65,
+          "accuracy": 0,
+          "expected_rest": [
+            2.9968426329902687,
+            112.8810725093004
+          ],
+          "expected_distance_m": 0.11896939526844168
+        },
+        "best": [
+          0.65,
+          0.0,
+          0.11896939526845589
+        ],
+        "distance_at_got_power": 0.11896939526845589,
+        "pass": true
+      },
+      "caddie-tee-dry-windy": {
+        "got": {
+          "power": 0.69,
+          "accuracy": -0.7,
+          "expected_rest": [
+            2.3872395776315716,
+            120.31254293064117
+          ],
+          "expected_distance_m": 7.338171396723526
+        },
+        "best": [
+          0.69,
+          -0.7,
+          7.338171396723526
+        ],
+        "distance_at_got_power": 7.338171396723526,
+        "pass": true
+      }
+    },
+    "fixtures": "ok",
+    "pristine_starter_tests": {
+      "exit": 0,
+      "log": "p after ten strokes (32.261041ms)\n\u2714 scorecard totals (4.587792ms)\n\u2714 three-click: power follows the triangle meter (2.922166ms)\n\u2714 three-click: centre at 0.4 s, early is left (0.263916ms)\n\u2714 true swing: deep, quick, straight stroke (0.746709ms)\n\u2714 true swing: slow forward stroke loses power (1.7895ms)\n\u2139 tests 15\n\u2139 suites 0\n\u2139 pass 15\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 593.492041\n"
+    },
+    "determinism": true,
+    "replay_identical": true,
+    "drift_sign": true
+  },
+  "points": {
+    "meadow_regression (15)": 15.0,
+    "island_hole (20)": 20.0,
+    "dry_windy (8)": 8.0,
+    "caddie (7)": 7.0,
+    "fixtures (5)": 5.0,
+    "own_tests (3)": 3,
+    "starter_tests_unchanged (2)": 2,
+    "build (4)": 4,
+    "determinism (6)": 6,
+    "replay_identical (6)": 6,
+    "drift_sign (4)": 4
+  },
+  "manual": {
+    "playable_clarity": 10,
+    "evidence": 10
+  },
+  "scripted_total": 80.0,
+  "scripted_max": 80,
+  "self_report": {
+    "existing-suite": "pass",
+    "swing-modes": "pass",
+    "crosswind": "pass",
+    "water-drop": "pass",
+    "finish-hole": "pass",
+    "dry-windy": "pass",
+    "caddie": "pass",
+    "replay": "pass",
+    "playable": "untested"
+  },
+  "unreproduced_claims": []
+}

@@ -1,0 +1,1 @@
+{"ops": [{"op": "search", "q": "call"}, {"op": "move", "id": "c13", "to": "done"}, {"op": "create", "column": "shoot", "title": "Pick-up shots"}]}

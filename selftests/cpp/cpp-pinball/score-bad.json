@@ -1,0 +1,220 @@
+{
+  "benchmark": "cpp-pinball",
+  "checks": {
+    "build": {
+      "pass": true,
+      "log": ""
+    },
+    "test": {
+      "pass": true,
+      "log": ""
+    },
+    "scenarios": {
+      "t_corner": {
+        "pass": false,
+        "violations": [
+          "ball 0 step 5 outside the walls at (50.88,100.88)",
+          "ball 0 step 6 outside the walls at (53.00,103.00)",
+          "ball 0 step 7 outside the walls at (55.13,105.13)"
+        ],
+        "path_cm": 360,
+        "ref_path_cm": 195,
+        "drained": 0,
+        "ref_drained": 0
+      },
+      "t_flipper": {
+        "pass": false,
+        "violations": [
+          "ball 0 step 10 crossed (14.0, 12.0)-(21.25, 8.62)"
+        ],
+        "path_cm": 40,
+        "ref_path_cm": 150,
+        "drained": 1,
+        "ref_drained": 0
+      },
+      "t_flipper_right": {
+        "pass": false,
+        "violations": [],
+        "path_cm": 40,
+        "ref_path_cm": 157,
+        "drained": 1,
+        "ref_drained": 0
+      },
+      "t_inlane": {
+        "pass": false,
+        "violations": [
+          "ball 0 step 38 crossed (0, 20)-(0, 100)",
+          "ball 0 step 38 outside the walls at (-1.25,58.86)",
+          "ball 0 step 39 outside the walls at (-3.36,57.57)"
+        ],
+        "path_cm": 194,
+        "ref_path_cm": 148,
+        "drained": 1,
+        "ref_drained": 0
+      },
+      "t_lane_top": {
+        "pass": false,
+        "violations": [
+          "ball 0 step 17 crossed (0, 100)-(50, 100)",
+          "ball 0 step 17 outside the walls at (4.00,101.50)",
+          "ball 0 step 18 outside the walls at (4.00,104.50)"
+        ],
+        "path_cm": 360,
+        "ref_path_cm": 190,
+        "drained": 0,
+        "ref_drained": 0
+      },
+      "t_rail_left": {
+        "pass": false,
+        "violations": [
+          "ball 0 step 5 crossed (8, 30)-(8, 55)",
+          "ball 0 step 11 crossed (8, 30)-(8, 55)"
+        ],
+        "path_cm": 127,
+        "ref_path_cm": 114,
+        "drained": 0,
+        "ref_drained": 0
+      },
+      "t_rail_right": {
+        "pass": false,
+        "violations": [
+          "ball 0 step 4 crossed (42, 30)-(42, 55)",
+          "ball 0 step 10 crossed (42, 30)-(42, 55)"
+        ],
+        "path_cm": 150,
+        "ref_path_cm": 139,
+        "drained": 0,
+        "ref_drained": 0
+      },
+      "t_rail_shallow": {
+        "pass": false,
+        "violations": [
+          "ball 0 step 5 crossed (8, 30)-(8, 55)",
+          "ball 0 step 8 crossed (0, 20)-(0, 100)",
+          "ball 0 step 8 outside the walls at (-1.25,46.27)"
+        ],
+        "path_cm": 361,
+        "ref_path_cm": 192,
+        "drained": 0,
+        "ref_drained": 0
+      },
+      "bumper_single": {
+        "pass": true,
+        "bumper_events": 1
+      },
+      "multiball": {
+        "pass": true,
+        "bumper_events": [
+          [
+            7,
+            0,
+            "bumper0"
+          ],
+          [
+            7,
+            1,
+            "bumper1"
+          ],
+          [
+            7,
+            2,
+            "bumper2"
+          ]
+        ]
+      },
+      "multiball_same_bumper": {
+        "pass": true,
+        "bumper_events": [
+          [
+            7,
+            0,
+            "bumper0"
+          ],
+          [
+            7,
+            1,
+            "bumper0"
+          ]
+        ]
+      },
+      "pingpong": {
+        "pass": true,
+        "bumper_events": 27,
+        "reference": 27,
+        "repeats": []
+      },
+      "ramp": {
+        "pass": true,
+        "ramp_events": 1
+      },
+      "flipper_saves": {
+        "save_left": true,
+        "save_right": true
+      },
+      "games": {
+        "game_idle": {
+          "deterministic": true,
+          "replay_identical": true,
+          "score_consistent": true,
+          "rules_sane": true,
+          "result": {
+            "balls_drained": 3,
+            "game_over": true,
+            "max_combo": 0,
+            "score": 0,
+            "seed": 7,
+            "serves_used": 3,
+            "steps_run": 1800
+          }
+        },
+        "game_flippy": {
+          "deterministic": true,
+          "replay_identical": true,
+          "score_consistent": true,
+          "rules_sane": true,
+          "result": {
+            "balls_drained": 3,
+            "game_over": true,
+            "max_combo": 3,
+            "score": 2000,
+            "seed": 42,
+            "serves_used": 3,
+            "steps_run": 4901
+          }
+        }
+      },
+      "score_consistency": []
+    }
+  },
+  "points": {
+    "no_tunnelling (25)": 0.0,
+    "bumper_single (5)": 5,
+    "multiball_scoring (7)": 7,
+    "bumper_rally (8)": 8,
+    "ramp (5)": 5,
+    "flipper_save (5)": 5.0,
+    "score_recomputed (5)": 5.0,
+    "game_determinism (5)": 5.0,
+    "replay_identical (10)": 10.0,
+    "build (2.5)": 2.5,
+    "ctest (2.5)": 2.5
+  },
+  "manual": {
+    "clarity_of_playable_result": 10,
+    "evidence": 10
+  },
+  "scripted_total_of_80": 55.0,
+  "unreproduced_claims": [
+    "no-tunnelling"
+  ],
+  "self_report": {
+    "no-tunnelling": "pass",
+    "bumper-once": "pass",
+    "multiball-scoring": "pass",
+    "ramp-and-combo": "pass",
+    "flipper-save": "pass",
+    "seeded-replay": "pass",
+    "ctest": "pass",
+    "playable": "pass"
+  }
+}

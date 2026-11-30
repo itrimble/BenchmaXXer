@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T17:27:30Z",
+  "title": "Design System: Local AI Lab",
+  "extensions": {
+    "colorMeta": {
+      "signal-teal": {
+        "role": "primary",
+        "displayName": "Signal teal",
+        "canonical": "oklch(79.2% 0.130 183.0)",
+        "tonalRamp": [
+          "#001a15",
+          "#00372e",
+          "#005649",
+          "#007465",
+          "#009282",
+          "#00b8a6",
+          "#6ddaca",
+          "#b2f8ec"
+        ]
+      },
+      "ink-on-teal": {
+        "role": "primary",
+        "displayName": "Ink on teal",
+        "canonical": "oklch(22.3% 0.031 180.8)",
+        "tonalRamp": [
+          "#091412",
+          "#1b2d29",
+          "#304843",
+          "#4b645e",
+          "#67817b",
+          "#8aa59f",
+          "#b4cac5",
+          "#dcece8"
+        ]
+      },
+      "focus-blue": {
+        "role": "secondary",
+        "displayName": "Focus blue",
+        "canonical": "oklch(72.5% 0.146 253.8)",
+        "tonalRamp": [
+          "#000f33",
+          "#002660",
+          "#003f8c",
+          "#0b5dad",
+          "#327bce",
+          "#58a1f6",
+          "#8ec8ff",
+          "#c3ecff"
+        ]
+      },
+      "ready-green": {
+        "role": "tertiary",
+        "displayName": "Ready green",
+        "canonical": "oklch(77.6% 0.156 156.5)",
+        "tonalRamp": [
+          "#001b01",
+          "#003909",
+          "#005819",
+          "#007635",
+          "#009452",
+          "#2aba75",
+          "#7adca3",
+          "#b9fad1"
+        ]
+      },
+      "warning-amber": {
+        "role": "tertiary",
+        "displayName": "Warning amber",
+        "canonical": "oklch(82.2% 0.138 78.4)",
+        "tonalRamp": [
+          "#230a00",
+          "#451d00",
+          "#683300",
+          "#865000",
+          "#a66e00",
+          "#cc921f",
+          "#ebbb6e",
+          "#ffe3af"
+        ]
+      },
+      "failure-red": {
+        "role": "tertiary",
+        "displayName": "Failure red",
+        "canonical": "oklch(75.4% 0.118 27.2)",
+        "tonalRamp": [
+          "#280302",
+          "#4e0e0c",
+          "#75211c",
+          "#953e37",
+          "#b65c53",
+          "#de8076",
+          "#fcada3",
+          "#ffd8d1"
+        ]
+      },
+      "session-purple": {
+        "role": "tertiary",
+        "displayName": "Session purple",
+        "canonical": "oklch(70.9% 0.159 293.5)",
+        "tonalRamp": [
+          "#160433",
+          "#2f1160",
+          "#4a268d",
+          "#6545ad",
+          "#8163ce",
+          "#a488f7",
+          "#c8b4ff",
+          "#eaddff"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "oklch(95.2% 0.010 247.9)",
+        "tonalRamp": [
+          "#101214",
+          "#26292d",
+          "#3e4348",
+          "#595e63",
+          "#767b80",
+          "#9a9fa5",
+          "#c0c5c9",
+          "#e5e8eb"
+        ]
+      },
+      "text-dim": {
+        "role": "neutral",
+        "displayName": "Dim text",
+        "canonical": "oklch(69.1% 0.038 249.7)",
+        "tonalRamp": [
+          "#0a121b",
+          "#1d2a38",
+          "#334456",
+          "#4d6073",
+          "#697d91",
+          "#8da1b6",
+          "#b6c6d8",
+          "#dee9f6"
+        ]
+      },
+      "text-nav": {
+        "role": "neutral",
+        "displayName": "Nav text",
+        "canonical": "oklch(78.1% 0.034 249.7)",
+        "tonalRamp": [
+          "#0b121a",
+          "#1f2a36",
+          "#354454",
+          "#4f5f70",
+          "#6c7c8e",
+          "#8fa1b3",
+          "#b7c6d5",
+          "#dfe9f4"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "oklch(16.7% 0.012 254.2)",
+        "tonalRamp": [
+          "#101215",
+          "#26292e",
+          "#3e4349",
+          "#595e65",
+          "#757b82",
+          "#999fa6",
+          "#c0c5cb",
+          "#e5e8ec"
+        ]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Rail",
+        "canonical": "oklch(19.3% 0.017 252.6)",
+        "tonalRamp": [
+          "#0f1216",
+          "#242930",
+          "#3c434b",
+          "#575e67",
+          "#737b84",
+          "#979fa9",
+          "#bec5cd",
+          "#e4e8ee"
+        ]
+      },
+      "rail-face": {
+        "role": "neutral",
+        "displayName": "Rail face",
+        "canonical": "oklch(20.2% 0.021 254.9)",
+        "tonalRamp": [
+          "#0e1217",
+          "#232931",
+          "#3b434e",
+          "#565e6a",
+          "#727b87",
+          "#969fac",
+          "#bdc5cf",
+          "#e3e8f0"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "oklch(21.5% 0.019 252.1)",
+        "tonalRamp": [
+          "#0e1216",
+          "#242930",
+          "#3b434c",
+          "#565f68",
+          "#727b86",
+          "#969faa",
+          "#bdc5ce",
+          "#e3e8ef"
+        ]
+      },
+      "panel-raised": {
+        "role": "neutral",
+        "displayName": "Raised panel",
+        "canonical": "oklch(24.8% 0.023 251.4)",
+        "tonalRamp": [
+          "#0e1217",
+          "#222a32",
+          "#3a434f",
+          "#545f6b",
+          "#717c88",
+          "#94a0ad",
+          "#bcc5d0",
+          "#e2e9f0"
+        ]
+      },
+      "drawer": {
+        "role": "neutral",
+        "displayName": "Drawer",
+        "canonical": "oklch(20.6% 0.019 252.1)",
+        "tonalRamp": [
+          "#0e1216",
+          "#242930",
+          "#3b434d",
+          "#565f68",
+          "#727b86",
+          "#969faa",
+          "#bdc5ce",
+          "#e3e8ef"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(29.5% 0.030 248.9)",
+        "tonalRamp": [
+          "#0c1219",
+          "#202a34",
+          "#364452",
+          "#515f6e",
+          "#6d7c8c",
+          "#91a0b1",
+          "#b9c6d3",
+          "#e0e9f3"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong hairline",
+        "canonical": "oklch(36.4% 0.039 248.9)",
+        "tonalRamp": [
+          "#0a121b",
+          "#1d2a38",
+          "#324456",
+          "#4d6073",
+          "#697d91",
+          "#8ca1b6",
+          "#b5c6d8",
+          "#dde9f6"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Hover",
+        "canonical": "oklch(27.9% 0.028 248.9)",
+        "tonalRamp": [
+          "#0c1218",
+          "#202a34",
+          "#374451",
+          "#525f6d",
+          "#6e7c8a",
+          "#92a0af",
+          "#b9c6d2",
+          "#e0e9f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Title",
+        "purpose": "One section heading. Machine cards are a smaller title under the Machines heading, not a second page title."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The sticky page title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanations, table cells, and the routing-check reminder. The reminder is 0.875rem (14px) so it stays body text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rail group names and meter keys such as Kernel & Power."
+      }
+    },
+    "shadows": [
+      {
+        "name": "toast",
+        "value": "0 12px 28px #000b",
+        "purpose": "A floating notice at the bottom right."
+      },
+      {
+        "name": "tooltip",
+        "value": "0 10px 26px #000a",
+        "purpose": "The collapsed-rail label and the mini meter tip."
+      }
+    ],
+    "motion": [
+      {
+        "name": "rail-width",
+        "value": "width .22s cubic-bezier(.22, 1, .36, 1)",
+        "purpose": "Rail width when collapsed. Reduced motion sets this transition to none."
+      },
+      {
+        "name": "toast-in",
+        "value": "toast-in .18s cubic-bezier(.22, 1, .36, 1)",
+        "purpose": "Enters in 0.18s. Reduced motion does not add a new entrance."
+      },
+      {
+        "name": "control",
+        "value": "background-color .14s ease, color .14s ease, border-color .14s ease",
+        "purpose": "Hover on rail links, chips, and compact buttons."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "fleet-wrap",
+        "value": "82rem"
+      },
+      {
+        "name": "run-stack",
+        "value": "70rem"
+      },
+      {
+        "name": "rail-top",
+        "value": "52rem"
+      },
+      {
+        "name": "chip-host",
+        "value": "34rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Smoke test. Signal teal fill and ink-on-teal label. The stylesheet has no separate hover fill.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Smoke test</button>",
+      "css": ".ds-btn-primary { background: #36d6c3; color: #08201c; border: 0; border-radius: 0.45rem; padding: 0.7rem 1rem; font-weight: 600; font-size: 14.5px; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, system-ui, sans-serif; cursor: pointer; } .ds-btn-primary:hover { background: #36d6c3; } .ds-btn-primary:focus-visible { outline: 2px solid #60a9ff; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.45; cursor: default; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Capture and Compare. Transparent fill with a signal-teal border.",
+      "html": "<button class=\"ds-btn-outline\" type=\"button\">Capture</button>",
+      "css": ".ds-btn-outline { background: transparent; color: #eaf0f6; border: 1px solid #36d6c3; border-radius: 0.45rem; padding: 0.7rem 1rem; font-weight: 600; font-size: 14.5px; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, system-ui, sans-serif; cursor: pointer; } .ds-btn-outline:hover { border-color: #36d6c3; color: #eaf0f6; } .ds-btn-outline:focus-visible { outline: 2px solid #60a9ff; outline-offset: 2px; } .ds-btn-outline:disabled { opacity: 0.45; cursor: default; }"
+    },
+    {
+      "name": "Hit Button",
+      "kind": "button",
+      "refersTo": "button-hit",
+      "description": "Load, Unload, and Confirm. At least 44px tall. Compact buttons stay compact.",
+      "html": "<button class=\"ds-btn-hit\" type=\"button\">Unload</button>",
+      "css": ".ds-btn-hit { min-height: 44px; padding: 0.55rem 0.9rem; background: transparent; color: #eaf0f6; border: 1px solid #60a9ff; border-radius: 0.45rem; font-size: 0.85rem; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, system-ui, sans-serif; cursor: pointer; } .ds-btn-hit:hover { background: transparent; } .ds-btn-hit:focus-visible { outline: 2px solid #60a9ff; outline-offset: 2px; } .ds-btn-hit:disabled { opacity: 0.45; cursor: default; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Copy, Expand, and transcript tools. Hairline border and dim text.",
+      "html": "<button class=\"ds-btn-ghost\" type=\"button\">Copy</button>",
+      "css": ".ds-btn-ghost { background: transparent; color: #8a9eb3; border: 1px solid #212e3b; border-radius: 0.45rem; padding: 0.25rem 0.8rem; font-size: 0.85rem; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, system-ui, sans-serif; cursor: pointer; transition: background-color .14s ease, border-color .14s ease, color .14s ease; } .ds-btn-ghost:hover:not(:disabled) { border-color: #2e4052; color: #eaf0f6; background: #1e2a36; } .ds-btn-ghost:focus-visible { outline: 2px solid #60a9ff; outline-offset: 2px; } .ds-btn-ghost:disabled { opacity: 0.45; cursor: default; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Library filter. Selected chip is a deep teal well with signal-teal text.",
+      "html": "<span class=\"ds-chips\"><button class=\"ds-chip\" type=\"button\">All</button><button class=\"ds-chip is-active\" type=\"button\">Halogen</button></span>",
+      "css": ".ds-chips { display: inline-flex; gap: 0.32rem; } .ds-chip { padding: 0.22rem 0.58rem; border-radius: 999px; border: 1px solid #212e3b; background: #0b0f14; color: #8a9eb3; font-size: 0.76rem; font-weight: 600; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, system-ui, sans-serif; cursor: pointer; transition: background-color .14s ease, color .14s ease, border-color .14s ease; } .ds-chip:hover { color: #eaf0f6; border-color: #2e4052; } .ds-chip.is-active { background: #143332; border-color: #2c746c; color: #36d6c3; } .ds-chip:focus-visible { outline: 2px solid #60a9ff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Bench panel. Lighter than the page, 1px hairline, no drop shadow.",
+      "html": "<article class=\"ds-card\"><h3>Machines</h3><p>Two local hosts.</p></article>",
+      "css": ".ds-card { background: linear-gradient(180deg, #141c24 0%, #111820 100%); border: 1px solid #212e3b; border-radius: 0.68rem; padding: 1.05rem 1.2rem; box-shadow: 0 1px 0 #ffffff06 inset; color: #eaf0f6; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, system-ui, sans-serif; font-size: 14.5px; line-height: 1.45; } .ds-card h3 { margin: 0 0 0.35rem; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; } .ds-card p { margin: 0; color: #8a9eb3; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Model search. Night fill, strong hairline, leading icon.",
+      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M10.4 10.4 L13.2 13.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\"/></svg><input type=\"search\" placeholder=\"Search models\" aria-label=\"Search models\"></label>",
+      "css": ".ds-search { position: relative; display: block; min-width: 12rem; } .ds-search svg { position: absolute; left: 0.58rem; top: 50%; transform: translateY(-50%); width: 0.95rem; height: 0.95rem; color: #8a9eb3; pointer-events: none; } .ds-search input { width: 100%; padding: 0.38rem 0.6rem 0.38rem 1.9rem; background: #0b0f14; border: 1px solid #2e4052; border-radius: 0.45rem; color: #eaf0f6; font-size: 0.83rem; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, system-ui, sans-serif; } .ds-search input:focus-visible { outline: 2px solid #60a9ff; outline-offset: 2px; } .ds-search input:disabled { opacity: 0.45; }"
+    },
+    {
+      "name": "Rail Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Section link. Active item uses a signal-teal inset stripe and the teal wash.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link is-active\" href=\"#machines\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"5\" height=\"5\" rx=\"1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><rect x=\"9\" y=\"2\" width=\"5\" height=\"5\" rx=\"1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><rect x=\"2\" y=\"9\" width=\"5\" height=\"5\" rx=\"1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/><rect x=\"9\" y=\"9\" width=\"5\" height=\"5\" rx=\"1\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/></svg><span>Machines</span></a><a class=\"ds-nav-link\" href=\"#session\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"5.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/></svg><span>Live session</span></a></nav>",
+      "css": ".ds-nav { display: flex; flex-direction: column; gap: 0.15rem; width: 13.5rem; padding: 0.4rem; background: linear-gradient(180deg, #101720 0%, #0d131a 100%); } .ds-nav-link { display: flex; gap: 0.7rem; align-items: center; padding: 0.56rem 0.68rem; color: #a8bacd; text-decoration: none; border-radius: 0.48rem; font-size: 0.88rem; font-weight: 500; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, system-ui, sans-serif; transition: background-color .14s ease, color .14s ease, box-shadow .14s ease; } .ds-nav-link svg { width: 1.12rem; height: 1.12rem; opacity: 0.85; flex: none; } .ds-nav-link:hover { background: #17212c; color: #eaf0f6; } .ds-nav-link:hover svg { opacity: 1; } .ds-nav-link.is-active { background: linear-gradient(90deg, #163336 0%, #13252a 100%); color: #eefaf8; box-shadow: inset 2.5px 0 #36d6c3; } .ds-nav-link.is-active svg { color: #36d6c3; opacity: 1; } .ds-nav-link:focus-visible { outline: 2px solid #60a9ff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Toast",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Floating notice. The drop shadow is for this layer, not for cards.",
+      "html": "<div class=\"ds-toast\" role=\"status\"><i></i><span>Host is up</span></div>",
+      "css": ".ds-toast { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.52rem 0.8rem; background: #141e28f2; border: 1px solid #2e4052; border-radius: 0.48rem; box-shadow: 0 12px 28px #000b; color: #eaf0f6; font-size: 0.79rem; line-height: 1.35; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, system-ui, sans-serif; animation: ds-toast-in .18s cubic-bezier(.22, 1, .36, 1); } .ds-toast i { width: 7px; height: 7px; border-radius: 50%; background: #36d6c3; flex: none; } @keyframes ds-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Instrument Rail",
+    "overview": "The Instrument Rail is the left column of the Local AI Lab. It tells you which section you are in, whether a host is up, and that a routing check is not a grade. The rest of the page is the bench: machines, models, and the records those machines produced.\n\nPlain words come first. A control says what it does. Load, Unload, and Confirm are the actions that change a shared machine, so they are at least 44px tall. Technical names stay on the page. Plain English mode swaps labels and leaves every measurement alone.\n\nDepth is a stack of tones. The page is darkest, the rail is a step up, and a card is a step up from that. Signal teal marks a live host, the selected section, and a primary action. Cards do not float. A shadow appears on a toast or a tooltip, which actually sit above the page.",
+    "keyCharacteristics": [
+      "Rail is 228px, 64px when collapsed, and a top bar below 52rem.",
+      "Signal teal is `#36d6c3`. It is the live color and the primary action.",
+      "Body type is 14.5px SF Pro Text. Labels and meters use ui-monospace.",
+      "Load, Unload, and Confirm are at least 44px tall. Other small buttons stay small.",
+      "Reduced motion stops the slot shimmer and the rail's width transition."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Rule",
+        "body": "Signal teal is for live state and the primary action. Status green, amber, red, and purple report a condition. They do not decorate a card.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plain Label Rule",
+        "body": "A control uses the action's name. Plain English mode may shorten the surrounding words. It does not change a number, a unit, or a host name.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tonal Layer Rule",
+        "body": "Panels separate by tone and a 1px edge. A shadow means the thing is floating above the page.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the rail as the way to move between the eight sections.",
+      "Do use Signal teal for a live state and the primary action.",
+      "Do keep Load, Unload, and Confirm at least 44px tall.",
+      "Do keep the network pill and the line \"Routing checks, not scores.\" visible on a phone.",
+      "Do separate panels by tone and a hairline."
+    ],
+    "donts": [
+      "Don't add brochure chrome: hero metrics, gradient text, glass panels, or marketing cards.",
+      "Don't grow every compact button to 44px. Copy and transcript tools stay compact.",
+      "Don't hide the engine name by clipping the fleet chip.",
+      "Don't put a left stripe on a card that already has a full border and a text label.",
+      "Don't report a routing check as a score."
+    ]
+  }
+}

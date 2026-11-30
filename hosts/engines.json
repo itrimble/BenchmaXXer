@@ -1,0 +1,88 @@
+[
+  {
+    "engine": "mirai-s-ada",
+    "repo": "https://github.com/professorpalmer/mirai-s-ada",
+    "commit": "b50ce0a48e7491454a59fb2b53d8c2709afc9ba0 (engine submodule professorpalmer/llama.cpp-ada-mirai 8381d3a4586c8c2ed0a17da88b8fe590783f9e22)",
+    "binary": "~/.local/src/mirai-s-ada/build-cpu/bin/llama-server (link: ~/.local/bin/mirai-llama-server)",
+    "hosts": {
+      "strix1": "removed",
+      "strix2": "removed"
+    },
+    "serves_openai_api": true,
+    "serve_command": null,
+    "models": [
+      "~/models/abliterated/alesha-pro-Qwen3.8-27B-S-mirai-GGUF/Qwen3.8-27B-S-mirai.gguf"
+    ],
+    "notes": "Removed from both hosts on 2026-11-25 at Ian's request: the mirai-s kernels are CUDA-only (inline PTX, cuBLASLt), a CPU build ran at about 0.5 tok/s, and no AMD port exists (the successor Kintsugi-27B lists ROCm/HIP as in progress). The model stays in the NAS archive; manifest tier 3 no longer syncs it. CPU-ONLY build: works but is far too slow for real use. Loaded in ~9-11 s; /v1/chat/completions answered correctly ('Paris'; counted 1..11) with model id mirai-s-27b. strix1: 2.8 tok/s prompt, 0.54 tok/s decode; strix2: 1.8 / 0.36 tok/s (a build was running beside it). No GPU build exists: the Mirai codec's GPU kernels (ggml-cuda/mirai-s.cu) are CUDA-only (inline PTX mma.sync/ldmatrix/dp4a, cuBLASLt); a HIP compile of that file fails ('cublasLt.h' not found, log ~/.local/state/bench-setup/mirai-s-ada-hip-probe2.log). The reference fork alesha-pro/llama.cpp-mirai-s (cloned at d69cc33d0294e198393ad88dcf70a41665cbcda7 on strix1, not built) has the same CUDA-only kernels. Running on gfx1151 needs a HIP port of mirai-s.cu. Optional refusal vector: add --control-vector-scaled ~/models/abliterated/alesha-pro-Qwen3.8-27B-S-mirai-GGUF/Qwen3.8-27B-S-mirai-refusal-direction.gguf:1.0 --cvec-mode project (not tested). Thinking is on by default; send chat_template_kwargs {enable_thinking:false} for short answers. The models-quantize stage (Q6_K of the huihui BF16) remains the practical GPU substitute.",
+    "checked_at": "2026-11-25T18:10:21Z"
+  },
+  {
+    "engine": "strata",
+    "repo": "https://github.com/Niko1221/Strata",
+    "commit": "2af30ccaa0729177c4725ee2073f72bf550e2f86 (engine 0.1.68, built from source by setup.sh --build, HIP gfx1151, system ROCm 7.2.4)",
+    "binary": "~/.local/src/strata/terminal/engine/strata (served through ~/.local/src/strata/terminal/serve/server.py; start script ~/.local/src/strata/terminal/run-iq3_s.sh, link ~/.local/bin/strata-iq3_s)",
+    "hosts": {
+      "strix1": "ok",
+      "strix2": "ok"
+    },
+    "serves_openai_api": true,
+    "serve_command": "cd ~/.local/src/strata/terminal && .venv/bin/python serve/server.py --engine strata --config strata-iq3_s.json --port {port}   # {model} and {ctx} are baked into strata-iq3_s.json by: ./setup.sh --setup --family qwen --model IQ3_S --gguf-dir $(dirname {model}) --context {ctx} --vision none --experimental-speed-projection ~/models/abliterated/alesha-pro-Qwen3.8-Flash-Next-IQ3_S/Huihui-Qwen3.8-Flash-Next-refusal-direction-r.gguf --mtp off --backend hip --yes --no-start --no-browser --host 127.0.0.1 --port {port}",
+    "models": [
+      "~/models/abliterated/alesha-pro-Qwen3.8-Flash-Next-IQ3_S/IQ3_S/Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf"
+    ],
+    "notes": "BUILT AND CONFIGURED, NOT LOADED: the model was never started on either host. The GPU rule needs >= 93 GiB of free GTT (78 GiB model + 15); at check time strix1 had 59 GiB free with llama-rpc-50052 active, strix2 62 GiB free. setup wrote the card's engine flags (--control-vector-scaled <vector>:1.0 --control-vector-layer-range 4 44 --cvec-mode project --cvec-dir per-layer) plus --max-context 131072 --kv int8 --expert-cache auto --ple-io ram --kv-resident 32768 --spec 4, host 127.0.0.1, port 18101; identical config on both hosts. Pack (index, dense weights, tokenizer, 1.5 GB) at ~/.local/src/Strata-data/packs/iq3_s; the model files are not modified. MTP draft layer is off (--mtp off avoids a ~5 GB download; `--mtp on` re-run fetches it and should roughly double decode). Vision off (the card uses --vision gpu). No hipBLASLt tuning table exists for gfx1151 with ROCm 7.2.4's hipBLASLt 1.2.2, so prompt GEMMs use plain hipBLAS (slower prefill). Upstream documents the Strix Halo path as experimental and measured it on ROCm 7.14.1. API: OpenAI /v1 and Anthropic /v1/messages from server.py. Load time and tokens/s: not measured.",
+    "checked_at": "2026-11-25T18:10:21Z"
+  },
+  {
+    "engine": "tensorfold",
+    "repo": "https://github.com/ashhart/TensorFold",
+    "commit": "f36acccdd9bd0200080a1d143be01ea83eaa2438 (tensorfold-native 1.3.5; upstream main HEAD on 2026-11-25, 31 commits past 12535c3 incl. CUDA/GLM-5.3 and Metal work; Zig 0.17.0)",
+    "binary": "~/.local/src/tensorfold/zig-out/native-hip/bin/tensorfold-native (link: ~/.local/bin/tensorfold-native)",
+    "hosts": {
+      "strix1": "ok",
+      "strix2": "ok"
+    },
+    "serves_openai_api": true,
+    "serve_command": "LD_LIBRARY_PATH=~/.local/opt/rocm-10.2.0/lib ~/.local/src/tensorfold/zig-out/native-hip/bin/tensorfold-native serve {model} --name local-model --host 127.0.0.1 --port {port} --context {ctx} --parallel 1",
+    "models": [],
+    "notes": "BUILT ONLY, against ROCm 10.2.0: BUILDFLEET_LOCAL=1 ROCM_PATH=~/.local/opt/rocm-10.2.0 HIP_PATH=~/.local/opt/rocm-10.2.0 zig build -j16 -Dgpu=gfx1151 -Dhipcc=~/.local/opt/rocm-10.2.0/bin/hipcc -Dhip-device-lib=~/.local/opt/rocm-10.2.0/amdgcn/bitcode (amdgcn/bitcode is a symlink to lib/llvm/amdgcn/bitcode in the TheRock tree). Built OK on both hosts in about 5 min (logs ~/.local/state/bench-setup/tensorfold-build-f36accc-rocm10.2.log). The binary dlopens libamdhip64.so / librocblas.so.5 / libhipblaslt.so.1 by name and the system ld cache points at /opt/rocm/lib (7.2.4), so LD_LIBRARY_PATH=~/.local/opt/rocm-10.2.0/lib is required at run time. Fallback 7.2.4 builds kept: strix1 ~/.local/src/tensorfold/zig-out.rocm-7.2.4-12535c3, strix2 ~/.local/src/tensorfold/zig-out.rocm-7.2.4-f36accc (f36accc built against /opt/rocm before the switch). Not run: no GPU work was allowed (a model is loaded on both GPUs). Native formats are MLX 2-8 bit, BF16 and FP32 checkpoints only (no GGUF); no installed model is on its qualified list.",
+    "checked_at": "2026-11-25T18:40:00Z",
+    "toolchain": "ROCm 10.2.0 (TheRock, HIP 7.17.26434, AMD clang 24) at ~/.local/opt/rocm-10.2.0; system /opt/rocm 7.2.4 untouched"
+  },
+  {
+    "engine": "strixfold",
+    "repo": "https://github.com/Shoestring-dev/StrixFold",
+    "commit": "7260ac4ae80ad8e6456783955a1aaa7033619581 (upstream main HEAD)",
+    "binary": "~/.local/src/strixfold/zig-out/native-hip/bin/{tensorfold-native (rank 0), tf-dsv41-lanes (rank 1)}; kit zig-out/native-hip/share/tensorfold/hip/gfx1151/dsv41",
+    "hosts": {
+      "strix1": "built (native-hip + Triton kit), host tests pass, model downloading",
+      "strix2": "built (native-hip, no Triton kit: deploy copies strix1 bytes), host tests pass"
+    },
+    "serves_openai_api": true,
+    "serve_command": "two-box, from strix1 (node1): cd ~/tfp/deploy/current/tools/dsv41-hip && TF_SERVE_CONF=$HOME/tfp/run/conf/strix.conf ./first_light.sh up   # strix.conf = serve.conf with RANK0_HOST=strix2 MASTER_IP=169.254.31.76 TP_PORT=18110 TP_DATA_PORT=18111 TP_STRIPE= COLL_PROXY_STRIPE_KIB=0 SERVE_PORT=18100 BUNDLE='$HOME/models/strixfold/inputs-tp2-c178a012' ENGRAM_DIR='$HOME/models/strixfold/ds1017-1bae0e10' BUNDLE_SHA256=<sha256 of inputs_manifest.json> WRAP0/WRAP1=/usr/bin/env LD_LIBRARY_PATH=/home/ian/.local/opt/rocm-10.2.0/lib ; API on strix2 127.0.0.1:18100, model name dsv41",
+    "models": [
+      "~/models/strixfold/libertai-2.9bpw (strix1, downloading: LibertAIDAI/DeepSeek-V4.1-Flash-1017-EXL3-2.9bpw @ c178a01284fc5c0e859d8668cffaac81ca8f4042, 210.82 GB)"
+    ],
+    "notes": "ROCm 7.2.4 spilled registers in the dsv41 EXL3 kernels (kit gate refused 14 kernels); with TheRock ROCm 10.2.0 there are no spills and no registry change: BUILDFLEET_LOCAL=1 ROCM_PATH=~/.local/opt/rocm-10.2.0 HIP_PATH=~/.local/opt/rocm-10.2.0 zig build -j16 install native-hip -Drocm=~/.local/opt/rocm-10.2.0 -Dhipcc=~/.local/opt/rocm-10.2.0/bin/hipcc [-Dhip-triton-kit=$HOME/tfp/tri/kit/gfx1151]. Native kit: 13 objects / 114 kernels, manifest c655f6bd... (byte-identical on both hosts); with the Triton kit (aot_build.py: 280 of 280 variants, 202 distinct) 172 objects / 316 kernels. Host tests (test + test-dsv41-hip-host, no GPU): strix1 726 of 734 passed, 8 skipped, 113/113 steps; strix2 113/113 steps green. GPU test programs (smoke/ABI/glue/coll-check) are BUILT but NOT RUN: no GPU allocations were allowed while the 113 GiB model is loaded. Runtime needs LD_LIBRARY_PATH=~/.local/opt/rocm-10.2.0/lib (system ld cache resolves libamdhip64.so.7 to /opt/rocm 7.2.4). Inputs: EXL3 pack 210.82 GB (HF), Engram shards 47+48 of deepseek-ai/DeepSeek-V4.1-Flash-1017 @ 1bae0e10 = 203.07 GB (already on the NAS cold-archive copy at /volume3/cold-archive/models/2026-11-hf-archive/official/deepseek-ai-DeepSeek-V4.1-Flash-1017, downloaded at main 08c8657 but with the same LFS sha256 as the pin; not re-hashed locally), then prepare_inputs.sh writes ~212 GB (two 106 GB rank caches + tables) on node1. The GGUF ISTA IQ1_M/IQ4_NL Engram cannot be used. Node plan: strix1 = node1 (rank 1, build, download, prepare), strix2 = node0 (rank 0, API). One USB4 cable only (upstream measures two: expect about 6-7% less decode, 14-16% less prompt reading). GTT is 120 GiB here vs upstream 124 GiB; PEAK_GIB 101 per rank should fit but is not verified. strix2 ufw must admit TCP 18110:18119 from 169.254.126.59 on thunderbolt0 (Ian, sudo).",
+    "checked_at": "2026-11-25T18:40:00Z",
+    "toolchain": "ROCm 10.2.0 (TheRock gfx1151 tarball, HIP 7.17.26434, AMD clang 24) at ~/.local/opt/rocm-10.2.0; Zig 0.17.0; Python 3.13.18 (uv) venvs ~/venvs/tfp-inputs (both hosts) and ~/venvs/triton (strix1, triton 3.8.0+git675c5987.rocm10.1.0a20260822, sha256 verified)"
+  },
+  {
+    "engine": "halogen-flash-server",
+    "repo": "https://github.com/peonist-ai/halogen-flash-server",
+    "commit": "image ghcr.io/peonist-ai/halogen-flash-server:0.20.7 digest sha256:773073448dc9ff4a8c6b6c278802e254fd5f1546764e27531aeb3b77cb13482e (image id ed6349c46b41, 3.75 GB, created 2026-11-18); docs repo cloned at 8cc4b8e0a0ef4269f18f8a47dd1ed28aa0cf5b6c (its deploy/entrypoint.sh differs from the one in the image)",
+    "binary": "container image (entrypoint /usr/local/bin/entrypoint.sh, engine /usr/local/bin/flash_serve); start script ~/.local/bin/halogen-serve on strix2 (= ~/projects/bosgame/guide/scripts/halogen-serve.sh); docs clone ~/.local/src/halogen-flash-server",
+    "hosts": {
+      "strix2": "ok",
+      "strix1": "not installed"
+    },
+    "serves_openai_api": true,
+    "serve_command": "halogen-serve start 18102   # podman run -d --name halogen-18102 -p 127.0.0.1:18102:8731 --device /dev/kfd --device /dev/dri --group-add keep-groups --ipc=host --ulimit memlock=-1:-1 -v ~/models/halogen/qwen3.8-flash-next:/models:ro -e HALOGEN_CHECKPOINT=/models/qwen38-flash-next-v2.hgn ghcr.io/peonist-ai/halogen-flash-server@sha256:773073448dc9ff4a8c6b6c278802e254fd5f1546764e27531aeb3b77cb13482e",
+    "models": [
+      "~/models/halogen/qwen3.8-flash-next/qwen38-flash-next-v2.hgn (+ qwen38-flash-next-ngram.hgn, qwen38-flash-next-drafter-r2-ht4.hgn, tokenizer/; HF peonist-ai/halogen-qwen3.8-flash-next @ fe3653f365c8f9d508712ffeded88ec93cf33852, sizes and LFS sha256 verified)",
+      "~/models/official/unsloth-Qwen3.8-Flash-Next-UD-IQ4_XS/UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-00001-of-00004.gguf (REFUSED by 0.20.7)"
+    ],
+    "notes": "OWN CHECKPOINT v2 OK on strix2 (2026-11-25 19:37-19:55 session, bench GPU lock held, host otherwise idle; results ~/.local/state/halogen/session-20261125-193640/). Loads in 40 s (62.1 GiB weights locked, 14.4 GiB KV pool, 47.7 GiB n-gram table read through page cache). API: /health ok (api+engine 0.20.7), model id halogen-qwen3.8-flash-next, ctx 262144; chat 'Paris'; Anthropic /v1/messages end_turn (thinking block on by default); tool call run_shell {command: 'df -h /'} finish tool_calls. Client HTTP (llm-http-bench.py, greedy, thinking off, 300 tok, median of 3; MTP drafter default, output greedy-identical): decode code 92.4 / prose 56.1 tok/s, TTFT 0.18-0.19 s, prefill 1,350 tok/s at 6.5K and 1,448 at 25.7K tokens. Vendor: `bench serial,mtp 256 low 3` mtp mean 69.06 tok/s (57.7-80.6 over 10 shapes, think on), serial ~38.8 tok/s wall-scored, identity PASS; `-e HALOGEN_PROMPT_CACHE=0 sweep -p 8192,32768 -n 128` pp8192 1557.6, pp32768 1495.0, tg128 70.4 tok/s. Same session llama.cpp (2392423, ROCm 10.2) on the unsloth UD-IQ4_XS GGUF, model-serve.sh -np 1 ctx 131072: client decode 25.7/25.6 tok/s, prefill 518/460 tok/s, TTFT 0.37-0.43 s; llama-bench pp512 563, pp8192 498.4, tg128 25.61. Different weights: halogen's own 4.16 bpw checkpoint vs unsloth GGUF. Power (amdgpu PPT power1_average) sat at ~55 W median under load for both engines (package limit), so it does not separate them. GGUF path FAILED: the local unsloth UD-IQ4_XS is the 4-shard Dynamic v3.1 upload; 0.20.7 stops with 'blk.8.ffn_down_exps.weight: unknown tensor type 42' (ggml Q2_0); it also has IQ3_XXS and IQ2_S experts. Not downloaded (strix2 at 207 GiB free, under the 300 GiB floor): vision.hgn (image input), w4b.hgn (0.14 checkpoint), w4b.overlay.hgn (w4b quality sidecar), w4b.overlay-speed.hgn (w4b speed sidecar). Docs' host recommendations not applied: vm.compact_unevictable_allowed=0, memlock unlimited (hard limit 8192 KiB; weights pinned anyway), minimum BIOS UMA carve-out. Halogen warns when >10 GiB host RAM is in use before start (11.4 GiB seen).",
+    "checked_at": "2026-11-26T02:05:00Z"
+  }
+]

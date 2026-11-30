@@ -1,0 +1,52 @@
+{
+ "checks": [
+  {
+   "id": "terrain-hashes",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "chunk-boundaries",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "border-edit",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "persistence",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "shelter",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "determinism",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "ctest",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  },
+  {
+   "id": "playable",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock candidate"
+  }
+ ]
+}

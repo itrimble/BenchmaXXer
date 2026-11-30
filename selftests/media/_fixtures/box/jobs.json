@@ -1,0 +1,264 @@
+{
+ "jobs": [
+  {
+   "id": "j01",
+   "type": "caption",
+   "input": "cap_03.mp4",
+   "in_s": 0.4,
+   "out_s": 3.6,
+   "cues": [
+    {
+     "start_s": 0.3,
+     "end_s": 1.7,
+     "text": "Again? Again."
+    }
+   ]
+  },
+  {
+   "id": "j02",
+   "type": "transcode",
+   "input": "cap_02.mp4",
+   "in_s": 4.4,
+   "out_s": 14.2
+  },
+  {
+   "id": "j03",
+   "type": "caption",
+   "input": "cap_05.mp4",
+   "in_s": 4.0,
+   "out_s": 8.6,
+   "cues": [
+    {
+     "start_s": 0.3,
+     "end_s": 1.7,
+     "text": "Reroute power to the lamp"
+    },
+    {
+     "start_s": 2.1,
+     "end_s": 3.7,
+     "text": "Doors are sealed"
+    }
+   ]
+  },
+  {
+   "id": "j04",
+   "type": "transcode",
+   "input": "cap_03.mp4",
+   "in_s": 4.3,
+   "out_s": 13.8
+  },
+  {
+   "id": "j05",
+   "type": "caption",
+   "input": "cap_05.mp4",
+   "in_s": 0.4,
+   "out_s": 9.9,
+   "cues": [
+    {
+     "start_s": 0.3,
+     "end_s": 1.9,
+     "text": "Out of ammo"
+    },
+    {
+     "start_s": 2.6,
+     "end_s": 3.5,
+     "text": "Two more gears"
+    },
+    {
+     "start_s": 4.2,
+     "end_s": 6.2,
+     "text": "Tide's turning"
+    },
+    {
+     "start_s": 7.0,
+     "end_s": 8.3,
+     "text": "We made it"
+    }
+   ]
+  },
+  {
+   "id": "j06",
+   "type": "transcode",
+   "input": "cap_02.mp4",
+   "in_s": 6.3,
+   "out_s": 11.4
+  },
+  {
+   "id": "j07",
+   "type": "poster",
+   "input": "cap_04.mp4",
+   "at_s": 7.3
+  },
+  {
+   "id": "j08",
+   "type": "transcode",
+   "input": "cap_05.mp4",
+   "in_s": 6.8,
+   "out_s": 12.6
+  },
+  {
+   "id": "j09",
+   "type": "poster",
+   "input": "cap_04.mp4",
+   "at_s": 2.4
+  },
+  {
+   "id": "j10",
+   "type": "poster",
+   "input": "cap_04.mp4",
+   "at_s": 3.8
+  },
+  {
+   "id": "j11",
+   "type": "poster",
+   "input": "cap_02.mp4",
+   "at_s": 6.0
+  },
+  {
+   "id": "j12",
+   "type": "poster",
+   "input": "cap_06.mp4",
+   "at_s": 13.7
+  },
+  {
+   "id": "j13",
+   "type": "poster",
+   "input": "cap_06.mp4",
+   "at_s": 6.9
+  },
+  {
+   "id": "j14",
+   "type": "caption",
+   "input": "cap_04.mp4",
+   "in_s": 0.3,
+   "out_s": 6.6,
+   "cues": [
+    {
+     "start_s": 0.3,
+     "end_s": 1.3,
+     "text": "We made it"
+    },
+    {
+     "start_s": 1.7,
+     "end_s": 3.1,
+     "text": "Wave three incoming"
+    },
+    {
+     "start_s": 3.6,
+     "end_s": 4.8,
+     "text": "We made it"
+    }
+   ]
+  },
+  {
+   "id": "j15",
+   "type": "transcode",
+   "input": "cap_05.mp4",
+   "in_s": 4.4,
+   "out_s": 11.4
+  },
+  {
+   "id": "j16",
+   "type": "transcode",
+   "input": "cap_02.mp4",
+   "in_s": 9.1,
+   "out_s": 15.6
+  },
+  {
+   "id": "j17",
+   "type": "caption",
+   "input": "cap_02.mp4",
+   "in_s": 7.7,
+   "out_s": 14.5,
+   "cues": [
+    {
+     "start_s": 0.3,
+     "end_s": 1.4,
+     "text": "Tide's turning"
+    },
+    {
+     "start_s": 1.8,
+     "end_s": 3.6,
+     "text": "Two more gears"
+    },
+    {
+     "start_s": 4.1,
+     "end_s": 5.2,
+     "text": "Tide's turning"
+    }
+   ]
+  },
+  {
+   "id": "j18",
+   "type": "transcode",
+   "input": "cap_06.mp4",
+   "in_s": 11.6,
+   "out_s": 14.6
+  },
+  {
+   "id": "j19",
+   "type": "transcode",
+   "input": "cap_06.mp4",
+   "in_s": 1.4,
+   "out_s": 8.0
+  },
+  {
+   "id": "j20",
+   "type": "poster",
+   "input": "cap_05.mp4",
+   "at_s": 3.2
+  },
+  {
+   "id": "j21",
+   "type": "poster",
+   "input": "cap_01.mp4",
+   "at_s": 5.8
+  },
+  {
+   "id": "j22",
+   "type": "poster",
+   "input": "cap_03.mp4",
+   "at_s": 11.3
+  },
+  {
+   "id": "j23",
+   "type": "caption",
+   "input": "cap_02.mp4",
+   "in_s": 2.6,
+   "out_s": 12.2,
+   "cues": [
+    {
+     "start_s": 0.3,
+     "end_s": 2.1,
+     "text": "Hold the bridge"
+    },
+    {
+     "start_s": 2.5,
+     "end_s": 3.9,
+     "text": "Combo x12"
+    },
+    {
+     "start_s": 4.6,
+     "end_s": 5.8,
+     "text": "Combo x12"
+    },
+    {
+     "start_s": 6.0,
+     "end_s": 7.1,
+     "text": "Nice save!"
+    },
+    {
+     "start_s": 7.6,
+     "end_s": 8.6,
+     "text": "Shield at forty percent"
+    }
+   ]
+  },
+  {
+   "id": "j24",
+   "type": "poster",
+   "input": "cap_03.mp4",
+   "at_s": 1.1
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+[
+ {
+  "name": "fix-inkling-0821",
+  "errors": [],
+  "distinct_frames": 14,
+  "launched_changed": true,
+  "hud": ""
+ },
+ {
+  "name": "fix-halogen-0819",
+  "errors": [],
+  "distinct_frames": 14,
+  "launched_changed": true,
+  "hud": ""
+ }
+]

@@ -1,0 +1,46 @@
+{
+ "checks": [
+  {
+   "id": "markers-real",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "markers-survive-restart",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "markers-bounded",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "replay-reproducible",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "determinism",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "instant-retry",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  },
+  {
+   "id": "playable",
+   "status": "pass",
+   "evidence": "mock",
+   "note": "mock claim"
+  }
+ ]
+}

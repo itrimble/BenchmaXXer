@@ -1,0 +1,33 @@
+{
+ "engine": "inkling",
+ "model": "libstrix-inkling2-mini",
+ "prompt": "prompt-sections.txt",
+ "plan_cap": 4096,
+ "out_cap": 24000,
+ "temperature": 0.7,
+ "plan": {
+  "tokens": 2145,
+  "finish": "stop",
+  "s": 39.6,
+  "tok_s": 54.2
+ },
+ "reply": {
+  "tokens": 7882,
+  "finish": "stop",
+  "s": 100.9,
+  "tok_s": 78.1
+ },
+ "sections": {
+  "PLAYFIELD DATA": true,
+  "GAME DESIGN": true,
+  "IMPLEMENTATION CODE": true,
+  "ASSETS AND NEXT STEPS": true
+ },
+ "layout_json_parses": true,
+ "html_lines": 311,
+ "blocks": [
+  "json",
+  "html"
+ ],
+ "wall_s": 142.5
+}
