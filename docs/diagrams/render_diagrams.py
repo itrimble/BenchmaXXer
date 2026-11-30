@@ -142,7 +142,7 @@ def hardware():
         s.parts.append(f'<rect x="{x + 18}" y="{by + bh - 56}" width="{bw - 36}" height="38" rx="9" '
                        f'fill="{C["raised"]}" stroke="{C["green"]}" stroke-width="1"/>')
         s.text(x + 32, by + bh - 31, "loaded now", 11, C["green"], mono=True, weight=700)
-        s.text(x + 118, by + bh - 31, now, 13, C["text"], weight=600)
+        s.text(x + 112, by + bh - 31, now, 12, C["text"], weight=600)
         s.line([(x + bw / 2, bus_y + 16), (x + bw / 2, by)], C["nav"], arrow_end=False)
     # cables between the boxes
     cx0, cx1 = 36 + bw, 824
