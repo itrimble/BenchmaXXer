@@ -1,8 +1,8 @@
 # IOMMU on or off on Strix Halo: an A/B on strix2, 30 November 2026
 
 **Verdict: leave the IOMMU on.** On this lab's software, turning it off made no measurable difference to Halogen or
-to llama.cpp on ROCm, and gave llama.cpp on Vulkan 2–6%. In exchange it cost the NPU, Thunderbolt DMA protection, a
-re-enrolled disk key, and, when switched off in the BIOS, both Thunderbolt links between the boxes.
+to llama.cpp on ROCm, and gave llama.cpp on Vulkan 2–6%. In exchange it cost the NPU and Thunderbolt DMA protection. When switched off in the BIOS, it also broke both
+Thunderbolt links between the boxes.
 
 ## Why we tested it
 
@@ -79,8 +79,8 @@ Halogen allocates its KV pool up front and memory-maps its checkpoint, and it mo
 
 - **The NPU.** `/dev/accel` disappears.
 - **Thunderbolt DMA protection.** `iommu_dma_protection` drops to 0 on both domains.
-- **The disk's TPM key.** strix2's TPM key had to be re-enrolled before the box would unlock its disk on its own again (`systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=7`).
-- **Both Thunderbolt links, with the BIOS switch.** With BIOS IOMMU Disabled, strix2's two USB4 controllers (PCI `c7:00.5` and `c7:00.6`) came up driving each other's cables. Each box's addresses ended up facing the wrong peer, so neither link passed a packet. The boot-line parameter alone didn't do this; re-enabling the BIOS switch fixed it.
+- **Not the IOMMU's fault: the disk's TPM key.** On the first reboot, which changed only the kernel parameter, strix2's TPM refused its disk key, and the box waited for the passphrase. PCR 7 doesn't cover the kernel command line, so the key was most likely stale from an earlier enrolment. It was re-enrolled (`systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=7`), and later boots, including the switch back to IOMMU on, unlocked by themselves.
+- **Both Thunderbolt links, with the BIOS switch.** With BIOS IOMMU Disabled, strix2's two USB4 controllers (PCI `c7:00.5` and `c7:00.6`) came up driving each other's cables. Each box's addresses ended up facing the wrong peer, so neither link passed a packet. Re-enabling the BIOS switch fixed it. The links weren't tested on the boot with only the kernel parameter, so whether that alone is safe for them is unknown.
 - **One console surprise.** The keyboard was in its Mac mode and couldn't type at the disk-unlock prompt until it was switched to Windows mode. That's not an IOMMU effect, but it's worth knowing before you're standing at a headless box.
 
 ## Reproduce it
