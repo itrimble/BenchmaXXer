@@ -42,7 +42,7 @@ Use the port the start printed. Stop that same port:
 bash ~/projects/bosgame/guide/scripts/model-serve.sh stop 18082
 ```
 
-`stop` is `systemctl --user stop llama-server-<port>`. Strata uses that same unit name. The script refuses `halogen`, `strixfold`, and `tensorfold` before it opens the file.
+`stop` is `systemctl --user stop llama-server-<port>`. Strata uses that same unit name. The script refuses `halogen`, `strixfold`, `tensorfold`, and `libstrix` before it opens the file.
 
 Halogen, on the host that has the checkpoint:
 
@@ -52,20 +52,22 @@ bash ~/projects/bosgame/guide/scripts/halogen-serve.sh stop
 bash ~/projects/bosgame/guide/scripts/halogen-serve.sh status
 ```
 
-The default port is 18102. The web-ui checkout's Load is the path that applies the Halogen fit check and then calls this script. The suite checkout's `fleet.py` has no Halogen start.
+The default port is 18102. Load on the fixtures-and-judging page is the path that applies the Halogen fit check and then calls this script. The suite checkout's `fleet.py` has no Halogen start. Confirmed by search on 28 November 2026.
 
-StrixFold is `guide/scripts/strixfold-serve.sh`. The library table does not call it. Leave it down unless the operator asked for that run.
+StrixFold is `guide/scripts/strixfold-serve.sh`. The fixtures-and-judging library starts that preset as a pair, and only when both machines are otherwise empty. libstrix is `guide/scripts/libstrix-serve.sh` on port 18130, alone on one machine. Leave both down unless the operator asked for that run. The suite checkout's `fleet.py` starts neither.
 
 ### The lab page, and which checkout
 
-The evening page on port 8767 was started from the web-ui checkout. That checkout can load Halogen. Start it only when that port is free:
+On the evening of 28 November 2026 four lab processes were already listening. This pass did not start them and does not stop them. Port 8765 was this suite checkout, started with `--watch-only`. Ports 8766, 8767, and 8768 were BenchmaXXer from `~/projects/aibenchmarksuite-fixtures-judging`: 8766 with `--watch-only`, 8767 with `--no-recorder`, and 8768 with `--no-recorder --no-autoplay`. The directory `~/projects/aibenchmarksuite-web-ui` is not on disk. Do not start a server from that path, and do not bind a second process to a port that is already taken.
+
+Start another BenchmaXXer only when you have a free port. It can load Halogen. Give it its own SSH control socket:
 
 ```bash
-cd ~/projects/aibenchmarksuite-web-ui
-BENCH_SSH_CONTROL=~/.ssh/bench-cm-ui python3 bench.py web --port 8767 --no-recorder
+cd ~/projects/aibenchmarksuite-fixtures-judging
+BENCH_SSH_CONTROL=~/.ssh/bench-cm-ui python3 bench.py web --port 8769 --no-recorder
 ```
 
-`--no-recorder` leaves manual Load, Smoke, and Capture enabled and turns the background recorder off. This suite checkout is the catalog and the runner. Its default page is:
+`--no-recorder` leaves manual Load, Quick check, and Capture enabled and turns the background recorder off. `--watch-only` refuses every POST. This suite checkout is the catalog and the runner. Its default page is:
 
 ```bash
 cd ~/projects/aibenchmarksuite

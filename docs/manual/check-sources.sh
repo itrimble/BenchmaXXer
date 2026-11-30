@@ -4,7 +4,7 @@ set -euo pipefail
 
 suite=$(cd -- "$(dirname -- "$0")/../.." && pwd)
 bosgame=${BOSGAME_ROOT:-$HOME/projects/bosgame}
-webui=${WEBUI_ROOT:-$HOME/projects/aibenchmarksuite-web-ui}
+webui=${WEBUI_ROOT:-$HOME/projects/aibenchmarksuite-fixtures-judging}
 
 python3 -m py_compile "$suite/bench.py" "$suite/library.py" "$suite/fleet.py" "$suite/probe_host.py"
 bash -n "$suite/scripts/host-prep.sh"

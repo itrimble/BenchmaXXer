@@ -79,7 +79,8 @@ What works where:
 - **Telemetry** reads AMD `hwmon` and `gpu_metrics` sensors. On other hardware the charts that need them stay empty.
 
 **On a Strix Halo box (Ryzen AI Max+ 395), set the firmware up first.** In the BIOS, set the UMA frame buffer
-(the graphics reservation) to the smallest value it offers; both lab boxes use 1 GiB. Leave IOMMU on. Then let the
+(the graphics reservation) to the smallest value it offers; both lab boxes use 1 GiB. Leave IOMMU on: the guides that say to turn it off didn't hold up when we
+[measured it](tuning/2026-11-30-iommu-on-vs-off.md). Then let the
 kernel map up to 120 GiB of shared memory for the GPU with `ttm.pages_limit=31457280` on the boot line. A big BIOS
 reservation takes that memory from Linux for good, and the large models won't fit.
 [Architecture](architecture.md#firmware-and-kernel-settings) lists every setting the lab boxes run with.

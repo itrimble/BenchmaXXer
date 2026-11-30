@@ -1,15 +1,15 @@
 # Local AI Lab and BOSGAME M5 technical manual
 
-Operator manual for `~/projects/aibenchmarksuite` and `~/projects/bosgame`. Edition 26 November 2026.
+Operator manual for `~/projects/aibenchmarksuite`, `~/projects/bosgame`, and the BenchmaXXer page in `~/projects/aibenchmarksuite-fixtures-judging`. Edition 28 November 2026.
 
-Edit the chapters in `src/`. Diagrams are drawn by `render_figures.py`. Screenshots are copied by the build from the existing blog crops. The build does not open the lab and does not load a model.
+Edit the chapters in `src/`. Diagrams are drawn by `render_figures.py`. Screenshots are copied by the build from the existing blog crops, plus `assets/shot-overview-28nov.png`. The build does not open the lab and does not load a model.
 
 ```bash
 bash docs/manual/check-sources.sh
-bash docs/manual/build-manual.sh
+BUILDFLEET_LOCAL=1 bash docs/manual/build-manual.sh
 ```
 
-`check-sources.sh` does not SSH and does not load a model. `build-manual.sh` stamps the git branch and `git describe --always --dirty` from the suite, bosgame, and web-ui checkouts into the header. A dirty tree still builds. The script name matches Build Fleet's `build*.sh` hook, so this Mac runs it with `BUILDFLEET_LOCAL=1`: the job reads both local repositories and the Mac toolchain.
+`check-sources.sh` does not SSH and does not load a model. `build-manual.sh` stamps the git branch and `git describe --always --dirty` from the suite, bosgame, and fixtures-and-judging checkouts into the header. A dirty tree still builds. The script name matches Build Fleet's `build*.sh` hook, so this Mac runs it with `BUILDFLEET_LOCAL=1` as the first word: the job reads the local repositories and the Mac toolchain.
 
 Outputs, in this directory and copied to `~/projects/bosgame/docs/manual/`:
 

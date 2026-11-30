@@ -1,0 +1,168 @@
+{
+ "schema": "local-ai-lab.llama-bench-card/1",
+ "card_id": "20261130T203539Z-strix2-rocm-gemma-4-26b-a4b-it-heretic-nsfw.q4-k-m",
+ "status": "ok",
+ "created_at": "2026-11-30T20:35:39Z",
+ "duration_s": 11.2,
+ "host": "strix2",
+ "backend": "ROCm",
+ "build": {
+  "dir": ".local/src/llama.cpp/build",
+  "source_head": "28148b5f06666bf44e0975f2980960672c1f94d9",
+  "tag": "b12779",
+  "rocm": "10.2.0",
+  "rocm_path": ".local/opt/rocm-10.2.0",
+  "cmake": {
+   "AMDGPU_TARGETS": "gfx1151",
+   "CMAKE_BUILD_TYPE": "Release",
+   "GGML_HIP": "ON",
+   "GGML_NATIVE": "ON",
+   "GGML_RPC": "ON",
+   "GGML_VULKAN": "OFF"
+  },
+  "binary_commit": "28148b5",
+  "binary_build_number": 1
+ },
+ "model": {
+  "path": "~/models/abliterated/mradermacher-gemma-4-26B-A4B-it-heretic-NSFW-GGUF/gemma-4-26B-A4B-it-heretic-NSFW.Q4_K_M.gguf",
+  "file": "gemma-4-26B-A4B-it-heretic-NSFW.Q4_K_M.gguf",
+  "size_bytes": 16796018336,
+  "shards": 1,
+  "sha256_first_64mib": "236e307216590262db8fff7c1432f8742dbfc6fa2f1e219011eb9f3983bcf501",
+  "hashed_bytes": 67108864
+ },
+ "params": {
+  "ngl": 99,
+  "p": 4096,
+  "n": 0,
+  "r": 3,
+  "fa": 1
+ },
+ "command": {
+  "argv": [
+   "$HOME/.local/src/llama.cpp/build/bin/llama-bench",
+   "-m",
+   "$HOME/models/abliterated/mradermacher-gemma-4-26B-A4B-it-heretic-NSFW-GGUF/gemma-4-26B-A4B-it-heretic-NSFW.Q4_K_M.gguf",
+   "-ngl",
+   "99",
+   "-p",
+   "4096",
+   "-n",
+   "0",
+   "-r",
+   "3",
+   "-fa",
+   "1",
+   "-o",
+   "json"
+  ],
+  "env": {
+   "ROCM_PATH": "$HOME/.local/opt/rocm-10.2.0"
+  },
+  "shell": "ROCM_PATH=\"$HOME\"/.local/opt/rocm-10.2.0 \"$HOME\"/.local/src/llama.cpp/build/bin/llama-bench -m \"$HOME\"/models/abliterated/mradermacher-gemma-4-26B-A4B-it-heretic-NSFW-GGUF/gemma-4-26B-A4B-it-heretic-NSFW.Q4_K_M.gguf -ngl 99 -p 4096 -n 0 -r 3 -fa 1 -o json",
+  "repro": "ssh strix2 'ROCM_PATH=\"$HOME\"/.local/opt/rocm-10.2.0 \"$HOME\"/.local/src/llama.cpp/build/bin/llama-bench -m \"$HOME\"/models/abliterated/mradermacher-gemma-4-26B-A4B-it-heretic-NSFW-GGUF/gemma-4-26B-A4B-it-heretic-NSFW.Q4_K_M.gguf -ngl 99 -p 4096 -n 0 -r 3 -fa 1 -o json'"
+ },
+ "preflight": {
+  "checked_at": "2026-11-30T20:35:39Z",
+  "busy": []
+ },
+ "results": [
+  {
+   "test": "pp4096",
+   "n_prompt": 4096,
+   "n_gen": 0,
+   "n_depth": 0,
+   "avg_ts": 1714.695853,
+   "stddev_ts": 5.78555,
+   "samples_ts": [
+    1708.74,
+    1720.29,
+    1715.06
+   ],
+   "avg_ns": 2388779964,
+   "repetitions": 3
+  }
+ ],
+ "system": {
+  "build_commit": "28148b5",
+  "build_number": 1,
+  "cpu_info": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+  "gpu_info": "AMD Radeon 8060S Graphics",
+  "backends": "ROCm",
+  "devices": "auto",
+  "model_type": "gemma4 26B.A4B Q4_K - Medium",
+  "model_size": 16780192888,
+  "model_n_params": 25233142046,
+  "n_batch": 2048,
+  "n_ubatch": 512,
+  "n_threads": 16,
+  "type_k": "f16",
+  "type_v": "f16",
+  "n_gpu_layers": 99,
+  "flash_attn": 1,
+  "split_mode": "layer",
+  "main_gpu": 0,
+  "no_kv_offload": false,
+  "embeddings": false
+ },
+ "raw": [
+  {
+   "build_commit": "28148b5",
+   "build_number": 1,
+   "cpu_info": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+   "gpu_info": "AMD Radeon 8060S Graphics",
+   "backends": "ROCm",
+   "model_filename": "/home/ian/models/abliterated/mradermacher-gemma-4-26B-A4B-it-heretic-NSFW-GGUF/gemma-4-26B-A4B-it-heretic-NSFW.Q4_K_M.gguf",
+   "model_type": "gemma4 26B.A4B Q4_K - Medium",
+   "model_size": 16780192888,
+   "model_n_params": 25233142046,
+   "n_batch": 2048,
+   "n_ubatch": 512,
+   "n_threads": 16,
+   "cpu_mask": "0x0",
+   "cpu_strict": false,
+   "poll": 50,
+   "type_k": "f16",
+   "type_v": "f16",
+   "n_gpu_layers": 99,
+   "n_cpu_moe": 0,
+   "split_mode": "layer",
+   "main_gpu": 0,
+   "no_kv_offload": false,
+   "flash_attn": 1,
+   "devices": "auto",
+   "tensor_split": "0.00",
+   "tensor_buft_overrides": "none",
+   "load_mode": "auto",
+   "lazy_mode": "auto",
+   "embeddings": false,
+   "no_op_offload": 0,
+   "no_host": false,
+   "repack": true,
+   "fit_target": 0,
+   "fit_min_ctx": 0,
+   "n_prompt": 4096,
+   "n_gen": 0,
+   "n_depth": 0,
+   "test_time": "2026-11-30T20:35:40Z",
+   "avg_ns": 2388779964,
+   "stddev_ns": 8062563,
+   "avg_ts": 1714.695853,
+   "stddev_ts": 5.78555,
+   "samples_ns": [
+    2397091091,
+    2380991384,
+    2388257417
+   ],
+   "samples_ts": [
+    1708.74,
+    1720.29,
+    1715.06
+   ]
+  }
+ ],
+ "stderr_tail": [
+  "ggml_cuda_init: found 1 ROCm devices (Total VRAM: 122880 MiB):",
+  "  Device 0: AMD Radeon 8060S Graphics, gfx1151 (0x1151), VMM: no, Wave Size: 32, VRAM: 122880 MiB"
+ ]
+}

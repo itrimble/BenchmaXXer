@@ -1,0 +1,168 @@
+{
+ "schema": "local-ai-lab.llama-bench-card/1",
+ "card_id": "20261130T203445Z-strix2-rocm-huihui-qwen3.8-27b-abliterated-q4-k",
+ "status": "ok",
+ "created_at": "2026-11-30T20:34:45Z",
+ "duration_s": 39.2,
+ "host": "strix2",
+ "backend": "ROCm",
+ "build": {
+  "dir": ".local/src/llama.cpp/build",
+  "source_head": "28148b5f06666bf44e0975f2980960672c1f94d9",
+  "tag": "b12779",
+  "rocm": "10.2.0",
+  "rocm_path": ".local/opt/rocm-10.2.0",
+  "cmake": {
+   "AMDGPU_TARGETS": "gfx1151",
+   "CMAKE_BUILD_TYPE": "Release",
+   "GGML_HIP": "ON",
+   "GGML_NATIVE": "ON",
+   "GGML_RPC": "ON",
+   "GGML_VULKAN": "OFF"
+  },
+  "binary_commit": "28148b5",
+  "binary_build_number": 1
+ },
+ "model": {
+  "path": "~/models/abliterated/huihui-ai-Qwen3.8-27B-Q4_K/Huihui-Qwen3.8-27B-abliterated-Q4_K.gguf",
+  "file": "Huihui-Qwen3.8-27B-abliterated-Q4_K.gguf",
+  "size_bytes": 16810714400,
+  "shards": 1,
+  "sha256_first_64mib": "5496690c7c07252164365e085837129a0985d5ea5fa6e010fdd20f8a3d63941e",
+  "hashed_bytes": 67108864
+ },
+ "params": {
+  "ngl": 99,
+  "p": 4096,
+  "n": 0,
+  "r": 3,
+  "fa": 1
+ },
+ "command": {
+  "argv": [
+   "$HOME/.local/src/llama.cpp/build/bin/llama-bench",
+   "-m",
+   "$HOME/models/abliterated/huihui-ai-Qwen3.8-27B-Q4_K/Huihui-Qwen3.8-27B-abliterated-Q4_K.gguf",
+   "-ngl",
+   "99",
+   "-p",
+   "4096",
+   "-n",
+   "0",
+   "-r",
+   "3",
+   "-fa",
+   "1",
+   "-o",
+   "json"
+  ],
+  "env": {
+   "ROCM_PATH": "$HOME/.local/opt/rocm-10.2.0"
+  },
+  "shell": "ROCM_PATH=\"$HOME\"/.local/opt/rocm-10.2.0 \"$HOME\"/.local/src/llama.cpp/build/bin/llama-bench -m \"$HOME\"/models/abliterated/huihui-ai-Qwen3.8-27B-Q4_K/Huihui-Qwen3.8-27B-abliterated-Q4_K.gguf -ngl 99 -p 4096 -n 0 -r 3 -fa 1 -o json",
+  "repro": "ssh strix2 'ROCM_PATH=\"$HOME\"/.local/opt/rocm-10.2.0 \"$HOME\"/.local/src/llama.cpp/build/bin/llama-bench -m \"$HOME\"/models/abliterated/huihui-ai-Qwen3.8-27B-Q4_K/Huihui-Qwen3.8-27B-abliterated-Q4_K.gguf -ngl 99 -p 4096 -n 0 -r 3 -fa 1 -o json'"
+ },
+ "preflight": {
+  "checked_at": "2026-11-30T20:34:45Z",
+  "busy": []
+ },
+ "results": [
+  {
+   "test": "pp4096",
+   "n_prompt": 4096,
+   "n_gen": 0,
+   "n_depth": 0,
+   "avg_ts": 433.767602,
+   "stddev_ts": 0.853668,
+   "samples_ts": [
+    434.611,
+    433.788,
+    432.904
+   ],
+   "avg_ns": 9442868846,
+   "repetitions": 3
+  }
+ ],
+ "system": {
+  "build_commit": "28148b5",
+  "build_number": 1,
+  "cpu_info": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+  "gpu_info": "AMD Radeon 8060S Graphics",
+  "backends": "ROCm",
+  "devices": "auto",
+  "model_type": "qwen35 27B Q4_K - Medium",
+  "model_size": 16799719424,
+  "model_n_params": 27320697856,
+  "n_batch": 2048,
+  "n_ubatch": 512,
+  "n_threads": 16,
+  "type_k": "f16",
+  "type_v": "f16",
+  "n_gpu_layers": 99,
+  "flash_attn": 1,
+  "split_mode": "layer",
+  "main_gpu": 0,
+  "no_kv_offload": false,
+  "embeddings": false
+ },
+ "raw": [
+  {
+   "build_commit": "28148b5",
+   "build_number": 1,
+   "cpu_info": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+   "gpu_info": "AMD Radeon 8060S Graphics",
+   "backends": "ROCm",
+   "model_filename": "/home/ian/models/abliterated/huihui-ai-Qwen3.8-27B-Q4_K/Huihui-Qwen3.8-27B-abliterated-Q4_K.gguf",
+   "model_type": "qwen35 27B Q4_K - Medium",
+   "model_size": 16799719424,
+   "model_n_params": 27320697856,
+   "n_batch": 2048,
+   "n_ubatch": 512,
+   "n_threads": 16,
+   "cpu_mask": "0x0",
+   "cpu_strict": false,
+   "poll": 50,
+   "type_k": "f16",
+   "type_v": "f16",
+   "n_gpu_layers": 99,
+   "n_cpu_moe": 0,
+   "split_mode": "layer",
+   "main_gpu": 0,
+   "no_kv_offload": false,
+   "flash_attn": 1,
+   "devices": "auto",
+   "tensor_split": "0.00",
+   "tensor_buft_overrides": "none",
+   "load_mode": "auto",
+   "lazy_mode": "auto",
+   "embeddings": false,
+   "no_op_offload": 0,
+   "no_host": false,
+   "repack": true,
+   "fit_target": 0,
+   "fit_min_ctx": 0,
+   "n_prompt": 4096,
+   "n_gen": 0,
+   "n_depth": 0,
+   "test_time": "2026-11-30T20:34:46Z",
+   "avg_ns": 9442868846,
+   "stddev_ns": 18585721,
+   "avg_ts": 433.767602,
+   "stddev_ts": 0.853668,
+   "samples_ns": [
+    9424522366,
+    9442400244,
+    9461683930
+   ],
+   "samples_ts": [
+    434.611,
+    433.788,
+    432.904
+   ]
+  }
+ ],
+ "stderr_tail": [
+  "ggml_cuda_init: found 1 ROCm devices (Total VRAM: 122880 MiB):",
+  "  Device 0: AMD Radeon 8060S Graphics, gfx1151 (0x1151), VMM: no, Wave Size: 32, VRAM: 122880 MiB"
+ ]
+}

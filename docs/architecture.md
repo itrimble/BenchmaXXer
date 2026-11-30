@@ -37,7 +37,7 @@ Both boxes run the same firmware and boot line. Everything in this table was rea
 | BIOS | AMI 3.11, 8 May 2026 (board AXB35-02) | same | read from DMI |
 | UMA frame buffer (BIOS graphics reservation) | 1 GiB | 1 GiB | read: the GPU's dedicated VRAM is 1 GiB |
 | GPU memory | up to 120 GiB of system RAM (GTT) | same | read: kernel `ttm.pages_limit=31457280` (4 KiB pages) |
-| IOMMU | on, `iommu=pt` | same | read: IOMMU present, kernel boot line |
+| IOMMU | on, `iommu=pt` | same | read: IOMMU present, kernel boot line. [Measured 30 Nov](tuning/2026-11-30-iommu-on-vs-off.md): turning it off gained nothing for Halogen or ROCm and 2–6% for Vulkan, and the BIOS switch broke both Thunderbolt links, so it stays on |
 | SMT and CPU boost | on | on | read from sysfs |
 | CPU governor and energy preference | performance | performance | read from sysfs |
 | Secure Boot | off | off | read from EFI variables |

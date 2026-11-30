@@ -1,10 +1,10 @@
 ## Two-box serving
 
-Column 6 equal to 2 is a preset that does not fit on one machine. The working copy has two such rows: `deepseek41-flash` and `glm-flash-2box`.
+Column 6 equal to 2 is a preset that does not fit on one machine. The working copy has four such rows. Three are llama.cpp RPC: `deepseek41-flash`, `glm-flash-2box`, and `glm-flash-2box-fast`. The fourth is `strixfold-deepseek-v4.1-flash`. That row is not the RPC pair.
 
 One host serves the API. The other runs `rpc-server` and lends its GPU. `fleet.pair_plan` keeps a pair that is already running. Otherwise it picks the host with the most free GTT that has the files. The arrangement described in `AGENTS.md` has strix2 serving and strix1 lending. The afternoon screenshot matches that sentence. A later plan can place the pair the other way. Read the card. Do not assume the afternoon direction forever.
 
-![Figure. The two roles. Drawn 26 November 2026 from `AGENTS.md` and from `model-serve.sh`. No link address is printed.](assets/diagram-two-box.png)
+![Figure. The llama.cpp RPC pair, and the separate StrixFold path. Drawn 29 November 2026 from `fleet.load_pair` and from `model-serve.sh`. No link address is printed. The button on the live page says "Review unloading both…". The drawing uses the request name, `evict: true`.](assets/diagram-two-box.png)
 
 `rpc-server` has no authentication. `fleet.load_pair` refuses to start the worker unless all of these are true:
 
@@ -21,7 +21,7 @@ Two-box llama-server units go in `llama-large.slice`. systemd-oomd watches `app.
 
 `Clear both and load` is `evict: true`. It unloads every other llama-server on both machines before the load. Use it only when the operator asked for that model in this session. Other people use these machines.
 
-`load_pair` in the web-ui `fleet.py` checks the engine before it unloads anything. If the recipe engine is not llama.cpp, it raises: "`<preset>` is a `<engine>` preset. Two-box load only starts llama.cpp." Strata is one box in the current recipe, so that path is not how Strata starts.
+`load_pair` in the fixtures-and-judging `fleet.py` checks the engine before it unloads anything. A StrixFold recipe calls `strixfold.load` and does not start `rpc-server`. Any other recipe whose engine is not llama.cpp raises: "`<preset>` is a `<engine>` preset. Two-box load only starts llama.cpp." Strata, Halogen, and libstrix are one box in the current recipe, so that raise is not how they start.
 
 While a pair is up, do not start a GPU test on either host unless the operator said to. Build work can proceed. A GPU job cannot.
 
@@ -29,7 +29,7 @@ While a pair is up, do not start a GPU test on either host unless the operator s
 
 Each machine keeps its own 120 GiB GTT ceiling. The cable does not add those ceilings into one 240 GiB device. `load_pair` places about half the weights on each side and still wants headroom free on both. The loader's own note says it peaks around 20 GiB of RAM on the main. `AGENTS.md` says about half the weights plus 20 GiB free on each host. The recorded DeepSeek load below is one run's split, 60.8 GiB and 57.3 GiB, not a formula that every preset will repeat.
 
-The library start is `fleet.load_pair` in the checkout that is serving the page. It probes, chooses main and worker, and refuses a recipe engine other than llama.cpp before it unloads anything. It starts `llama-rpc-50052` on the worker only when that host's firewall is already on and the main host is already allowed to port 50052. The worker listens on the Thunderbolt address. It does not listen on `0.0.0.0`.
+The library start is `fleet.load_pair` in the checkout that is serving the page. It probes and chooses main and worker. A StrixFold recipe leaves the RPC path and calls `strixfold.load`. Any other recipe whose engine is not llama.cpp is refused before anything is unloaded. For a llama.cpp pair it starts `llama-rpc-50052` on the worker only when that host's firewall is already on and the main host is already allowed to port 50052. The worker listens on the Thunderbolt address. It does not listen on `0.0.0.0`.
 
 A direct `model-serve.sh start` of a two-box row exits 2 until `RPC` is set to `WORKER_IP:PORT`. The script's own error mentions `rpc.sh worker`. That mode binds the address of the route to the peer, which the script comment describes as the LAN path, and it can call sudo to add a firewall rule. The library path does not use it. The permanent cable rule is `rpc.sh link`, once per pair, by a person with sudo. This manual does not print that command: the command contains the link address. After the worker is up, the main host is:
 

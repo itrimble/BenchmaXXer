@@ -8,7 +8,7 @@ assets=$root/assets
 bosgame=${BOSGAME_MANUAL:-$HOME/projects/bosgame/docs/manual}
 suite=$(cd -- "$root/../.." && pwd)
 bosgame_repo=${BOSGAME_ROOT:-$HOME/projects/bosgame}
-webui=${WEBUI_ROOT:-$HOME/projects/aibenchmarksuite-web-ui}
+webui=${WEBUI_ROOT:-$HOME/projects/aibenchmarksuite-fixtures-judging}
 name=local-ai-lab-and-m5-manual
 cd "$root"
 
@@ -103,7 +103,7 @@ pandoc "$root/$name.md" \
   --metadata title="Local AI Lab and BOSGAME M5" \
   --metadata subtitle="Technical manual" \
   --metadata author="Ian Trimble" \
-  --metadata date="26 November 2026" \
+  --metadata date="28 November 2026" \
   -o "$root/$name.epub"
 
 pandoc "$root/$name.md" \
@@ -120,9 +120,9 @@ cp "$assets"/*.png "$assets"/*.svg "$bosgame/assets/"
 cat > "$bosgame/README.md" << 'EOF'
 # Local AI Lab and BOSGAME M5 technical manual
 
-Built copy. Edition 26 November 2026.
+Built copy. Edition 28 November 2026.
 
-The editable chapters and the build script live in `~/projects/aibenchmarksuite/docs/manual/`. Rebuild there with `bash docs/manual/build-manual.sh`. That script refreshes this directory.
+The editable chapters and the build script live in `~/projects/aibenchmarksuite/docs/manual/`. Rebuild there with `BUILDFLEET_LOCAL=1 bash docs/manual/build-manual.sh`. That script refreshes this directory.
 
 | File | What it is |
 | --- | --- |

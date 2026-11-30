@@ -59,11 +59,11 @@ def save(name, height, body):
 def repositories():
     body = []
     body.append(text(36, 40, "Where the manual's three trees sit", "title"))
-    body.append(text(36, 64, "Drawn 26 November 2026 from the repository layout. Not a network map.", "sub"))
+    body.append(text(36, 64, "Drawn 29 November 2026 from the repository layout. Not a network map.", "sub"))
     cards = [
-        (36, 96, "bosgame", ["guide/setup-fleet.sh is the setup entry.", "guide/models/presets.tsv is the recipe list.", "guide/scripts/model-serve.sh starts llama.cpp and Strata.", "Branch recorded this edition: strix1-setup."]),
-        (380, 96, "aibenchmarksuite", ["suite.json and prompts/ are the 25 tasks.", "bench.py is the lab in this checkout.", "runner/run.py runs one task in a sandbox.", "This checkout does not start Halogen."]),
-        (724, 96, "aibenchmarksuite-web-ui", ["Separate checkout of the library page.", "Its fleet.py can start Halogen.", "Screenshots in this manual came from that page.", "Do not treat the two labs as one process."]),
+        (36, 96, "bosgame", ["guide/setup-fleet.sh is the setup entry.", "presets.tsv has 23 data rows.", "model-serve.sh starts llama.cpp and Strata.", "It exits 2 on halogen, strixfold, tensorfold, libstrix."]),
+        (380, 96, "aibenchmarksuite", ["suite.json and prompts/ are the 25 tasks.", "runner/run.py runs one task in a sandbox.", "bench.py here is the shorter lab page.", "fleet.py starts no Halogen, libstrix, or StrixFold."]),
+        (724, 96, "fixtures-and-judging", ["Directory aibenchmarksuite-fixtures-judging.", "fleet.py starts Halogen on 127.0.0.1:18102.", "libstrix is 127.0.0.1:18130, alone on one box.", "StrixFold pair: 127.0.0.1:18100, both empty."]),
     ]
     for x, y, title, rows in cards:
         body.append(rect(x, y, 330, 168))
@@ -91,16 +91,18 @@ def memory():
     body.append(text(52, 124, "Installed RAM, about 128 GB. The probe reports about 124.4 GiB usable.", "h"))
     body.append(rect(36, 142, 656, 78, "#c5d4b8"))
     body.append(text(52, 172, "GPU-addressable slice: ttm.pages_limit=31457280", "h"))
-    body.append(text(52, 196, "120 GiB. The header pill that says 120G free is free GTT, not free disk.", "p"))
+    body.append(text(52, 196, "120 GiB. GPU pool free on Overview is free GTT, not free disk.", "p"))
     body.append(rect(692, 142, 44, 78, "#efe6d6"))
-    body.append(rect(36, 250, 1020, 110))
+    body.append(rect(36, 250, 1020, 168))
     body.append(lines(52, 278, [
         "Free GTT and free RAM are both required before a load. GTT is borrowed from system RAM.",
-        "llama.cpp and Strata: the lab adds a 10 GiB allowance on top of the weight size. That allowance is an estimate.",
-        "Halogen on the library page: the row is the resident files only. The 10 GiB allowance is not added.",
-        "Disk is a third number. A full disk does not show up in the 120G pill.",
+        "llama.cpp and Strata add a 10 GiB allowance. It is an estimate, not a measurement.",
+        "Halogen adds no allowance. The row GiB is the resident files.",
+        "libstrix adds no allowance. The row GiB is 80 percent of the GPU cap. Load it alone.",
+        "A llama.cpp pair wants about half the weights plus 20 GiB free on each machine.",
+        "Disk is separate. Storage free is disk. It is not the GPU pool. Drawn 29 November 2026.",
     ]))
-    save("diagram-memory.svg", 390, "".join(body))
+    save("diagram-memory.svg", 448, "".join(body))
 
 
 def columns():
@@ -116,61 +118,69 @@ def columns():
         body.append(text(x + 10, 138, note, "s"))
     body.append(lines(36, 196, [
         "boxes = 2 means the preset is started across both machines. model-serve.sh refuses it unless RPC is set.",
-        "engine halogen, strixfold, or tensorfold: model-serve.sh refuses the row before it opens the file.",
+        "engine halogen, strixfold, tensorfold, or libstrix: model-serve.sh exits 2 before it opens the file.",
         "engine strata: model-serve.sh starts Strata's own server and still names the unit llama-server-PORT.",
+        "Drawn 29 November 2026 from the header comments and from model-serve.sh.",
     ], "p", 22))
-    save("diagram-preset-columns.svg", 270, "".join(body))
+    save("diagram-preset-columns.svg", 300, "".join(body))
 
 
 def start_path():
     body = []
     body.append(text(36, 40, "Which program starts a preset", "title"))
-    body.append(text(36, 64, "From model-serve.sh and from aibenchmarksuite-web-ui/fleet.py, read for this edition.", "sub"))
+    body.append(text(36, 64, "From model-serve.sh and fixtures-and-judging fleet.py, read 28 November 2026.", "sub"))
     rows = [
         (36, 100, "#e7f0e4", "empty or llama.cpp", "model-serve.sh starts llama-server.", "Loopback. Unit llama-server-PORT.", "Lab ports for the library are 18083–18099.", "Direct model-serve.sh defaults to port 18082."),
         (380, 100, "#e7f0e4", "strata", "model-serve.sh starts Strata's server.", "Same unit name as llama-server.", "The lab load path allows llama.cpp and Strata.", "Column 7 supplies the expert-cache flags."),
-        (724, 100, "#f8e6d8", "halogen", "model-serve.sh exits 2. It does not open the file.", "The web-ui lab calls halogen-serve.", "That server binds 127.0.0.1:18102.", "This suite checkout's fleet.py has no such call."),
-        (36, 340, "#f8e6d8", "strixfold", "model-serve.sh exits 2.", "There is no library preset to press.", "strixfold-serve.sh is a separate script.", "It is not started by the model table."),
+        (724, 100, "#f8e6d8", "halogen", "model-serve.sh exits 2. It does not open the file.", "The lab page calls halogen-serve.", "That server binds 127.0.0.1:18102.", "This suite checkout's fleet.py has no such call."),
+        (36, 340, "#f8e6d8", "strixfold", "model-serve.sh exits 2.", "Library preset, two boxes.", "Load calls strixfold-serve.sh up.", "Rank 0 listens on 127.0.0.1:18100.", "Both machines must be empty."),
         (380, 340, "#f8e6d8", "tensorfold", "model-serve.sh exits 2.", "The engine can be built on the hosts.", "No preset row points at a checkpoint.", "The library does not start it."),
         (724, 340, "#f3efe4", "unknown engine", "model-serve.sh exits 2.", "The message names the engine value.", "Fix the preset row. Do not bypass the case.", "Do not point llama-server at an .hgn file."),
+        (36, 580, "#f8e6d8", "libstrix", "model-serve.sh exits 2.", "The page calls libstrix-serve.", "Loopback port 18130. Load it alone.", "The row GiB is 80 percent of the GPU cap."),
     ]
     for x, y, fill, title, *notes in rows:
         body.append(rect(x, y, 330, 210, fill))
         body.append(text(x + 16, y + 32, title, "h"))
         body.append(lines(x + 16, y + 60, notes, "p", 28))
-    save("diagram-start-path.svg", 580, "".join(body))
+    save("diagram-start-path.svg", 830, "".join(body))
 
 
 def two_box():
     body = []
     body.append(text(36, 40, "A boxes = 2 preset", "title"))
-    body.append(text(36, 64, "One machine serves the API. The other lends its GPU. No address is drawn here.", "sub"))
-    body.append(rect(48, 110, 440, 230))
-    body.append(text(64, 142, "Main host", "h"))
-    body.append(lines(64, 172, [
+    body.append(text(36, 64, "Drawn 29 November 2026. The pair below is llama.cpp RPC. StrixFold is a different path. No address is drawn.", "sub"))
+    body.append(rect(48, 100, 440, 210))
+    body.append(text(64, 132, "Main host, llama.cpp", "h"))
+    body.append(lines(64, 162, [
         "llama-server with --rpc",
         "Listens on 127.0.0.1",
         "Unit runs in llama-large.slice",
         "DeepSeek's row sets --lazy-mode on",
         "pair_plan keeps a running pair where it is",
     ], "p", 26))
-    body.append(rect(612, 110, 440, 230))
-    body.append(text(628, 142, "Worker host", "h"))
-    body.append(lines(628, 172, [
+    body.append(rect(612, 100, 440, 210))
+    body.append(text(628, 132, "Worker host, llama.cpp", "h"))
+    body.append(lines(628, 162, [
         "rpc-server on the Thunderbolt address only",
         "No authentication on that worker",
         "ufw must be on, at boot, default deny",
         "The main host's link address must be allowed",
         "Port on that rule: 50052",
     ], "p", 26))
-    body.append(arrow(488, 220, 612, 220))
-    body.append(text(500, 206, "cable", "muted"))
-    body.append(lines(48, 370, [
-        "The firewall rule is added once by a person, with sudo. This manual does not run that command.",
-        "Clear both and load stops other llama-server units on both machines. It is not a local refresh.",
-        "A Halogen preset is one box. The lab refuses to start it with the two-box load.",
+    body.append(arrow(488, 200, 612, 200))
+    body.append(text(508, 186, "cable", "muted"))
+    body.append(rect(48, 336, 1004, 118, "#f8e6d8"))
+    body.append(text(64, 366, "StrixFold is also boxes = 2. It is not this RPC pair.", "h"))
+    body.append(lines(64, 394, [
+        "model-serve.sh exits 2. The lab calls strixfold-serve.sh up. Rank 0 listens on 127.0.0.1:18100.",
+        "Both machines must be empty of other engines. Halogen and libstrix stay one box.",
+    ], "p", 26))
+    body.append(lines(48, 480, [
+        "llama.cpp rows: deepseek41-flash, glm-flash-2box, glm-flash-2box-fast.",
+        "Clear both and load is evict: true. It unloads other llama-server units on both machines before that pair load.",
+        "The firewall rule is added once by a person, with sudo. This drawing does not contain the command.",
     ], "p", 24))
-    save("diagram-two-box.svg", 450, "".join(body))
+    save("diagram-two-box.svg", 560, "".join(body))
 
 
 def setup_up():

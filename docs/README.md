@@ -25,6 +25,7 @@
 |---|---|
 | [`tuning/`](tuning) | speed tuning write-ups, with the harness to reproduce each one. Start with [Inkling 2 Mini on libstrix](tuning/2026-11-29-inkling2-mini-libstrix.md) |
 | [`tuning/ink100/apps16/`](tuning/ink100/apps16) | sixteen app prompts sent at once to two models (29 Nov 2026) |
+| [`tuning/2026-11-30-iommu-on-vs-off.md`](tuning/2026-11-30-iommu-on-vs-off.md) | IOMMU on versus off on strix2: Halogen and 8 llama.cpp configurations (30 Nov 2026). Verdict: leave it on |
 | [`tuning/ink100/pinball-rounds/`](tuning/ink100/pinball-rounds) | four rounds of pinball prompts, with play-test traces (29–30 Nov 2026) |
 | [`manual/`](manual) | the operator manual for the two-machine lab (HTML, PDF, EPUB and Markdown), edition of 26 Nov 2026 |
 | [`history/`](history) | dated working notes: a merge plan (25 Nov) and a performance review (26 Nov) |

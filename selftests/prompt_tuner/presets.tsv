@@ -1,0 +1,6 @@
+# name	path	vision	context	note	boxes	flags	engine
+strixfold-deepseek-v4.1-flash	strixfold/pack	-	63488	pair	2	-	strixfold
+glm-flash	glm/pack	mmproj.gguf	16384	do not copy 99 tok/s into the prompt	1	-fa on
+libstrix-inkling2-mini	libstrix/pack	-	131072	alone	1	-	libstrix
+inkling2-mini-agent	pack	-	131072	sidecar	1	effort=medium --reasoning-budget 8192
+deepseek41-flash	deepseek/pack	-	131072	pair	2	--lazy-mode on

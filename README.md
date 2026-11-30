@@ -196,6 +196,21 @@ simulation, as built by each model side by side.](docs/images/showcase-gallery.p
 
 *The Showcase gallery for the 29 Nov run, captured 30 Nov 2026. Each tile is the file the model wrote, unedited.*
 
+### IOMMU off? Measured, and no (30 Nov 2026)
+
+Several Strix Halo guides say `amd_iommu=off` speeds up inference by anything from 5% to 38%. We measured it on
+strix2, warm and on the same day:
+
+| engine | prefill | generation |
+|---|---:|---:|
+| Halogen | −0.2% to +0.7% | +0.3% to +0.9% |
+| llama.cpp, ROCm | −1.1% to +0.7% | +0.1% |
+| llama.cpp, Vulkan | +1.7% to +3.4% | +3.5% to +5.9% |
+
+Turning it off costs the NPU and Thunderbolt DMA protection. Doing it with the BIOS switch also broke both
+Thunderbolt links between the boxes. The IOMMU stays on. [The record](docs/tuning/2026-11-30-iommu-on-vs-off.md) has the
+method, all 16 llama.cpp runs and the reasons the published gains don't show up here.
+
 ### Pinball, a harder test
 
 The two models wrote nine pinball tables across four versions of the prompt. Two were playable, both by Inkling. The

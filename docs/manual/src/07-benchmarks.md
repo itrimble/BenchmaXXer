@@ -36,7 +36,7 @@ Prompts 21 and 22 expect an editable Godot project. Prompts 23 and 24 expect an 
 
 ### The runner
 
-`AGENTS.md` still has a sentence that there is no agent runner and no scorer. That sentence does not match the tree. `runner/run.py` is a runner. Its module doc, opened for this edition, is the contract below. The 67 runner tests named in `HANDOVER.md` were not rerun for this manual.
+This checkout's `runner/run.py` is the runner. Its module doc, opened again for the source audit, is the contract below. The 67 runner tests named in `HANDOVER.md` were not rerun. All 25 tasks in this tree have `benchmarks/<id>/evaluator/score.py`.
 
 ```bash
 python3 runner/run.py --bench godot-golf --harness claude --model opus --host strix2
@@ -57,7 +57,20 @@ What one run does, from that docstring:
 
 The runner never loads or unloads a model. A local model is `local/<preset>` and must already be running on `--host`. The docstring says `pi` accepts only that local form.
 
-Budget accepts `30m`, `1h`, `3h`, `4h`, `6h`, `8h`, `12h`, raw seconds, or a form such as `2h30m`, from 60 seconds to 48 hours. The default stall is 20 minutes without a workspace change. Smart resume is on unless `--no-resume` is set. The default cap is 3 resumes inside the same budget. A clean exit 0, a timeout, and a provider quota stop are final.
+Budget accepts `30m`, `1h`, `3h`, `4h`, `6h`, `8h`, `12h`, raw seconds, or a form such as `2h30m`, from 60 seconds to 48 hours. The default stall is 20 minutes without a workspace change. A `local/` model uses 40 minutes unless the command set the stall itself. That rule is `LOCAL_STALL_S` in this checkout's `runner/resume.py`. Smart resume is on unless `--no-resume` is set. The default cap is 3 resumes inside the same budget. A clean exit 0, a timeout, and a provider quota stop are final. This checkout's `runner/run.py` does not install a SIGINT handler. The fixtures-and-judging runner does: the first SIGINT or SIGTERM stops the running segment, writes a receipt marked stopped by the operator, and starts no new cells.
+
+Prompt bytes in this checkout come from `runner/prompt.py`. The function takes no version. It concatenates `task.md`, the environment profile, and `contract/output-contract.md`. Last Shift inserts `environments/last-shift-sandbox.md` between the shared Linux profile and the contract. `benchmarks/godot-golf/task-v4.md` is in this tree. The golf evaluator README says the runner does not assemble it.
+
+This checkout has no `runner/fixtures.py`. `runner/session.py` copies `benchmarks/<id>/fixture` into `work/fixture` when that directory exists. `runner/schedule.py` leaves `last-train-below-trailer` out of a plan unless `--allow-blocked` is set. Its comment says the scorer, the plates, and the voice route exist, and the omission stays. The two ComfyUI tasks are a `comfy` class in that file. They are not in its blocked tuple.
+
+The fixture registry, the prompt versions, and the regular-host refusal are `~/projects/aibenchmarksuite-fixtures-judging`:
+
+- `runner/prompt.py` there defaults to version 3. Version 4 adds `benchmarks/<id>/task.v4.md` after `task.md` and fails closed when that file is missing. The files present there are `benchmarks/godot-golf/task.v4.md` and `benchmarks/last-shift-fps/task.v4.md`. A version-4 run id ends in `-p4`.
+- `runner/fixtures.py` stages repo snapshots for `comfy-golf` and `gameplay-qa`, and frozen trees for `ad-in-a-minute`, `two-box-finale`, and `noisy-subtitles`. Noisy subtitles stages `public/candidate`. The scorer sees the whole frozen tree from a path the candidate does not get. Golf's course kit is staged only when the prompt version is at least 4. A version-3 golf run starts empty.
+- That registry refuses a new launch of `comfyui-game-trailer`, `comfyui-damage-states`, and `last-train-below-trailer`. All 25 tasks there have `evaluator/score.py`, including Last Train. The block text still says there is no scorer. A job already on the page is a job already started. This pass did not start one.
+- `runner/session.py` there raises `HostMarkedRegular` before a receipt when the host is marked for local coding. This checkout's `runner/session.py` does not define that error.
+
+The sandbox image named in this checkout's `runner/session.py` is `localhost/bench-sandbox:2026-11-25`. The fixtures-and-judging Containerfile places Three.js 0.187.0 at `/opt/three`. This pass did not check that path inside the loaded image, and it did not retag the image. Kokoro stays on the host CPU. The candidate reaches it through `127.0.0.1:18082`. Both checkouts' relays accept `af_heart`. The 28-voice list is on `runner-fixes` and is not merged.
 
 The harness network is `--network=none`. The only way out is the per-run egress gate: TLS to that harness's provider names, or a raw forward to the one llama-server port of a local model. Scoring is also `--network=none`.
 

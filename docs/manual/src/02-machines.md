@@ -10,11 +10,11 @@ The lab web server also binds `127.0.0.1`. It rejects an unexpected `Host` heade
 
 `scripts/m5-ai.sh` and `guide/index.html` both carry `ttm.pages_limit=31457280`, which is 120 GiB in 4 KiB pages. Change one and change the other, including the guide's verification and undo text.
 
-The machine cards do not show GPU busy percent. That counter reads 100 on an idle Strix Halo. The cards show CPU, RAM, GTT, package power, and edge temperature. Package power on the card fills its meter at 120 W. Edge temperature fills at 100 °C. The number beside the meter is the reading. Package power is the sensor reading, not a wall meter.
+The overview cards do not show GPU busy percent. That counter reads 100 on an idle Strix Halo. Those cards show CPU, RAM available, GPU pool free, and Storage free. The detail card, behind Show machine details, still shows CPU, RAM, GTT, package power, and edge temperature. Package power on that card fills its meter at 120 W. Edge temperature fills at 100 °C. The number beside the meter is the reading. Package power is the sensor reading, not a wall meter. Telemetry's GPU chart is a different counter. Its subtitle says it does not use `gpu_busy_percent`.
 
-![Figure. How to read the 120 GiB figure. Drawn 26 November 2026 from `m5-ai.sh`'s page limit and from the lab's own description of GTT. Disk is not on this bar.](assets/diagram-memory.png)
+![Figure. How to read the 120 GiB figure. Drawn 29 November 2026 from `m5-ai.sh`'s page limit and from the fixtures-and-judging load rules. GPU pool free is free GTT. Storage free is disk. Disk is not on this bar. The note under the bar is the allowance: 10 GiB for llama.cpp and Strata, none for Halogen or libstrix, and about half the weights plus 20 GiB on each machine for a llama.cpp pair.](assets/diagram-memory.png)
 
-![Figure. Library header, 25 November 2026, about 9:36 pm Central, from the web-ui lab. Both hosts show 0 models loaded, 119.9G of 120G GTT free, and RAM free at 113.2G and 112.8G of 124.4G. The thin bars are empty because nothing is loaded. This crop does not say "disk".](assets/shot-memory-bars.png)
+![Figure. Library header, 25 November 2026, about 9:36 pm Central, from the library page on port 8767 that evening. Both hosts show 0 models loaded, 119.9G of 120G GTT free, and RAM free at 113.2G and 112.8G of 124.4G. The thin bars are empty because nothing is loaded. This crop does not say "disk". The 28 November page no longer puts free GTT in a header pill. GPU pool free on Overview is that number.](assets/shot-memory-bars.png)
 
 The same evening's catalog, fetched from that lab and not re-fetched for this edition, reported two disk facts: strix1 root about 93.5 percent used with 120.7 GiB free, and strix2 root with 324.2 GiB free. Those numbers are not in the header pills. A later boot can change them. Read the catalog or the host before acting on them.
 
@@ -30,4 +30,4 @@ The same evening's catalog, fetched from that lab and not re-fetched for this ed
 
 Before loading a model or starting other GPU work, check free GTT and free RAM on both hosts, and check whether `/run/user/1000/bench-gpu.lock` is held. A held lock means leave that machine alone. A model loaded across both GPUs blocks GPU tests on both hosts.
 
-Do not stop, restart, or unload a service this session did not start. Units outside `llama-server-*` and `llama-rpc-50052` are out of scope for the suite's unload path. Halogen's own stop path is the exception named in the web-ui checkout: port 18102. Ask before unloading a model that is already running.
+Do not stop, restart, or unload a service this session did not start. Units outside `llama-server-*` and `llama-rpc-50052` are out of scope for the suite's unload path. Halogen's own stop path is the exception named in the fixtures-and-judging checkout: port 18102. Ask before unloading a model that is already running.
