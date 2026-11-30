@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="650" viewBox="0 0 1280 650" role="img" aria-label="The life of one benchmark run across controller, model host and sandbox: preflight, GPU lock, stage, agent works, copy out, score, receipt.">
+<title>The life of one benchmark run across controller, model host and sandbox: preflight, GPU lock, stage, agent works, copy out, score, receipt.</title>
+<defs><marker id="a36d6c3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#36d6c3"/></marker><marker id="a36d6c3s" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#36d6c3"/></marker><marker id="a60a9ff" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#60a9ff"/></marker><marker id="a60a9ffs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#60a9ff"/></marker><marker id="aa78bfa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/></marker><marker id="aa78bfas" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#a78bfa"/></marker><marker id="aa8bacd" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a8bacd"/></marker><marker id="aa8bacds" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#a8bacd"/></marker><marker id="af5b951" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f5b951"/></marker><marker id="af5b951s" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#f5b951"/></marker></defs>
+<rect width="1280" height="650" rx="18" fill="#0b0f14"/>
+<text x="36" y="50" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="24" font-weight="700" fill="#eaf0f6" text-anchor="start">One benchmark run</text>
+<text x="36" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#8a9eb3" text-anchor="start">One task, one agent, one model, one time budget. Anything that can be refused is refused before the GPU lock; anything after it ends in a receipt.</text>
+<text x="1244" y="50" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#8a9eb3" text-anchor="end">as of 30 Nov 2026</text>
+<rect x="36" y="106" width="1208" height="132" rx="12" fill="#131a22" stroke="#212e3b" stroke-width="1.4"/>
+<text x="52" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#60a9ff" text-anchor="start">CONTROLLER</text>
+<rect x="36" y="250" width="1208" height="132" rx="12" fill="#131a22" stroke="#212e3b" stroke-width="1.4"/>
+<text x="52" y="272" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#36d6c3" text-anchor="start">MODEL HOST</text>
+<rect x="36" y="394" width="1208" height="180" rx="12" fill="#131a22" stroke="#212e3b" stroke-width="1.4"/>
+<text x="52" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#a78bfa" text-anchor="start">SANDBOX · no network</text>
+<rect x="52" y="142" width="154" height="84" rx="12" fill="#131a22" stroke="#2e4052" stroke-width="1.4"/>
+<rect x="52" y="154" width="4" height="60" rx="2" fill="#60a9ff"/>
+<text x="70" y="169" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#eaf0f6" text-anchor="start">1  Preflight</text>
+<text x="70" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="11" font-weight="400" fill="#a8bacd" text-anchor="start">host mode, model up,</text>
+<text x="70" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="11" font-weight="400" fill="#a8bacd" text-anchor="start">fixture + plate hashes</text>
+<rect x="218" y="286" width="154" height="84" rx="12" fill="#131a22" stroke="#2e4052" stroke-width="1.4"/>
+<rect x="218" y="298" width="4" height="60" rx="2" fill="#36d6c3"/>
+<text x="236" y="313" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#eaf0f6" text-anchor="start">2  GPU lock</text>
+<text x="236" y="336" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="11" font-weight="400" fill="#a8bacd" text-anchor="start">wait for it; refuse</text>
+<text x="236" y="352" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="11" font-weight="400" fill="#a8bacd" text-anchor="start">if a model is loading</text>
+<rect x="384" y="286" width="154" height="84" rx="12" fill="#131a22" stroke="#2e4052" stroke-width="1.4"/>
+<rect x="384" y="298" width="4" height="60" rx="2" fill="#36d6c3"/>
+<text x="402" y="313" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#eaf0f6" text-anchor="start">3  Stage</text>
+<text x="402" y="336" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="11" font-weight="400" fill="#a8bacd" text-anchor="start">empty workspace,</text>
+<text x="402" y="352" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="11" font-weight="400" fill="#a8bacd" text-anchor="start">fixtures, hashed prompt</text>
+<rect x="550" y="430" width="154" height="84" rx="12" fill="#131a22" stroke="#2e4052" stroke-width="1.4"/>
+<rect x="550" y="442" width="4" height="60" rx="2" fill="#a78bfa"/>
+<text x="568" y="457" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#eaf0f6" text-anchor="start">4  Agent works</text>
+<text x="568" y="480" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="11" font-weight="400" fill="#a8bacd" text-anchor="start">until done or budget;</text>
+<text x="568" y="496" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="11" font-weight="400" fill="#a8bacd" text-anchor="start">egress gate only exit</text>
+<rect x="716" y="286" width="154" height="84" rx="12" fill="#131a22" stroke="#2e4052" stroke-width="1.4"/>
+<rect x="716" y="298" width="4" height="60" rx="2" fill="#36d6c3"/>
+<text x="734" y="313" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#eaf0f6" text-anchor="start">5  Copy out</text>
+<text x="734" y="336" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="11" font-weight="400" fill="#a8bacd" text-anchor="start">workspace archive,</text>
+<text x="734" y="352" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="11" font-weight="400" fill="#a8bacd" text-anchor="start">transcript, tokens</text>
+<rect x="882" y="430" width="154" height="84" rx="12" fill="#131a22" stroke="#2e4052" stroke-width="1.4"/>
+<rect x="882" y="442" width="4" height="60" rx="2" fill="#a78bfa"/>
+<text x="900" y="457" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#eaf0f6" text-anchor="start">6  Score</text>
+<text x="900" y="480" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="11" font-weight="400" fill="#a8bacd" text-anchor="start">score.py, second</text>
+<text x="900" y="496" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="11" font-weight="400" fill="#a8bacd" text-anchor="start">sandbox, no network</text>
+<rect x="1048" y="142" width="154" height="84" rx="12" fill="#131a22" stroke="#2e4052" stroke-width="1.4"/>
+<rect x="1048" y="154" width="4" height="60" rx="2" fill="#60a9ff"/>
+<text x="1066" y="169" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#eaf0f6" text-anchor="start">7  Receipt</text>
+<text x="1066" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="11" font-weight="400" fill="#a8bacd" text-anchor="start">runs/&lt;id&gt;/receipt.json</text>
+<text x="1066" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="11" font-weight="400" fill="#a8bacd" text-anchor="start">leaderboard, judging</text>
+<path d="M206,184.0 L212,184.0 L212,328.0 L218,328.0" fill="none" stroke="#a8bacd" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aa8bacd)"/>
+<path d="M372,328.0 L384,328.0" fill="none" stroke="#a8bacd" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aa8bacd)"/>
+<path d="M538,328.0 L544,328.0 L544,472.0 L550,472.0" fill="none" stroke="#a8bacd" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aa8bacd)"/>
+<path d="M704,472.0 L710,472.0 L710,328.0 L716,328.0" fill="none" stroke="#a8bacd" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aa8bacd)"/>
+<path d="M870,328.0 L876,328.0 L876,472.0 L882,472.0" fill="none" stroke="#a8bacd" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aa8bacd)"/>
+<path d="M1036,472.0 L1042,472.0 L1042,184.0 L1048,184.0" fill="none" stroke="#a8bacd" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#aa8bacd)"/>
+<path d="M680,514 C680,558 574,558 574,518" fill="none" stroke="#f5b951" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#af5b951)"/>
+<rect x="498.15" y="553.5" width="257.70000000000005" height="18.5" rx="5" fill="#0b0f14" opacity="0.92"/>
+<text x="627.0" y="566" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#f5b951" text-anchor="middle">loop · stall · crash → resume, up to 3×</text>
+<text x="36" y="612" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#8a9eb3" text-anchor="start" font-style="italic">Final endings: a clean exit 0, a timeout, or a provider quota stop. Movie Trailer: Last Train Below is refused at step 1 when its reference plates are missing.</text>
+</svg>

@@ -139,11 +139,30 @@ the scripts to reproduce it.
 
 ---
 
-## Measured on this lab
+## How it fits together
 
 The lab is two BOSGAME M5 mini PCs, each with a Ryzen AI Max+ 395, a Radeon 8060S GPU (gfx1151) and 128 GB of
-unified memory, running ROCm 10.2. The two are linked by Thunderbolt. Every figure below has a date and a write-up in
-[`docs/tuning/`](docs/tuning).
+unified memory, running ROCm 10.2. Two Thunderbolt cables join them directly. A MacBook Pro drives both over SSH, a
+Mac mini keeps the code in sync, and a NAS holds the model files.
+
+![The lab's hardware: a MacBook Pro controller, a Mac mini sync hub and a NAS on a 2.5 GbE home LAN, and two
+BOSGAME M5 mini PCs joined by two Thunderbolt cables, with each box's specs and the model it has loaded.](docs/images/diagrams/lab-hardware.svg)
+
+*Every device and cable in the lab, as of 30 Nov 2026.*
+
+![Software architecture: what runs on the controller and on each model host, with ports, and how they connect over
+SSH and the lab router.](docs/images/diagrams/software-architecture.svg)
+
+*What runs where. Every service binds 127.0.0.1; the boxes are reached only over SSH.*
+
+[Architecture](docs/architecture.md) has the rest: how the two boxes share one model over the Thunderbolt cables,
+the life of one benchmark run, and where the memory goes on one M5.
+
+---
+
+## Measured on this lab
+
+Every figure below has a date and a write-up in [`docs/tuning/`](docs/tuning).
 
 ### Inkling 2 Mini on libstrix (vLLM), 29 Nov 2026
 

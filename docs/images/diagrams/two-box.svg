@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520" role="img" aria-label="Three ways the two boxes work together: one model per box, llama.cpp RPC over thunderbolt0, and StrixFold tensor parallel striped over both Thunderbolt cables.">
+<title>Three ways the two boxes work together: one model per box, llama.cpp RPC over thunderbolt0, and StrixFold tensor parallel striped over both Thunderbolt cables.</title>
+<defs><marker id="a36d6c3" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#36d6c3"/></marker><marker id="a36d6c3s" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#36d6c3"/></marker><marker id="a60a9ff" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#60a9ff"/></marker><marker id="a60a9ffs" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#60a9ff"/></marker><marker id="aa78bfa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/></marker><marker id="aa78bfas" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#a78bfa"/></marker><marker id="aa8bacd" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a8bacd"/></marker><marker id="aa8bacds" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#a8bacd"/></marker><marker id="af5b951" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f5b951"/></marker><marker id="af5b951s" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#f5b951"/></marker></defs>
+<rect width="1280" height="520" rx="18" fill="#0b0f14"/>
+<text x="36" y="50" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="24" font-weight="700" fill="#eaf0f6" text-anchor="start">Three ways the two boxes work together</text>
+<text x="36" y="76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="13.5" font-weight="400" fill="#8a9eb3" text-anchor="start">Today each box serves its own model. For models too big for one box, the Thunderbolt cables join them.</text>
+<text x="1244" y="50" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#8a9eb3" text-anchor="end">as of 30 Nov 2026</text>
+<rect x="36" y="110" width="388" height="330" rx="12" fill="#131a22" stroke="#2e4052" stroke-width="1.4"/>
+<rect x="36" y="122" width="4" height="306" rx="2" fill="#4cd38c"/>
+<text x="54" y="137" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#eaf0f6" text-anchor="start">One model per box</text>
+<rect x="360.0" y="122" width="52.0" height="20" rx="10" fill="none" stroke="#4cd38c" stroke-width="1"/>
+<text x="386.0" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#4cd38c" text-anchor="middle">today</text>
+<text x="54" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">strix1: Inkling 2 Mini (libstrix)</text>
+<text x="54" y="181" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">strix2: Halogen Qwen3.8 Flash-Next</text>
+<text x="54" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start"></text>
+<text x="54" y="223" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">lab router sends each request</text>
+<text x="54" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#8a9eb3" text-anchor="start">to the box that serves the model</text>
+<text x="54" y="265" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">benchmarks can run on both at once</text>
+<rect x="70" y="336" width="120" height="70" rx="10" fill="#19222c" stroke="#4cd38c" stroke-width="1.4"/>
+<text x="130" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#eaf0f6" text-anchor="middle">strix1</text>
+<text x="130" y="386" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#8a9eb3" text-anchor="middle">Inkling 2 Mini</text>
+<rect x="270" y="336" width="120" height="70" rx="10" fill="#19222c" stroke="#4cd38c" stroke-width="1.4"/>
+<text x="330" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#eaf0f6" text-anchor="middle">strix2</text>
+<text x="330" y="386" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#8a9eb3" text-anchor="middle">Halogen</text>
+<text x="230.0" y="376" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="10.5" font-weight="400" fill="#8a9eb3" text-anchor="middle" font-style="italic">no link</text>
+<rect x="446" y="110" width="388" height="330" rx="12" fill="#131a22" stroke="#2e4052" stroke-width="1.4"/>
+<rect x="446" y="122" width="4" height="306" rx="2" fill="#36d6c3"/>
+<text x="464" y="137" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#eaf0f6" text-anchor="start">llama.cpp RPC</text>
+<rect x="705.2" y="122" width="116.8" height="20" rx="10" fill="none" stroke="#36d6c3" stroke-width="1"/>
+<text x="763.6" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#36d6c3" text-anchor="middle">glm-flash-2box</text>
+<text x="464" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">main serves the API; the worker lends</text>
+<text x="464" y="181" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#8a9eb3" text-anchor="start">its GPU through rpc-server:</text>
+<text x="464" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#8a9eb3" text-anchor="start">:50052, bound to thunderbolt0 only</text>
+<text x="464" y="223" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#8a9eb3" text-anchor="start">ufw admits the peer and nothing else</text>
+<text x="464" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start"></text>
+<text x="464" y="265" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">GLM-5.3 Flash two-box presets;</text>
+<text x="464" y="286" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#8a9eb3" text-anchor="start">either box can be the main</text>
+<rect x="480" y="336" width="120" height="70" rx="10" fill="#19222c" stroke="#36d6c3" stroke-width="1.4"/>
+<text x="540" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#eaf0f6" text-anchor="middle">strix1</text>
+<text x="540" y="386" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#8a9eb3" text-anchor="middle">main · API</text>
+<rect x="680" y="336" width="120" height="70" rx="10" fill="#19222c" stroke="#36d6c3" stroke-width="1.4"/>
+<text x="740" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#eaf0f6" text-anchor="middle">strix2</text>
+<text x="740" y="386" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#8a9eb3" text-anchor="middle">worker · GPU</text>
+<path d="M600,371 L680,371" fill="none" stroke="#36d6c3" stroke-width="2" stroke-linejoin="round" marker-end="url(#a36d6c3)"/>
+<text x="640.0" y="360" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#36d6c3" text-anchor="middle">tb0</text>
+<rect x="856" y="110" width="388" height="330" rx="12" fill="#131a22" stroke="#2e4052" stroke-width="1.4"/>
+<rect x="856" y="122" width="4" height="306" rx="2" fill="#a78bfa"/>
+<text x="874" y="137" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="15" font-weight="700" fill="#eaf0f6" text-anchor="start">StrixFold tensor parallel</text>
+<rect x="1194.4" y="122" width="37.6" height="20" rx="10" fill="none" stroke="#a78bfa" stroke-width="1"/>
+<text x="1213.2" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#a78bfa" text-anchor="middle">TP2</text>
+<text x="874" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">two ranks; every layer split across</text>
+<text x="874" y="181" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#8a9eb3" text-anchor="start">both GPUs</text>
+<text x="874" y="202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">control/data :18110–18111 (cable 1)</text>
+<text x="874" y="223" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">second link :18120 (cable 2), striped:</text>
+<text x="874" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#8a9eb3" text-anchor="start">upstream +6–7% decode, +14–16% prefill</text>
+<text x="874" y="265" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12.5" font-weight="400" fill="#a8bacd" text-anchor="start">DeepSeek V4.1 Flash · needs both GPUs</text>
+<rect x="890" y="336" width="120" height="70" rx="10" fill="#19222c" stroke="#a78bfa" stroke-width="1.4"/>
+<text x="950" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#eaf0f6" text-anchor="middle">strix1</text>
+<text x="950" y="386" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#8a9eb3" text-anchor="middle">rank 0</text>
+<rect x="1090" y="336" width="120" height="70" rx="10" fill="#19222c" stroke="#a78bfa" stroke-width="1.4"/>
+<text x="1150" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#eaf0f6" text-anchor="middle">strix2</text>
+<text x="1150" y="386" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#8a9eb3" text-anchor="middle">rank 1</text>
+<path d="M1010,358 L1090,358" fill="none" stroke="#36d6c3" stroke-width="2" stroke-linejoin="round" marker-end="url(#a36d6c3)" marker-start="url(#a36d6c3s)"/>
+<path d="M1010,386 L1090,386" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linejoin="round" stroke-dasharray="4 3" marker-end="url(#aa78bfa)" marker-start="url(#aa78bfas)"/>
+<text x="1050.0" y="351" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="400" fill="#36d6c3" text-anchor="middle">tb0</text>
+<text x="1050.0" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="400" fill="#a78bfa" text-anchor="middle">tb1</text>
+<text x="36" y="480" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif" font-size="12" font-weight="400" fill="#8a9eb3" text-anchor="start" font-style="italic">rpc-server has no authentication, so it is bound to the Thunderbolt address and allowed only from the peer.</text>
+</svg>
