@@ -18,7 +18,7 @@ These rows are the cases the opened files and the 25 November notes already desc
 | A second page and this one both change models | Two checkouts, two processes | One recorder. The other window is `--watch-only` on another port, with its own `BENCH_SSH_CONTROL` |
 | A smoke or capture stops in the first sentence | Smoke is 96 tokens. Capture is 1024. The runner's limit is `--budget` | Leave those caps. A full task is `runner/run.py` against a model that is already up |
 | Someone proposes `GGML_CUDA_ENABLE_UNIFIED_MEMORY=1` | Not set in `model-serve.sh`, `presets.tsv`, or either `fleet.py` opened for this edition | Leave it unset. The 120 GiB ceiling is `ttm.pages_limit=31457280`. `docs/manual/check-sources.sh` fails if that variable is added on the serve path |
-| Someone proposes `iommu=pt` or `amd_iommu=off` | `HANDOVER.md` lists `iommu=pt` as optional. It was not applied. The operator reported IOMMU already enabled in BIOS | Leave the boot line as `m5-ai.sh` wrote it. This manual does not add either parameter |
+| Someone proposes `amd_iommu=off`, or switching IOMMU off in BIOS | Measured on strix2 on 30 November 2026: no gain for Halogen or llama.cpp on ROCm, 2 to 6% for Vulkan. It costs the NPU and Thunderbolt DMA protection, and the BIOS switch broke both Thunderbolt links | Keep IOMMU Enabled in BIOS and `iommu=pt` on the boot line, as both boxes run now. See `docs/tuning/2026-11-30-iommu-on-vs-off.md` |
 
 ::: guardrail
 Bind model servers to `127.0.0.1`. Bind `rpc-server` to the Thunderbolt address, never to `0.0.0.0`. Keep the link address out of files, receipts, and screenshots. Leave `GGML_CUDA_ENABLE_UNIFIED_MEMORY` unset.

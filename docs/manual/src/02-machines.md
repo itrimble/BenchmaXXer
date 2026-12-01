@@ -24,7 +24,7 @@ The same evening's catalog, fetched from that lab and not re-fetched for this ed
 
 `HANDOVER.md`, updated 25 November 2026, records strix2 package power near 55 W on the runs in its results table, and strix1 near 110 W. Software cannot read the BIOS menu. The operator set strix2 BIOS Power Mode Select to Performance at the console that evening, and reported that IOMMU was already enabled. This manual does not claim the menu was read back.
 
-`HANDOVER.md` also contains optional memlock steps and an optional `iommu=pt` boot line. They were not applied. This manual does not repeat them as commands to run. Do not set `amd_iommu=off`.
+`HANDOVER.md` also contains optional memlock steps. They were not applied, and this manual does not repeat them as commands to run. Both boxes now boot with `iommu=pt` and keep IOMMU Enabled in BIOS (boot lines read from `/proc/cmdline` on 30 November 2026). Do not set `amd_iommu=off` or switch IOMMU off in BIOS: the 30 November A/B on strix2 measured no gain for Halogen or llama.cpp on ROCm and 2 to 6% for Vulkan, and the BIOS switch broke both Thunderbolt links (`docs/tuning/2026-11-30-iommu-on-vs-off.md`).
 
 ### Locks
 
