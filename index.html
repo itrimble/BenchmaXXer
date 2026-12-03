@@ -303,10 +303,17 @@
       </div>
 
       <div id="code-terminal" class="code-terminal" role="tabpanel" aria-labelledby="cmode-terminal" hidden>
-        <p class="code-hint">Work in a shell on the machine with access to its files, network and GPU. A benchmark may be using the model or GPU.</p>
-        <div id="regular-hosts" class="regular-hosts" aria-live="polite">Checking loaded models…</div>
-        <div id="terminal-workspace"></div>
-        <p class="code-hint">Terminal tabs reconnect after a reload in this browser tab while this dashboard server is running. Close a terminal explicitly when finished; closing it can end its foreground process.</p>
+        <div class="cl-toolbar">
+          <div id="cl-tabs" class="cl-tabs" role="tablist" aria-label="Terminals"></div>
+          <div id="cl-adds" class="cl-adds"></div>
+          <button type="button" id="cl-split" class="mini ghost" aria-pressed="false">Split view</button>
+        </div>
+        <div id="cl-panes" class="cl-panes single"></div>
+        <div class="cl-footer">
+          <span id="cl-status">No session open</span>
+          <button type="button" id="cl-clear" class="mini ghost">Clear</button>
+        </div>
+        <p class="code-hint" id="cl-note">Connecting…</p>
       </div>
     </section>
 
@@ -368,7 +375,7 @@
 <script src="/assets/splitter.js"></script>
 <script src="/assets/xterm.js"></script>
 <script src="/assets/xterm-fit.js"></script>
-<script src="/assets/regular-terminal.js"></script>
+<script src="/assets/command-lines.js"></script>
 <script src="/assets/code-workspace.js"></script>
 <script src="/assets/labmap.js"></script>
 <script>

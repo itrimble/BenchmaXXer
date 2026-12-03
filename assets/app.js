@@ -1737,7 +1737,8 @@ function renderRegular() {
       : [node("p", { className: "hint", textContent: "No running llama-server model reported." })];
     return node("div", { className: "regular-host" }, node("h3", { textContent: host.host }), node("span", { className: "hint", textContent: status }), ...content);
   });
-  $("#regular-hosts").replaceChildren(...cards);
+  const box = $("#regular-hosts");
+  if (box) box.replaceChildren(...cards);
 }
 
 async function refresh() {

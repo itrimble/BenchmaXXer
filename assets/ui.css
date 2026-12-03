@@ -5056,3 +5056,75 @@ body[data-focus-view="regular"] .contextbar { display: none; }
 .code-msg.pending { opacity: .55; }
 .code-msg.error { color: var(--red); }
 .code-msg.system { color: var(--teal); font-size: .74rem; }
+
+/* ---- Command Lines: unified tab bar, quick-add, split view ------------------------------------ */
+.cl-toolbar {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  flex-wrap: wrap;
+  flex: none;
+  padding-bottom: .45rem;
+  border-bottom: 1px solid var(--line);
+}
+.cl-tabs { display: flex; gap: .25rem; overflow-x: auto; min-width: 0; scrollbar-width: none; }
+.cl-tabs::-webkit-scrollbar { display: none; }
+.cl-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .3rem .5rem .3rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem .35rem 0 0;
+  background: #0e151c;
+  color: var(--dim);
+  font: 600 .74rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cl-tab:hover { color: var(--text); }
+.cl-tab.active { color: var(--teal); border-color: color-mix(in srgb, var(--teal) 45%, var(--line)); background: #0b131a; }
+.cl-tab-x { color: #6c8296; font-size: .85rem; line-height: 1; padding: 0 .1rem; }
+.cl-tab-x:hover { color: var(--red); }
+.cl-adds { display: flex; gap: .25rem; flex-wrap: wrap; }
+.cl-add {
+  padding: .24rem .48rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: .3rem;
+  background: transparent;
+  color: var(--dim);
+  font: 600 .7rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cl-add:hover { color: var(--teal); border-color: color-mix(in srgb, var(--teal) 50%, var(--line)); }
+.cl-toolbar #cl-split { margin-left: auto; }
+.cl-panes { flex: 1; min-height: 24rem; display: flex; gap: .55rem; }
+.cl-pane { flex: 1; min-width: 0; display: flex; background: #0a1016; border: 1px solid var(--line); border-radius: .3rem; overflow: hidden; }
+.cl-panes.single .cl-pane[data-pane="1"] { display: none; }
+.cl-panes.single .cl-pane[data-pane="0"] { display: flex; }
+.cl-pane.focused { border-color: color-mix(in srgb, var(--teal) 55%, var(--line)); }
+.cl-screen { flex: 1; min-width: 0; min-height: 0; padding: .35rem .2rem .2rem .45rem; }
+.cl-screen[hidden] { display: none; }
+.cl-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .8rem;
+  padding: .28rem .15rem;
+  color: var(--dim);
+  font-size: .72rem;
+}
+.cl-footer #cl-status { font-variant-numeric: tabular-nums; }
+@media (max-width: 52rem) {
+  .cl-toolbar #cl-split { margin-left: 0; }
+  .cl-panes { flex-direction: column; }
+  .cl-toolbar { gap: .3rem; }
+}
+.cl-pane.empty::after {
+  content: "Use + host to open a terminal here";
+  margin: auto;
+  color: var(--dim);
+  font-size: .75rem;
+  pointer-events: none;
+}
