@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Code workspace: editor file rules, agent payload validation, and the page/worker wiring. No SSH, no model call."""
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+import bench  # noqa: E402
+
+
+class CodeFileTests(unittest.TestCase):
+    def test_accepts_a_python_file_name(self):
+        name, code = bench.code_file({"path": "tokrate.py", "code": "print(1)\n"})
+        self.assertEqual(name, "tokrate.py")
+        self.assertEqual(code, "print(1)\n")
+
+    def test_defaults_to_tokrate(self):
+        self.assertEqual(bench.code_file({"code": "print(1)\n"})[0], "tokrate.py")
+
+    def test_rejects_a_path(self):
+        with self.assertRaises(ValueError):
+            bench.code_file({"path": "../x.py", "code": "print(1)\n"})
+
+    def test_rejects_another_extension(self):
+        with self.assertRaises(ValueError):
+            bench.code_file({"path": "run.sh", "code": "echo 1\n"})
+
+    def test_rejects_an_empty_editor(self):
+        with self.assertRaises(ValueError):
+            bench.code_file({"path": "tokrate.py", "code": "  \n"})
+
+    def test_rejects_more_than_64_kib(self):
+        with self.assertRaises(ValueError):
+            bench.code_file({"path": "tokrate.py", "code": "#" * 65537})
+
+
+class AgentPayloadTests(unittest.TestCase):
+    def test_rejects_an_empty_prompt(self):
+        with self.assertRaises(ValueError):
+            bench.code_agent({"path": "tokrate.py", "code": "print(1)\n", "prompt": " ", "model": "glm-flash-fast"})
+
+    def test_rejects_a_model_path(self):
+        with self.assertRaises(ValueError):
+            bench.code_agent({"path": "tokrate.py", "code": "print(1)\n", "prompt": "change it", "model": "../glm"})
+
+    def test_rejects_a_long_prompt(self):
+        with self.assertRaises(ValueError):
+            bench.code_agent({"path": "tokrate.py", "code": "print(1)\n", "prompt": "x" * 4001, "model": "glm-flash-fast"})
+
+
+class CodePageTests(unittest.TestCase):
+    def test_page_loads_the_script(self):
+        self.assertIn('/assets/code-workspace.js', (ROOT / "index.html").read_text())
+
+    def test_worker_precaches_the_script(self):
+        self.assertIn('"/assets/code-workspace.js"', (ROOT / "assets" / "sw.js").read_text())
+
+    def test_page_has_both_code_views(self):
+        html = (ROOT / "index.html").read_text()
+        for token in ('id="cmode-write"', 'id="cmode-terminal"', 'id="code-buffer"', 'id="code-send"', 'id="code-run"'):
+            self.assertIn(token, html)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,8 +1,7 @@
 "use strict";
-// Code space: the Write Code editor and the Command Lines switch. Editing is local to this
-// browser; agent runs and host execution are not wired in this checkout yet.
+// Code space: Write Code editor, local-model agent and host run, plus the Command Lines switch.
 (() => {
-  const { state } = window.lab;
+  const { state, request, post } = window.lab;
   const SAMPLE = [
     "import json, time, urllib.request",
     "",
@@ -26,15 +25,26 @@
     'print(f"wall {wall:.2f} s")',
   ].join("\n");
   const KEY = "benchmaxxer.code.v1";
+  const FILE = "tokrate.py";
   const buffer = document.querySelector("#code-buffer");
   const gutter = document.querySelector("#code-gutter");
   const promptBox = document.querySelector("#code-prompt");
   const output = document.querySelector("#code-output-text");
+  const log = document.querySelector("#code-log");
+  const note = document.querySelector("#code-note");
+  const runBtn = document.querySelector("#code-run");
+  const sendBtn = document.querySelector("#code-send");
   const write = document.querySelector("#code-write");
   const terminal = document.querySelector("#code-terminal");
   const modeWrite = document.querySelector("#cmode-write");
   const modeTerminal = document.querySelector("#cmode-terminal");
+  const targetSelect = document.querySelector("#code-target-select");
   if (!buffer) return;
+
+  let targetHost = "strix1";
+  let targetModel = "";
+  let panel = "agent";
+  let available = false;
 
   try { buffer.value = localStorage.getItem(KEY) || SAMPLE; } catch { buffer.value = SAMPLE; }
 
@@ -60,6 +70,20 @@
   });
   paintGutter();
 
+  function showMessage(who, text, cls) {
+    const wrap = document.createElement("div");
+    wrap.className = "code-msg" + (cls ? " " + cls : "");
+    const kicker = document.createElement("span");
+    kicker.className = "code-kicker";
+    kicker.textContent = who;
+    const body = document.createElement("span");
+    body.textContent = text;
+    wrap.append(kicker, body);
+    log.append(wrap);
+    log.scrollTop = log.scrollHeight;
+    return wrap;
+  }
+
   function setMode(name) {
     const writing = name !== "terminal";
     modeWrite.classList.toggle("active", writing);
@@ -73,36 +97,131 @@
   modeTerminal.addEventListener("click", () => setMode("terminal"));
 
   const HINTS = {
-    agent: "Fully autonomous: the agent edits and runs on the target machine. You read the log.",
+    agent: "The agent rewrites the file here; Run executes it on the target machine. You read the log.",
     chat: "Ask about the code without changing the workspace. The reply stays in this panel.",
     compare: "Run the same prompt against two models and read both replies side by side.",
   };
+  const SEND_LABEL = { agent: "Send to agent", chat: "Send", compare: "Compare" };
+  function paintSendLabel() {
+    if (sendBtn.textContent !== "Working…") sendBtn.textContent = SEND_LABEL[panel] || SEND_LABEL.agent;
+  }
   document.querySelectorAll(".code-seg-btn").forEach(button => {
     button.addEventListener("click", () => {
+      panel = button.dataset.cpanel;
       document.querySelectorAll(".code-seg-btn").forEach(other => {
         const on = other === button;
         other.classList.toggle("active", on);
         other.setAttribute("aria-selected", String(on));
       });
-      document.querySelector("#code-modehint").textContent = HINTS[button.dataset.cpanel] || HINTS.agent;
+      document.querySelector("#code-modehint").textContent = HINTS[panel] || HINTS.agent;
+      paintSendLabel();
     });
   });
 
-  document.querySelector("#code-output-clear")?.addEventListener("click", () => {
-    const host = document.querySelector("#code-target")?.textContent || "strix1";
-    output.textContent = `ian@${host} ~/work $`;
-  });
+  function paintAvailability() {
+    runBtn.disabled = !available;
+    sendBtn.disabled = !available || !targetModel;
+    if (!available) {
+      note.textContent = "This dashboard is watch-only. Open the terminal-enabled dashboard to run code or send prompts.";
+      runBtn.title = "Watch-only dashboard";
+      sendBtn.title = "Watch-only dashboard";
+    } else if (!targetModel) {
+      note.textContent = "No model is loaded on the target machine. Load one to send prompts; Python runs still work.";
+      sendBtn.title = "No model is loaded on the target machine";
+    } else {
+      note.textContent = "Agent edits apply to the editor; Run executes the file with python3 on the target machine.";
+      runBtn.title = `Run ${FILE} on ${targetHost}`;
+      sendBtn.title = `Send this request to ${targetModel} on ${targetHost}`;
+    }
+  }
 
   function target() {
-    const hosts = state.data?.hosts || [];
-    const host = hosts.find(h => h.online && (h.models || []).some(m => m.state === "running")) || hosts[0];
-    const name = host?.host || "strix1";
-    const model = host?.models?.find(m => m.state === "running")?.preset;
-    document.querySelector("#code-target").textContent = name;
-    document.querySelector("#code-output-host").textContent = name;
-    document.querySelector("#code-agent-model").textContent = model ? `${model} · ${name}` : `${name} · no model loaded`;
+    const hosts = (state.data?.hosts || []).filter(h => h.online && (h.models || []).some(m => m.state === "running"));
+    const signature = hosts.map(h => h.host + ":" + (h.models.find(m => m.state === "running")?.preset || "")).join("|");
+    if (targetSelect.dataset.signature !== signature) {
+      targetSelect.dataset.signature = signature;
+      const previous = targetSelect.value || targetHost;
+      targetSelect.replaceChildren(...hosts.map(h => {
+        const model = h.models.find(m => m.state === "running")?.preset || "no model";
+        const option = document.createElement("option");
+        option.value = h.host;
+        option.textContent = `${h.host} · ${model}`;
+        return option;
+      }));
+      if (hosts.some(h => h.host === previous)) targetSelect.value = previous;
+    }
+    const host = hosts.find(h => h.host === targetSelect.value) || hosts[0];
+    targetHost = host?.host || "strix1";
+    targetModel = host?.models?.find(m => m.state === "running")?.preset || "";
+    document.querySelector("#code-output-host").textContent = targetHost;
+    const shown = output.textContent.trim();
+    if (/^ian@\S+ ~\/work \$$/.test(shown)) output.textContent = `ian@${targetHost} ~/work $`;
+    document.querySelector("#code-agent-model").textContent =
+      targetModel ? `${targetModel} · ${targetHost}` : `${targetHost} · no model loaded`;
+    paintAvailability();
   }
-  target();
-  setInterval(target, 2000);
+  targetSelect.addEventListener("change", target);
 
+  async function checkAvailability() {
+    try {
+      const result = await request("/terminal/status");
+      available = !!result.available;
+    } catch { available = false; }
+    paintAvailability();
+  }
+
+  runBtn.addEventListener("click", async () => {
+    if (runBtn.disabled) return;
+    runBtn.disabled = true;
+    runBtn.textContent = "Running…";
+    output.textContent += `\n$ python3 ${FILE}\n`;
+    try {
+      const result = await post("/code/run", { host: targetHost, path: FILE, code: buffer.value });
+      output.textContent += (result.output || "") + `\n[exit ${result.exit} · ${result.elapsed_ms} ms]\n`;
+    } catch (error) {
+      output.textContent += `[${error.message}]\n`;
+    } finally {
+      runBtn.disabled = !available;
+      runBtn.textContent = "Run";
+      output.scrollTop = output.scrollHeight;
+    }
+  });
+
+  sendBtn.addEventListener("click", async () => {
+    const prompt = promptBox.value.trim();
+    if (sendBtn.disabled || !prompt) return;
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Working…";
+    const who = `${panel === "agent" ? "Agent" : panel === "chat" ? "Chat" : "Compare"} · ${targetModel}`;
+    showMessage("You", prompt);
+    const pending = showMessage(who, "Thinking…", "pending");
+    try {
+      const result = await post("/code/agent", {
+        host: targetHost, path: FILE, code: buffer.value, prompt, model: targetModel, mode: panel === "agent" ? "agent" : "chat",
+      });
+      pending.remove();
+      showMessage(who, result.reply);
+      if (result.code) {
+        buffer.value = result.code;
+        paintGutter();
+        save();
+        showMessage("Editor", `${FILE} updated from the agent reply. Run it to test.`, "system");
+      }
+      promptBox.value = "";
+    } catch (error) {
+      pending.remove();
+      showMessage("Error", error.message, "error");
+    } finally {
+      sendBtn.textContent = SEND_LABEL[panel] || SEND_LABEL.agent;
+      paintAvailability();
+    }
+  });
+
+  document.querySelector("#code-output-clear")?.addEventListener("click", () => {
+    output.textContent = `ian@${targetHost} ~/work $`;
+  });
+
+  target();
+  checkAvailability();
+  setInterval(target, 3000);
 })();

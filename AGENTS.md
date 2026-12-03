@@ -200,9 +200,12 @@ update the comment's date.
 - `python3 -m py_compile bench.py library.py fleet.py probe_host.py` and `bash -n scripts/host-prep.sh` (plus shellcheck if
   installed).
 - `curl -s http://127.0.0.1:8765/catalog` against a running server is read-only and shows what the page sees.
-- A smoke test is the only POST that is safe without asking: `POST /smoke` with
-  `{"benchmark": "<id>", "model": "<host>/<preset>"}` or `"both/<preset>"`. Load, reload and unload change shared
-  machines; ask first.
+- A smoke test is the safe routing POST: `POST /smoke` with
+  `{"benchmark": "<id>", "model": "<host>/<preset>"}` or `"both/<preset>"`. The Code tab adds two same-origin POSTs:
+  `POST /code/run` writes the editor buffer to a temp folder on the named host and runs it with `python3` (20 s
+  timeout), and `POST /code/agent` sends the file and request to the local lab router at `127.0.0.1:18150` for an
+  edit or an answer (no host changes). Both are refused on a `--watch-only` server. Load, reload and unload change
+  shared machines; ask first.
 - This directory is a local git checkout. `git status` is the source of truth for the branch and for uncommitted files. Keep a copy of anything you replace, and report every file you changed. Do not commit `artifacts/` or `receipts/`.
 
 <!-- lab-guide:start -->

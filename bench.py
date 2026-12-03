@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Model selection, prompt smoke tests, captures, telemetry and live session streaming across the Strix hosts."""
 import argparse
+import base64
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import hashlib
@@ -9,6 +10,7 @@ import importlib.util
 import json
 from pathlib import Path
 import re
+import secrets
 import subprocess
 import sys
 import threading
@@ -27,6 +29,7 @@ import regular_terminal
 import runs_view
 import showcase
 import stream
+import urllib.request
 from urllib.parse import parse_qs
 
 AUTO_CAPTURE_BENCH = "last-shift-fps"
@@ -586,6 +589,96 @@ def capture_stream(hosts, benchmark_id, key):
         yield ("done", record)
 
 
+ROUTER_CHAT = "http://127.0.0.1:18150/v1/chat/completions"
+CODE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\.py$")
+CODE_MODEL = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$")
+
+
+def code_file(payload):
+    raw = str(payload.get("path") or "tokrate.py")
+    name = Path(raw).name
+    if raw != name or not CODE_NAME.fullmatch(name):
+        raise ValueError("Use a .py file name, not a path.")
+    code = payload.get("code")
+    if not isinstance(code, str) or not code.strip():
+        raise ValueError("The editor is empty.")
+    if len(code.encode()) > 65536:
+        raise ValueError("Code is longer than 64 KiB.")
+    return name, code
+
+
+def code_run(hosts, payload):
+    """Write the editor buffer to a temp folder on the target and run it with python3."""
+    host = fleet.check_name(payload.get("host"), "host")
+    if host not in hosts:
+        raise ValueError("Unknown host.")
+    name, code = code_file(payload)
+    token = secrets.token_hex(6)
+    remote = f"~/bench-data/code-space/run-{token}"
+    encoded = base64.b64encode(code.encode()).decode()
+    command = (
+        "mkdir -p ~/bench-data/code-space && "
+        f"d={remote} && mkdir -p \"$d\" && cd \"$d\" && "
+        f"base64 -d > {name} && timeout 20s python3 -u {name} 2>&1; rc=$?; "
+        'cd ~; rm -rf "$d"; exit $rc'
+    )
+    started = time.monotonic()
+    result = fleet.ssh_run(host, command, stdin=encoded + "\n", timeout=35)
+    output = ((result.stdout or "") + (result.stderr or ""))[-16384:]
+    return {
+        "ok": result.returncode == 0,
+        "exit": result.returncode,
+        "output": output,
+        "elapsed_ms": int((time.monotonic() - started) * 1000),
+        "host": host,
+        "path": name,
+    }
+
+
+def code_agent(payload):
+    """Ask the local lab router to edit or explain the editor buffer. No tools, no host changes."""
+    name, code = code_file(payload)
+    prompt = payload.get("prompt")
+    if not isinstance(prompt, str) or not prompt.strip():
+        raise ValueError("Write a request for the agent first.")
+    if len(prompt) > 4000:
+        raise ValueError("The request is longer than 4000 characters.")
+    model = payload.get("model")
+    if not isinstance(model, str) or not CODE_MODEL.fullmatch(model):
+        raise ValueError("Invalid model id.")
+    mode = payload.get("mode") if payload.get("mode") in ("agent", "chat") else "agent"
+    system = (
+        "You are a coding agent working in a small Python workspace. Return the complete updated "
+        "file in one fenced code block tagged python, then one short sentence describing the change. "
+        "Do not use tools and do not invent other files."
+        if mode == "agent" else
+        "Answer the question about the attached Python file. Do not rewrite the whole file unless "
+        "the request asks for it. Do not use tools."
+    )
+    user = f"File: {name}\n\n```python\n{code}\n```\n\nRequest: {prompt.strip()}"
+    body = json.dumps({
+        "model": model,
+        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+        "max_tokens": 2048,
+        "temperature": 0.2,
+    }).encode()
+    request = urllib.request.Request(
+        ROUTER_CHAT, data=body,
+        headers={"Content-Type": "application/json", "Authorization": "Bearer lab"})
+    try:
+        with urllib.request.urlopen(request, timeout=90) as response:
+            data = json.loads(response.read())
+    except OSError as error:
+        raise ValueError(f"The lab router at 127.0.0.1:18150 did not answer: {error}") from error
+    reply = data["choices"][0]["message"]["content"].strip()
+    updated = None
+    if mode == "agent":
+        blocks = re.findall(r"```(?:python)?\s*\n(.*?)```", reply, re.S)
+        if blocks and len(blocks[0].encode()) <= 65536:
+            updated = blocks[0].rstrip() + "\n"
+    return {"reply": reply, "code": updated, "model": model, "mode": mode}
+
+
 def web(hosts, port, recorder_on=True, watch_only=False, autoplay_on=True):
     jobs, lock = {}, threading.Lock()
     auto = {
@@ -957,9 +1050,18 @@ def web(hosts, port, recorder_on=True, watch_only=False, autoplay_on=True):
                 return self.send_json(415, {"error": "Expected a same-origin JSON request"})
             try:
                 length = int(self.headers.get("Content-Length", "0"))
-                if not 0 < length <= 4096:
+                limit = 131072 if self.path.startswith("/code/") else 4096
+                if not 0 < length <= limit:
                     raise ValueError("Invalid request length.")
                 payload = json.loads(self.rfile.read(length))
+                if self.path == "/code/run":
+                    if origin != f"http://{self.headers.get('Host')}":
+                        return self.send_json(403, {"error": "Code actions require a same-origin browser request."})
+                    return self.send_json(200, code_run(hosts, payload))
+                if self.path == "/code/agent":
+                    if origin != f"http://{self.headers.get('Host')}":
+                        return self.send_json(403, {"error": "Code actions require a same-origin browser request."})
+                    return self.send_json(200, code_agent(payload))
                 if self.path.startswith("/terminal/"):
                     if origin != f"http://{self.headers.get('Host')}":
                         return self.send_json(403, {"error": "Terminal requires a same-origin browser request."})

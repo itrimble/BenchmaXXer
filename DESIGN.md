@@ -183,7 +183,7 @@ Below 80rem the Showcase tab shortens to "Showcase" and the utility labels colla
 
 The network pill ("n/n online") stays in the top bar at desktop widths. Sections clear the sticky bar by 4.6rem when jumped to.
 
-The Code tab has its own switch: **Write Code** shows the agent panel and the editor; **Command Lines** shows the terminal workspace. In this checkout the editor is a local scratchpad and the agent panel is a preview; agent execution and host runs are not wired. Command Lines is the real shell path.
+The Code tab has its own switch: **Write Code** shows the agent panel and the editor; **Command Lines** shows the terminal workspace. Run writes the buffer to a temporary folder on the selected host and runs it with `python3` (20 s timeout). Agent sends the file and the request to the target host's loaded lab model and applies the returned fenced code block; Chat answers without editing. Compare is not wired yet. Command Lines is the real shell path.
 
 ## Elevation & Depth
 

@@ -5042,3 +5042,17 @@ body {
 body[data-focus-view="regular"] .contextbar { display: none; }
 .code-write[hidden],
 .code-terminal[hidden] { display: none; }
+.code-target select {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: .7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.code-msg.pending { opacity: .55; }
+.code-msg.error { color: var(--red); }
+.code-msg.system { color: var(--teal); font-size: .74rem; }
