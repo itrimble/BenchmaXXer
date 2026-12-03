@@ -37,7 +37,7 @@ finally:
 
 class Session:
     def __init__(self, host, cols, rows, program="shell"):
-        if program not in ("shell", "opencode"):
+        if program not in ("shell", "opencode", "claude", "grok", "deepseek"):
             raise ValueError("Unknown terminal program.")
         self.lock = threading.Lock()
         self.data = bytearray()
@@ -49,8 +49,14 @@ class Session:
             env = {**os.environ, "TERM": "xterm-256color", "COLORTERM": "truecolor"}
             argv = ["ssh", "-tt", "-o", "BatchMode=yes", "-o", "ConnectTimeout=6",
                     "-o", "ControlMaster=no", "-o", "ControlPath=none", host]
-            if program == "opencode":
-                argv.append('export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"; exec opencode')
+            harness = {
+                "opencode": "exec opencode",
+                "claude": "exec claude",
+                "grok": "exec grok",
+                "deepseek": "exec dsh tui",
+            }.get(program)
+            if harness:
+                argv.append('export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"; ' + harness)
             self.process = subprocess.Popen(
                 argv,
                 stdin=slave, stdout=slave, stderr=slave, env=env, start_new_session=True, close_fds=True)
@@ -132,7 +138,7 @@ class Terminals:
             if host not in self.hosts:
                 raise ValueError("Unknown host.")
             program = payload.get("program", "shell")
-            if program not in ("shell", "opencode"):
+            if program not in ("shell", "opencode", "claude", "grok", "deepseek"):
                 raise ValueError("Unknown terminal program.")
             with self.lock:
                 if len(self.sessions) >= 12:

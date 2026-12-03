@@ -20,7 +20,8 @@
   const activeByPane = new Map();
   let split = false;
   let available = false;
-  let openCodeAvailable = false;
+  let programs = [];
+  const HARNESSES = [["opencode", "OpenCode"], ["claude", "Claude"], ["grok", "Grok"], ["deepseek", "DeepSeek"]];
 
   const paneEls = [0, 1].map(index => {
     const el = node("div", { className: "cl-pane" });
@@ -125,7 +126,8 @@
   }
 
   function closeSession(session) {
-    if (!confirm(`Close the ${session.host} ${session.program === "opencode" ? "OpenCode" : "shell"}? Its foreground process may stop.`)) return;
+    const kind = session.program === "shell" ? "shell" : (HARNESSES.find(([id]) => id === session.program)?.[1] || session.program);
+    if (!confirm(`Close ${kind} on ${session.host}? Its foreground process may stop.`)) return;
     session.stopped = true;
     if (session.token) post("/terminal/close", { session: session.token }).catch(() => {});
     session.term.dispose();
@@ -175,8 +177,8 @@
     }
     const id = ++nextId;
     let label;
-    if (program === "opencode") {
-      label = `OpenCode ${host}`;
+    if (program !== "shell") {
+      label = `${HARNESSES.find(([id]) => id === program)?.[1] || program} ${host}`;
     } else {
       const count = (shellCounts.get(host) || 0) + 1;
       shellCounts.set(host, count);
@@ -256,19 +258,26 @@
     }
     const hosts = (state.data?.hosts || []).map(h => h.host);
     const names = hosts.length ? hosts : ["strix1", "strix2"];
-    const signature = names.join(",") + ":" + String(openCodeAvailable);
+    const signature = names.join(",") + ":" + programs.join(",");
     if (addsEl.dataset.signature === signature) return;
     addsEl.dataset.signature = signature;
     const buttons = [];
+    const harnesses = HARNESSES.filter(([id]) => programs.includes(id));
     for (const host of names) {
       const shell = node("button", { type: "button", className: "cl-add", textContent: `+ ${host}`, title: `Open a shell on ${host}` });
       shell.addEventListener("click", () => openSession(host, "shell"));
       buttons.push(shell);
-      if (openCodeAvailable) {
-        const agent = node("button", { type: "button", className: "cl-add", textContent: `+ OpenCode ${host}`, title: `Open OpenCode on ${host}` });
-        agent.addEventListener("click", () => openSession(host, "opencode"));
-        buttons.push(agent);
+      if (!harnesses.length) continue;
+      const details = node("details", { className: "cl-harness" });
+      details.append(node("summary", { className: "cl-add", textContent: `+ Agent ${host}` }));
+      const menu = node("div", { className: "cl-menu" });
+      for (const [id, name] of harnesses) {
+        const choice = node("button", { type: "button", textContent: name, title: `Open ${name} on ${host}` });
+        choice.addEventListener("click", () => { details.open = false; openSession(host, id); });
+        menu.append(choice);
       }
+      details.append(menu);
+      buttons.push(details);
     }
     addsEl.replaceChildren(...buttons);
   }
@@ -277,7 +286,7 @@
     try {
       const result = await request("/terminal/status");
       available = !!result.available;
-      openCodeAvailable = available && Array.isArray(result.programs) && result.programs.includes("opencode");
+      programs = available && Array.isArray(result.programs) ? result.programs : [];
     } catch {
       available = false;
     }
@@ -290,6 +299,11 @@
     buildAdds();
   }
 
+  document.addEventListener("click", event => {
+    document.querySelectorAll(".cl-harness[open]").forEach(details => {
+      if (!details.contains(event.target)) details.open = false;
+    });
+  });
   setInterval(() => { buildAdds(); updateStatus(); }, 3000);
   availability();
 })();

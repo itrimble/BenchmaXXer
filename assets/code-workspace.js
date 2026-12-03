@@ -2,32 +2,16 @@
 // Code space: Write Code editor, local-model agent and host run, plus the Command Lines switch.
 (() => {
   const { state, request, post } = window.lab;
-  const SAMPLE = [
-    "import json, time, urllib.request",
-    "",
-    'HOST = "http://127.0.0.1:18083"',
-    'PROMPT = "Write a haiku about a GPU fan."',
-    "",
-    "def complete(prompt, n_predict=256):",
-    '    body = json.dumps({"prompt": prompt, "n_predict": n_predict}).encode()',
-    '    req = urllib.request.Request(HOST + "/completion", body,',
-    '                                 {"Content-Type": "application/json"})',
-    "",
-    "    t0 = time.perf_counter()",
-    "    with urllib.request.urlopen(req) as r:",
-    "        out = json.loads(r.read())",
-    "    return out, time.perf_counter() - t0",
-    "",
-    "out, wall = complete(PROMPT)",
-    "",
-    'print(f"{out[\'timings\'][\'predicted_per_second\']:.1f} tok/s")',
-    'print(f"prefill {out[\'timings\'][\'prompt_per_second\']:.1f} tok/s")',
-    'print(f"wall {wall:.2f} s")',
-  ].join("\n");
-  const KEY = "benchmaxxer.code.v1";
-  const FILE = "tokrate.py";
+  const FILES_KEY = "benchmaxxer.files.v1";
+  const CURRENT_KEY = "benchmaxxer.file.current";
+  const FILE_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\.py$/;
   const buffer = document.querySelector("#code-buffer");
+
   const gutter = document.querySelector("#code-gutter");
+  const filenameInput = document.querySelector("#code-filename");
+  const newFileBtn = document.querySelector("#code-new-file");
+  const filesDetails = document.querySelector("#code-files");
+  const fileMenu = document.querySelector("#code-file-menu");
   const promptBox = document.querySelector("#code-prompt");
   const output = document.querySelector("#code-output-text");
   const log = document.querySelector("#code-log");
@@ -47,7 +31,14 @@
   let panel = "agent";
   let available = false;
 
-  try { buffer.value = localStorage.getItem(KEY) || SAMPLE; } catch { buffer.value = SAMPLE; }
+  let files = {};
+  try { files = JSON.parse(localStorage.getItem(FILES_KEY) || "{}") || {}; } catch { files = {}; }
+  if (!files || typeof files !== "object" || Array.isArray(files)) files = {};
+  let currentFile = localStorage.getItem(CURRENT_KEY) || Object.keys(files)[0] || "main.py";
+  if (!FILE_RE.test(currentFile)) currentFile = "main.py";
+  if (typeof files[currentFile] !== "string") files[currentFile] = "";
+  filenameInput.value = currentFile;
+  buffer.value = files[currentFile];
 
   function paintGutter() {
     const lines = buffer.value.split("\n").length;
@@ -57,8 +48,80 @@
     gutter.scrollTop = buffer.scrollTop;
   }
   function save() {
-    try { localStorage.setItem(KEY, buffer.value); } catch { /* storage may be unavailable */ }
+    files[currentFile] = buffer.value;
+    try {
+      localStorage.setItem(FILES_KEY, JSON.stringify(files));
+      localStorage.setItem(CURRENT_KEY, currentFile);
+    } catch { /* storage may be unavailable */ }
   }
+
+  function renderFileList() {
+    const names = Object.keys(files).sort((a, b) => a.localeCompare(b));
+    fileMenu.replaceChildren(...names.map(name => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = name === currentFile ? `${name} · open` : name;
+      button.addEventListener("click", () => { filesDetails.open = false; openFile(name); });
+      return button;
+    }));
+    const fresh = document.createElement("button");
+    fresh.type = "button";
+    fresh.textContent = "+ New file";
+    fresh.addEventListener("click", () => { filesDetails.open = false; newFile(); });
+    fileMenu.append(fresh);
+  }
+
+  function updatePlaceholder() {
+    promptBox.placeholder = `Ask the agent to build or change ${currentFile}…`;
+    promptBox.setAttribute("aria-label", `Agent prompt for ${currentFile}`);
+  }
+
+  function openFile(name) {
+    if (!FILE_RE.test(name)) return;
+    if (name === currentFile) return;
+    save();
+    const exists = Object.prototype.hasOwnProperty.call(files, name);
+    if (!exists) {
+      files[name] = files[currentFile];
+      delete files[currentFile];
+    }
+    currentFile = name;
+    if (typeof files[currentFile] !== "string") files[currentFile] = "";
+    filenameInput.value = currentFile;
+    buffer.value = files[currentFile];
+    paintGutter();
+    save();
+    updatePlaceholder();
+    renderFileList();
+    buffer.focus();
+  }
+
+  filenameInput.addEventListener("change", () => {
+    const name = filenameInput.value.trim();
+    if (!FILE_RE.test(name)) {
+      filenameInput.value = currentFile;
+      filenameInput.title = "Use a .py file name, letters, digits, dot, dash or underscore.";
+      return;
+    }
+    filenameInput.title = "";
+    openFile(name);
+  });
+  filenameInput.addEventListener("keydown", event => { if (event.key === "Enter") filenameInput.blur(); });
+  function newFile() {
+    let index = 1;
+    let name = "untitled.py";
+    while (Object.prototype.hasOwnProperty.call(files, name)) name = `untitled-${++index}.py`;
+    files[name] = "";
+    currentFile = name;
+    filenameInput.value = name;
+    buffer.value = "";
+    paintGutter();
+    save();
+    updatePlaceholder();
+    renderFileList();
+    buffer.focus();
+  }
+  newFileBtn.addEventListener("click", newFile);
   buffer.addEventListener("input", () => { paintGutter(); save(); });
   buffer.addEventListener("scroll", () => { gutter.scrollTop = buffer.scrollTop; });
   buffer.addEventListener("keydown", event => {
@@ -153,7 +216,7 @@
       return;
     }
     note.textContent = AGENTS[id].hint;
-    runBtn.title = `Run ${FILE} on ${targetHost}`;
+    runBtn.title = `Run ${currentFile} on ${targetHost}`;
     sendBtn.title = `Send this request with ${AGENTS[id].name}`;
   }
 
@@ -194,9 +257,10 @@
     if (runBtn.disabled) return;
     runBtn.disabled = true;
     runBtn.textContent = "Running…";
-    output.textContent += `\n$ python3 ${FILE}\n`;
+    const file = currentFile;
+    output.textContent += `\n$ python3 ${file}\n`;
     try {
-      const result = await post("/code/run", { host: targetHost, path: FILE, code: buffer.value });
+      const result = await post("/code/run", { host: targetHost, path: file, code: buffer.value });
       output.textContent += (result.output || "") + `\n[exit ${result.exit} · ${result.elapsed_ms} ms]\n`;
     } catch (error) {
       output.textContent += `[${error.message}]\n`;
@@ -216,17 +280,21 @@
     showMessage("You", prompt);
     const pending = showMessage(who, "Thinking…", "pending");
     try {
+      const file = currentFile;
       const result = await post("/code/agent", {
-        host: targetHost, path: FILE, code: buffer.value, prompt, model: targetModel, agent: agentId(),
+        host: targetHost, path: file, code: buffer.value, prompt, model: targetModel, agent: agentId(),
         mode: panel === "agent" ? "agent" : "chat",
       });
       pending.remove();
       showMessage(who, result.reply);
       if (result.code) {
-        buffer.value = result.code;
-        paintGutter();
+        files[file] = result.code;
+        if (file === currentFile) {
+          buffer.value = result.code;
+          paintGutter();
+        }
         save();
-        showMessage("Editor", `${FILE} updated from the agent reply. Run it to test.`, "system");
+        showMessage("Editor", `${file} updated from the agent reply. Run it to test.`, "system");
       }
       promptBox.value = "";
     } catch (error) {
@@ -242,7 +310,12 @@
     output.textContent = `ian@${targetHost} ~/work $`;
   });
 
+  document.addEventListener("click", event => {
+    if (filesDetails?.open && !filesDetails.contains(event.target)) filesDetails.open = false;
+  });
   agentSelect.addEventListener("change", paintAvailability);
+  updatePlaceholder();
+  renderFileList();
   target();
   checkAvailability();
   setInterval(target, 3000);

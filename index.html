@@ -287,10 +287,10 @@
             <p class="code-modehint" id="code-modehint">The agent rewrites the file here; Run executes it on the target machine. You read the log.</p>
           </div>
           <div class="code-log" id="code-log">
-            <div class="code-msg"><span class="code-kicker">Agent · <span id="code-agent-model">checking the lab…</span></span><span>tokrate.py is open. Tell me what to build or change.</span></div>
+            <div class="code-msg"><span class="code-kicker">Agent · <span id="code-agent-model">checking the lab…</span></span><span>Describe what you want to build or change. I will write it into the open file.</span></div>
           </div>
           <div class="code-compose">
-            <textarea id="code-prompt" placeholder="Ask the agent to change tokrate.py…" aria-label="Agent prompt"></textarea>
+            <textarea id="code-prompt" placeholder="Ask the agent to build or change something…" aria-label="Agent prompt"></textarea>
             <p class="code-note" id="code-note">Runs are not wired in this checkout yet. Use Command Lines for a live shell.</p>
             <button type="button" id="code-send" class="code-primary" disabled title="Agent execution is not wired in this checkout yet">Send to agent</button>
           </div>
@@ -299,13 +299,18 @@
         <div class="code-main">
           <div class="code-editor blueprint">
             <div class="code-editor-head">
-              <span class="code-path">~/work/tokrate.py</span>
+              <span class="code-path">~/work/<input id="code-filename" value="main.py" aria-label="File name" spellcheck="false"></span>
+              <button type="button" id="code-new-file" class="mini ghost" title="Start a new file">New</button>
+              <details class="code-files" id="code-files">
+                <summary class="mini ghost">Files</summary>
+                <div class="cl-menu code-file-menu" id="code-file-menu"></div>
+              </details>
               <span class="code-target">runs on <select id="code-target-select" aria-label="Target machine"></select></span>
               <button type="button" id="code-run" class="code-primary" disabled title="Code execution is not wired in this checkout yet">Run</button>
             </div>
             <div class="code-editor-body">
               <pre class="code-gutter" id="code-gutter" aria-hidden="true">1</pre>
-              <textarea id="code-buffer" spellcheck="false" wrap="off" aria-label="Code editor"></textarea>
+              <textarea id="code-buffer" spellcheck="false" wrap="off" aria-label="Code editor" placeholder="# Ask the agent to build something, or start typing."></textarea>
             </div>
           </div>
           <div class="code-output">

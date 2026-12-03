@@ -595,13 +595,13 @@ CODE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\.py$")
 CODE_MODEL = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$")
 
 
-def code_file(payload):
-    raw = str(payload.get("path") or "tokrate.py")
+def code_file(payload, allow_empty=False):
+    raw = str(payload.get("path") or "main.py")
     name = Path(raw).name
     if raw != name or not CODE_NAME.fullmatch(name):
         raise ValueError("Use a .py file name, not a path.")
     code = payload.get("code")
-    if not isinstance(code, str) or not code.strip():
+    if not isinstance(code, str) or (not allow_empty and not code.strip()):
         raise ValueError("The editor is empty.")
     if len(code.encode()) > 65536:
         raise ValueError("Code is longer than 64 KiB.")
@@ -768,7 +768,7 @@ def code_agent_minimax(name, code, request, mode):
 
 def code_agent(hosts, payload):
     """Run the selected agent: the local lab router, a host CLI, or MiniMax on this machine."""
-    name, code = code_file(payload)
+    name, code = code_file(payload, allow_empty=True)
     request = payload.get("prompt")
     if not isinstance(request, str) or not request.strip():
         raise ValueError("Write a request for the agent first.")
@@ -915,7 +915,7 @@ def web(hosts, port, recorder_on=True, watch_only=False, autoplay_on=True):
                 return self.send_json(403, {"error": "Unexpected Host header"})
             path, _, query = self.path.partition("?")
             if path == "/terminal/status":
-                return self.send_json(200, {"available": not watch_only, "programs": ["shell", "opencode"] if not watch_only else []})
+                return self.send_json(200, {"available": not watch_only, "programs": ["shell", "opencode", "claude", "grok", "deepseek"] if not watch_only else []})
             if path == "/events":
                 return stream.serve_events(self, query, hosts, sampler)
             host_act = HOST_ACTION_ROUTE.match(path)

@@ -16,8 +16,8 @@ class CodeFileTests(unittest.TestCase):
         self.assertEqual(name, "tokrate.py")
         self.assertEqual(code, "print(1)\n")
 
-    def test_defaults_to_tokrate(self):
-        self.assertEqual(bench.code_file({"code": "print(1)\n"})[0], "tokrate.py")
+    def test_defaults_to_main(self):
+        self.assertEqual(bench.code_file({"code": "print(1)\n"})[0], "main.py")
 
     def test_rejects_a_path(self):
         with self.assertRaises(ValueError):
@@ -30,6 +30,9 @@ class CodeFileTests(unittest.TestCase):
     def test_rejects_an_empty_editor(self):
         with self.assertRaises(ValueError):
             bench.code_file({"path": "tokrate.py", "code": "  \n"})
+
+    def test_agent_files_may_start_empty(self):
+        self.assertEqual(bench.code_file({"path": "main.py", "code": ""}, allow_empty=True), ("main.py", ""))
 
     def test_rejects_more_than_64_kib(self):
         with self.assertRaises(ValueError):
