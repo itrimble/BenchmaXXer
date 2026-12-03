@@ -1,6 +1,6 @@
 ---
 name: Local AI Lab
-description: Night instrument rail for two local AI machines.
+description: Night instrument panel for two local AI machines.
 colors:
   signal-teal: "#36d6c3"
   ink-on-teal: "#08201c"
@@ -110,7 +110,7 @@ The Instrument Rail is the left column of the Local AI Lab. It tells you which s
 
 Plain words come first. A control says what it does. Load, Unload, and Confirm are the actions that change a shared machine, so they are at least 44px tall. Technical names stay on the page. Plain English mode swaps labels and leaves every measurement alone.
 
-Depth is a stack of tones. The page is darkest, the rail is a step up, and a card is a step up from that. Signal teal marks a live host, the selected section, and a primary action. Cards do not float. A shadow appears on a toast or a tooltip, which actually sit above the page.
+Depth is a stack of tones. The page is darkest, the top bar is a step up, and a card is a step up from that. Signal teal marks a live host, the selected tab, and a primary action. Cards do not float. A shadow appears on a toast or a tooltip, which actually sit above the page.
 
 **Key Characteristics:**
 
@@ -118,7 +118,7 @@ Depth is a stack of tones. The page is darkest, the rail is a step up, and a car
 - Signal teal is `#36d6c3`. It is the live color and the primary action.
 - Body type is 14.5px SF Pro Text. Labels and meters use ui-monospace.
 - Load, Unload, and Confirm are at least 44px tall. Other small buttons stay small.
-- Reduced motion stops the slot shimmer and the rail's width transition.
+- Reduced motion stops the slot shimmer and the tab hover transitions.
 
 ## Colors
 
@@ -126,7 +126,7 @@ Night panels, one signal color, and four status colors. Normative values live in
 
 ### Primary
 
-- **Signal teal** (`#36d6c3`): Live host dot, selected rail item, primary button, and ready engine text. Text on a signal-teal fill is **Ink on teal** (`#08201c`).
+- **Signal teal** (`#36d6c3`): Live host dot, selected tab, primary button, and ready engine text. Text on a signal-teal fill is **Ink on teal** (`#08201c`).
 
 ### Secondary
 
@@ -143,15 +143,15 @@ Night panels, one signal color, and four status colors. Normative values live in
 
 - **Text** (`#eaf0f6`): Body copy on night panels.
 - **Dim text** (`#8a9eb3`): Secondary meter labels, including "Kernel & Power". Passes on a panel (`#131a22`).
-- **Nav text** (`#a8bacd`): Rail links, group labels, and the sentence "Routing checks, not scores." Passes on the rail face (`#101720`).
+- **Nav text** (`#a8bacd`): Top-bar links, section tabs, and the sentence "Routing checks, not scores." Passes on the rail-face token (`#101720`).
 - **Night** (`#0b0f14`): Page background.
-- **Rail** (`#0f151c`): Rail token. The painted rail runs from **Rail face** (`#101720`) down to `#0d131a`.
+- **Rail** (`#0f151c`): Rail token. The painted bar runs from **Rail face** (`#101720`) down to `#0d131a`.
 - **Panel** (`#131a22`): Card and table ground. Cards add a top tone of `#141c24`.
 - **Raised panel** (`#19222c`): Inset wells and receipts.
 - **Drawer** (`#111820`): Model drawer and dialog ground.
 - **Hairline** (`#212e3b`): Default border.
-- **Strong hairline** (`#2e4052`): Inputs, the rail toggle, and toasts.
-- **Hover** (`#1e2a36`): Hover fill on rail controls and rows.
+- **Strong hairline** (`#2e4052`): Inputs, the bar's hairline, and toasts.
+- **Hover** (`#1e2a36`): Hover fill on top-bar controls and rows.
 
 **The Signal Rule.** Signal teal is for live state and the primary action. Status green, amber, red, and purple report a condition. They do not decorate a card.
 
@@ -177,20 +177,20 @@ headings and dialog titles; added 27 Nov at Ian's request for more character tha
 
 ## Layout
 
-The page is two columns: a sticky rail and a scrolling bench. The rail holds eight sections, the host shortcut line, and the routing-check reminder. The bench order is Machines, Live session, Telemetry, Leaderboard, Models, Run a model, Benchmarks, then Blind judging, then the publishing footer.
+The page is one column under a sticky top bar. The bar holds the brand, six primary tabs (Lab, AI Models, Code, Tests, Rankings, See What They Built), and the utility controls. A second row carries the section tabs for the active group: Lab (Overview, Live session, Telemetry, Lab map), AI Models (Models, Run a model), Code (Terminal workspace), Tests (Benchmarks, Blind judging), Rankings (Leaderboard), See What They Built (Showcase). The bench order is Machines, Live session, Telemetry, Leaderboard, Models, Run a model, Benchmarks, Blind judging, Showcase, Lab map, then the publishing footer.
 
-Below 82rem, fleet chips wrap the engine name instead of clipping it. Below 70rem, the run form stacks. Below 52rem, the rail becomes a horizontal top bar, the shortcut line and the reminder stay visible, and the duplicate host meters in the rail hide because the header already shows the hosts. Below 34rem, the fleet chip hides the model name and keeps the host.
+Below 80rem the Showcase tab shortens to "Showcase" and the utility labels collapse to icons. Below 70rem, the run form stacks. Below 52rem, the primary tabs and section tabs wrap onto multiple rows, the network and live pills hide, and the bar keeps Alerts, the theme control and Plain English. Below 34rem, the fleet chip hides the model name and keeps the host.
 
-The network pill ("n/n online") stays in the header at every width. Sections clear the sticky header by 4.6rem when jumped to.
+The network pill ("n/n online") stays in the top bar at desktop widths. Sections clear the sticky bar by 4.6rem when jumped to.
 
 ## Elevation & Depth
 
-Depth is tonal. A card is lighter than the page and edged with a hairline. It does not cast a shadow. The active rail item and a running model row keep a 3px inset stripe because that state is easy to miss in a dense list. Decorative left stripes are not part of the system.
+Depth is tonal. A card is lighter than the page and edged with a hairline. It does not cast a shadow. The active top-bar tab and a running model row keep a 3px inset stripe because that state is easy to miss in a dense list. Decorative left stripes are not part of the system.
 
 ### Shadow Vocabulary
 
 - **Toast** (`box-shadow: 0 12px 28px #000b`): A floating notice at the bottom right.
-- **Tooltip** (`box-shadow: 0 10px 26px #000a`): The collapsed-rail label and the mini meter tip.
+- **Tooltip** (`box-shadow: 0 10px 26px #000a`): The tab label and the mini meter tip.
 
 ### Named Rules
 
@@ -198,7 +198,7 @@ Depth is tonal. A card is lighter than the page and edged with a hairline. It do
 
 ## Shapes
 
-Corners are small and consistent. Cards are 0.68rem. Buttons, inputs, and drawers are about 0.45rem. Filter chips and status pills are full pills. The rail does not use large radii.
+Corners are small and consistent. Cards are 0.68rem. Buttons, inputs, and drawers are about 0.45rem. Filter chips and status pills are full pills. The top bar does not use large radii.
 
 Focus is a 2px focus-blue ring, 2px outside the control. It is the same ring on links, buttons, inputs, and summaries.
 
@@ -235,9 +235,9 @@ Focus is a 2px focus-blue ring, 2px outside the control. It is the same ring on 
 ### Navigation
 
 - **Style:** Eight text links with a 1.12rem icon. Group labels say Monitor and Workbench. Active item uses a teal inset stripe and the wash `#163336` to `#13252a`.
-- **Keyboard:** 1–8 jump sections. `[` or ⌘B collapses the rail. P toggles Plain English. `/` focuses model search. Arrow keys move inside a tab list.
+- **Keyboard:** 1–9 jump sections. P toggles Plain English. `/` focuses model search. Arrow keys move inside a tab list.
 - **Dialogs:** The glossary and the model drawer trap Tab, set the page inert, and return focus to the control that opened them. Escape closes the glossary first, then the drawer.
-- **Phone:** The rail is a scrolling top bar. Shortcuts and "Routing checks, not scores." stay on screen.
+- **Phone:** The primary and section tabs wrap onto multiple rows. Alerts, the theme control and Plain English stay on screen.
 
 ### Toast
 
@@ -248,10 +248,10 @@ Focus is a 2px focus-blue ring, 2px outside the control. It is the same ring on 
 
 ### Do:
 
-- **Do** keep the rail as the way to move between the eight sections.
+- **Do** keep the six primary tabs as the way to move between jobs, with the section row inside a job.
 - **Do** use Signal teal for a live state and the primary action.
 - **Do** keep Load, Unload, and Confirm at least 44px tall.
-- **Do** keep the network pill and the line "Routing checks, not scores." visible on a phone.
+- **Do** keep Alerts, the theme control and Plain English reachable on a phone.
 - **Do** separate panels by tone and a hairline.
 
 ### Don't:

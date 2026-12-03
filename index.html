@@ -17,69 +17,44 @@
 <link rel="stylesheet" href="/assets/xterm.css">
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<aside class="sidebar" id="sidebar" aria-label="Primary navigation">
-  <div class="rail-head">
-    <div class="brand">
-      <img class="brand-logo" src="/assets/benchmaxxer-logo.png" alt="BenchmaXXer: a curated local AI eXXperience">
-      <img class="brand-mark" src="/assets/benchmaxxer-mark.png" alt="BenchmaXXer">
-    </div>
-    <button type="button" id="sidebar-toggle" class="rail-toggle" aria-expanded="true" aria-controls="sidebar" aria-label="Collapse sidebar" title="Collapse sidebar ([ or ⌘B)">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+<header class="appbar top-sticky" id="appbar">
+  <div class="appbar-brand">
+    <img class="brand-mark" src="/assets/benchmaxxer-mark.png" alt="">
+    <span class="appbar-wordmark"><strong>Benchma<span>XX</span>er</strong><small>A curated local AI eXXperience</small></span>
+  </div>
+  <nav class="primary-nav" aria-label="Primary">
+    <a href="#machines" data-group="lab" class="active">Lab</a>
+    <a href="#models" data-group="models">AI Models</a>
+    <a href="#regular" data-group="code">Code</a>
+    <a href="#benchmarks" data-group="tests">Tests</a>
+    <a href="#leaderboard" data-group="rankings">Rankings</a>
+    <a href="#showcase" data-group="showcase" title="See What They Built" aria-label="See What They Built"><span class="nav-long">See What They Built</span><span class="nav-short">Showcase</span></a>
+  </nav>
+  <div class="top-controls">
+    <span class="pill" id="network"><i class="dot"></i>Checking hosts…</span>
+    <span class="pill sse-pill" id="sse-status" title="Multiplexed Server-Sent Events connection"><i class="dot"></i>Connecting…</span>
+    <details class="health-alerts" id="health-alerts">
+      <summary aria-label="Health alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-2 7-2 9h16c0-2-2-2-2-9M10 20h4"/></svg><span class="health-alert-label">Alerts</span><span id="health-alert-count" class="health-alert-count" hidden></span></summary>
+      <div class="health-alert-panel"><h2>Health alerts</h2><p class="hint">Warnings from the latest host health check.</p><div id="health-alert-list"><p>Checking host health…</p></div><button type="button" class="mini ghost" id="health-alert-details">View fleet health</button></div>
+    </details>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg><span>Light mode</span></button>
+    <button type="button" id="plain-toggle" class="plain-toggle" aria-pressed="false" title="Switch labels and charts to Plain English (shortcut: P)">
+      <span class="plain-badge" aria-hidden="true">Aa</span><span class="plain-label">Plain<span class="plain-long"> English</span></span>
     </button>
   </div>
-
-  <nav aria-label="Sections">
-    <button type="button" class="nav-group-label nav-group-toggle" data-group="monitor" aria-expanded="true" aria-controls="nav-monitor"><span data-plain="Live View">Monitor</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-    <div id="nav-monitor" class="nav-group-items">
-    <a href="#machines" data-view="machines" data-tip="Overview" data-plain-tip="Computers" data-key="1" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="nav-label" data-plain="Computers">Overview</span></a>
-    <a href="#session" data-view="session" data-tip="Live session" data-plain-tip="Watch AI Work" data-key="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span class="nav-label" data-plain="Watch AI Work">Live session</span><span class="nav-badge live-badge" id="nav-live-count" hidden></span></a>
-    <a href="#telemetry" data-view="telemetry" data-tip="Telemetry" data-plain-tip="Speed & Heat" data-key="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span class="nav-label" data-plain="Speed & Heat">Telemetry</span></a>
-    <a href="#leaderboard" data-view="leaderboard" data-tip="Leaderboard" data-plain-tip="Rankings" data-key="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg><span class="nav-label" data-plain="Rankings">Leaderboard</span></a>
-
-    </div>
-    <button type="button" class="nav-group-label nav-group-toggle" data-group="workbench" aria-expanded="true" aria-controls="nav-workbench"><span data-plain="Try & Compare">Workbench</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-    <div id="nav-workbench" class="nav-group-items">
-    <a href="#models" data-view="models" data-tip="Models" data-plain-tip="AI Models" data-key="5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5 M12 12v9"/></svg><span class="nav-label" data-plain="AI Models">Models</span><span class="nav-badge" id="nav-loaded-count" hidden></span></a>
-    <a href="#run" data-view="run" data-tip="Run a model" data-plain-tip="Try a Model" data-key="6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span class="nav-label" data-plain="Try a Model">Run a model</span></a>
-    <a href="#benchmarks" data-view="benchmarks" data-tip="Benchmarks" data-plain-tip="Tests & Results" data-key="7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M10 20V5M15 20v-8M20 20v-5"/></svg><span class="nav-label" data-plain="Tests & Results">Benchmarks</span><span class="nav-badge" id="nav-artifact-count" hidden></span></a>
-    <a href="#judge" data-view="judge" data-tip="Blind judging" data-plain-tip="Blind Judging" data-key="8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z M4 4l16 16"/></svg><span class="nav-label" data-plain="Blind Judging">Blind judging</span><span class="nav-badge" id="nav-judge-count" hidden></span></a>
-    <a href="#regular" data-view="regular" data-tip="Terminal workspace" data-plain-tip="Terminal workspace" data-key="9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z M7 9l3 3-3 3M12 15h5"/></svg><span class="nav-label">Terminal workspace</span></a>
-    <a href="#showcase" data-view="showcase" data-tip="Showcase" data-plain-tip="See What They Built"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h8v7H3zM13 4h8v7h-8zM3 13h8v7H3zM13 13h8v7h-8z"/></svg><span class="nav-label" data-plain="See What They Built">Showcase</span></a>
-        <a href="#labmap" data-view="labmap" data-tip="Lab map" data-plain-tip="How It's Built"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 14h6v6h-6zM14 4h6v6h-6zM7 10v4h7M17 10v4"/></svg><span class="nav-label" data-plain="How It's Built">Lab map</span><span class="nav-badge" id="nav-labmap-count" hidden></span></a>
-    </div>
+</header>
+<div class="contextbar">
+  <nav id="subnav" class="subnav" aria-label="Sections">
+    <a href="#machines" data-view="machines" class="active">Overview</a>
+    <a href="#session" data-view="session">Live session</a>
+    <a href="#telemetry" data-view="telemetry">Telemetry</a>
+    <a href="#labmap" data-view="labmap">Lab map</a>
   </nav>
-
-  <div class="rail-footer">
-    <div id="rail-hosts" class="rail-hosts" aria-label="Live host rack meters"></div>
-    <div class="side-shortcuts" aria-label="Keyboard shortcuts">
-      <span><span>Toggle rail</span><kbd>[</kbd></span>
-      <span><span>Plain English</span><kbd>P</kbd></span>
-      <span><span>Search models</span><kbd>/</kbd></span>
-      <span><span>Jump sections</span><span><kbd>1</kbd>–<kbd>9</kbd></span></span>
-    </div>
-    <p class="sidenote" data-plain="Quick checks only — not quality grades.">Routing checks, not scores.</p>
-  </div>
-</aside>
+  <div id="fleet-strip" class="fleet-strip" aria-label="Live fleet summary" hidden></div>
+</div>
 
 <main id="main">
-  <header class="top top-sticky">
-    <div class="top-left">
-      <h1 id="page-title">BenchmaXXer</h1>
-      <span class="pill" id="network"><i class="dot"></i>Checking hosts…</span>
-      <span class="pill sse-pill" id="sse-status" title="Multiplexed Server-Sent Events connection"><i class="dot"></i>Connecting…</span>
-    </div>
-    <div id="fleet-strip" class="fleet-strip" aria-label="Live fleet summary" hidden></div>
-    <div class="top-controls">
-      <details class="health-alerts" id="health-alerts">
-        <summary aria-label="Health alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-2 7-2 9h16c0-2-2-2-2-9M10 20h4"/></svg><span class="health-alert-label">Alerts</span><span id="health-alert-count" class="health-alert-count" hidden></span></summary>
-        <div class="health-alert-panel"><h2>Health alerts</h2><p class="hint">Warnings from the latest host health check.</p><div id="health-alert-list"><p>Checking host health…</p></div><button type="button" class="mini ghost" id="health-alert-details">View fleet health</button></div>
-      </details>
-      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg><span>Light mode</span></button>
-      <button type="button" id="plain-toggle" class="plain-toggle" aria-pressed="false" title="Switch labels and charts to Plain English (shortcut: P)">
-        <span class="plain-badge" aria-hidden="true">Aa</span><span class="plain-label">Plain<span class="plain-long"> English</span></span>
-      </button>
-    </div>
-  </header>
+  <h1 id="page-title" class="sr-only">BenchmaXXer</h1>
 
   <div class="main-body">
     <div id="plain-banner" class="plain-banner" role="note" hidden>

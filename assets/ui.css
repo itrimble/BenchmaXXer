@@ -4702,3 +4702,191 @@ html[data-theme="light"] :is(.webuis-bar,.desktop-bar) .mini.test-btn:hover:not(
 /* ---- Lab map section (assets/labmap.js, /lab-map) ---- */
 .labmap-card .bench-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .labmap-frame { display: block; width: 100%; min-height: 70vh; border: 0; border-radius: .75rem; background: var(--bg, #0b0f14); }
+
+/* ---- v5 top navigation: brand, six primary tabs, contextual section tabs ------------------------ */
+body {
+  display: block;
+  grid-template-columns: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.appbar {
+  gap: .9rem;
+  z-index: 35;
+}
+.appbar-brand {
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-width: 0;
+}
+.appbar .brand-logo {
+  display: block;
+  height: 2.35rem;
+  width: auto;
+}
+.appbar .brand-mark {
+  display: none;
+  height: 2.1rem;
+  width: auto;
+}
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: .1rem;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.primary-nav::-webkit-scrollbar { display: none; }
+.primary-nav a {
+  padding: .46rem .7rem;
+  border-radius: .45rem;
+  color: var(--dim);
+  text-decoration: none;
+  font-size: .85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.primary-nav a:hover {
+  color: var(--text);
+  background: #18232e;
+}
+.primary-nav a.active {
+  color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 12%, transparent);
+  box-shadow: inset 0 -2px var(--teal);
+}
+.contextbar {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  padding: .42rem 1.15rem;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 92%, #131c26);
+  min-height: 2.55rem;
+}
+.subnav {
+  display: flex;
+  align-items: center;
+  gap: .22rem;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.subnav::-webkit-scrollbar { display: none; }
+.subnav a {
+  padding: .3rem .62rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--dim);
+  text-decoration: none;
+  font-size: .78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.subnav a:hover {
+  color: var(--text);
+  border-color: var(--line);
+}
+.subnav a.active {
+  color: var(--teal);
+  border-color: color-mix(in srgb, var(--teal) 45%, var(--line));
+  background: color-mix(in srgb, var(--teal) 9%, transparent);
+}
+.contextbar .fleet-strip {
+  flex: 0 1 auto;
+  margin-left: auto;
+}
+@media (max-width: 70rem) {
+  .appbar .brand-logo { height: 1.95rem; }
+  .primary-nav a { padding: .42rem .55rem; font-size: .8rem; }
+  .appbar .top-controls .plain-long { display: none; }
+}
+@media (max-width: 52rem) {
+  .appbar {
+    flex-wrap: wrap;
+    padding: .55rem .8rem;
+    gap: .45rem .6rem;
+  }
+  .appbar-brand { flex: 0 0 auto; }
+  .appbar .brand-logo { height: 1.8rem; }
+  .primary-nav {
+    order: 3;
+    width: 100%;
+    padding-bottom: .1rem;
+  }
+  .primary-nav a { padding: .4rem .55rem; }
+  .appbar .top-controls { margin-left: auto; }
+  .appbar .top-controls .pill,
+  .appbar .top-controls .health-alert-label,
+  .appbar .top-controls .theme-toggle span,
+  .appbar .top-controls .plain-label { display: none; }
+  .contextbar {
+    padding: .4rem .8rem;
+    flex-wrap: wrap;
+  }
+  .contextbar .fleet-strip {
+    margin-left: 0;
+    width: 100%;
+    flex: 1 1 100%;
+  }
+}
+.appbar-brand { gap: .6rem; }
+.appbar .brand-mark {
+  display: block;
+  height: 2.15rem;
+  width: 2.15rem;
+  object-fit: contain;
+}
+.appbar .brand-logo { display: none; }
+.appbar-wordmark { display: block; min-width: 0; }
+.appbar-wordmark strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.appbar-wordmark strong span { color: var(--teal); }
+.appbar-wordmark small {
+  display: block;
+  color: var(--dim);
+  font-size: .61rem;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+@media (max-width: 52rem) {
+  .appbar-wordmark small { display: none; }
+  .appbar .brand-mark { height: 1.8rem; width: 1.8rem; }
+}
+/* Compact utility controls so the six primary tabs keep their full labels. */
+.appbar .theme-toggle span,
+.appbar .plain-label { display: none; }
+.primary-nav .nav-short { display: none; }
+@media (max-width: 80rem) {
+  .primary-nav .nav-long { display: none; }
+  .primary-nav .nav-short { display: inline; }
+  .primary-nav a { padding: .42rem .55rem; font-size: .8rem; }
+}
+@media (max-width: 52rem) {
+  .primary-nav { flex-wrap: wrap; overflow: visible; row-gap: .12rem; }
+  .subnav { flex-wrap: wrap; overflow: visible; row-gap: .15rem; }
+}
+/* app.css gives every nav link a margin; the top bars control their own spacing. */
+.primary-nav a,
+.subnav a { margin: 0; }
+/* Keep the leaderboard's timing selects inside the panel on narrow screens. */
+.timings-selects { max-width: 100%; }
+.timings-selects select { max-width: 100%; min-width: 0; }

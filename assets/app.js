@@ -690,40 +690,6 @@ function renderRailHosts() {
   });
 }
 
-const navGroups = Object.fromEntries(["monitor", "workbench"].map(group =>
-  [group, readPref(`lab.nav.${group}`, "open") !== "closed"]));
-
-function applySidebar() {
-  const collapsed = state.sidebarPref ? state.sidebarPref === "collapsed" : NARROW_MQ.matches;
-  state.sidebarCollapsed = collapsed;
-  document.body.classList.toggle("sidebar-collapsed", collapsed);
-  const btn = $("#sidebar-toggle");
-  if (btn) {
-    btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
-    btn.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
-    btn.title = collapsed ? "Expand sidebar ([ or ⌘B)" : "Collapse sidebar ([ or ⌘B)";
-  }
-  applyNavGroups();
-}
-
-function applyNavGroups() {
-  const flat = state.sidebarCollapsed || window.matchMedia("(max-width: 52rem)").matches;
-  document.querySelectorAll(".nav-group-toggle").forEach(button => {
-    const items = document.getElementById(button.getAttribute("aria-controls"));
-    const open = navGroups[button.dataset.group] !== false;
-    button.setAttribute("aria-expanded", String(open));
-    if (items) items.hidden = !flat && !open;
-  });
-}
-
-function toggleSidebar() {
-  const next = !state.sidebarCollapsed;
-  state.sidebarPref = next ? "collapsed" : "expanded";
-  writePref("lab.sidebar", state.sidebarPref);
-  applySidebar();
-  setTimeout(() => window.lab?.renderCharts?.(), 240);
-}
-
 function updateNavBadges() {
   if (!state.data) return;
   const loaded = (state.data.hosts || []).reduce((sum, h) => sum + (h.models || []).filter(m => m.state === "running").length, 0);
@@ -1920,7 +1886,7 @@ async function runCaptureFromPanel() {
 }
 
 // Layout mode & navigation (All sections vs Focused view + Benchmarks tabs)
-const navLinks = [...document.querySelectorAll("nav a[data-view]")];
+const navLinks = () => [...document.querySelectorAll("nav a[data-view]")];
 const FOCUS_LABELS = {
   machines: ["Overview", "Computers"],
   session: ["Live session", "Watch AI Work"],
@@ -1934,6 +1900,63 @@ const FOCUS_LABELS = {
   showcase: ["Showcase", "See What They Built"],
   labmap: ["Lab map", "How It's Built"],
 };
+
+// v5 navigation: six primary tabs, one contextual row of section tabs.
+const NAV_GROUPS = {
+  lab: { label: "Lab", default: "machines", views: ["machines", "session", "telemetry", "labmap"] },
+  models: { label: "AI Models", default: "models", views: ["models", "run"] },
+  code: { label: "Code", default: "regular", views: ["regular"] },
+  tests: { label: "Tests", default: "benchmarks", views: ["benchmarks", "judge"] },
+  rankings: { label: "Rankings", default: "leaderboard", views: ["leaderboard"] },
+  showcase: { label: "See What They Built", default: "showcase", views: ["showcase"] },
+};
+
+function groupForView(view) {
+  return Object.keys(NAV_GROUPS).find(key => NAV_GROUPS[key].views.includes(view)) || "lab";
+}
+
+function buildSubnav(view = state.activeView) {
+  const bar = $("#subnav");
+  if (!bar) return;
+  const groupKey = groupForView(view);
+  const group = NAV_GROUPS[groupKey];
+  bar.dataset.group = groupKey;
+  if (bar.dataset.builtFor !== groupKey) {
+    bar.dataset.builtFor = groupKey;
+    bar.replaceChildren(...group.views.map(v => {
+      const pair = FOCUS_LABELS[v] || [v, v];
+      const link = node("a", { href: "#" + v, textContent: PT(pair[0], pair[1]) });
+      link.dataset.view = v;
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        if (history.replaceState) history.replaceState(null, "", "#" + v);
+        navigateTo(v);
+      });
+      return link;
+    }));
+  } else {
+    bar.querySelectorAll("a[data-view]").forEach(link => {
+      const pair = FOCUS_LABELS[link.dataset.view] || [link.dataset.view, link.dataset.view];
+      link.textContent = PT(pair[0], pair[1]);
+    });
+  }
+  bar.querySelectorAll("a[data-view]").forEach(link => {
+    const on = link.dataset.view === view;
+    link.classList.toggle("active", on);
+    if (on) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+function syncPrimaryNav(view) {
+  const groupKey = groupForView(view);
+  document.querySelectorAll(".primary-nav a[data-group]").forEach(link => {
+    const on = link.dataset.group === groupKey;
+    link.classList.toggle("active", on);
+    if (on) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+}
 
 function focusHint() {
   return PT(`Focused view · showing 1 of ${VIEWS.length} sections`, `Single view · showing 1 of ${VIEWS.length} areas`);
@@ -1996,7 +2019,9 @@ function syncFocusBarCounts(counts) {
 }
 
 function setNavActive(view) {
-  navLinks.forEach(a => a.classList.toggle("active", a.dataset.view === view));
+  navLinks().forEach(a => a.classList.toggle("active", a.dataset.view === view));
+  syncPrimaryNav(view);
+  buildSubnav(view);
   const bar = $("#focus-bar");
   if (bar) {
     bar.querySelectorAll(".focus-tab").forEach(btn => {
@@ -2069,6 +2094,7 @@ function setView(view) {
 function navigateTo(view) {
   if (!VIEWS.includes(view)) return;
   state.activeView = view;
+  if (history.replaceState && location.hash.slice(1) !== view) history.replaceState(null, "", "#" + view);
   if (state.layoutMode === "tabs") {
     applyLayout();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2231,28 +2257,14 @@ $("#btab-coverage")?.addEventListener("click", () => switchBenchTab("coverage", 
 $("#btab-outputs")?.addEventListener("click", () => switchBenchTab("outputs", false));
 $("#btab-timings")?.addEventListener("click", () => switchBenchTab("timings", false));
 
-navLinks.forEach(a => {
-  a.addEventListener("click", event => {
+document.querySelectorAll(".primary-nav a[data-group]").forEach(link => {
+  link.addEventListener("click", event => {
     event.preventDefault();
-    const view = a.dataset.view;
-    if (history.replaceState) history.replaceState(null, "", "#" + view);
-    navigateTo(view);
+    const group = NAV_GROUPS[link.dataset.group];
+    if (!group) return;
+    if (history.replaceState) history.replaceState(null, "", "#" + group.default);
+    navigateTo(group.default);
   });
-});
-
-$("#sidebar-toggle")?.addEventListener("click", toggleSidebar);
-document.querySelectorAll(".nav-group-toggle").forEach(button => button.addEventListener("click", () => {
-  const key = `lab.nav.${button.dataset.group}`;
-  navGroups[button.dataset.group] = !navGroups[button.dataset.group];
-  writePref(key, navGroups[button.dataset.group] ? "open" : "closed");
-  applyNavGroups();
-}));
-window.matchMedia("(max-width: 52rem)").addEventListener("change", applyNavGroups);
-NARROW_MQ.addEventListener("change", () => {
-  if (!state.sidebarPref) {
-    applySidebar();
-    setTimeout(() => window.lab?.renderCharts?.(), 240);
-  }
 });
 
 function visibleFocusable(root) {
@@ -2271,7 +2283,7 @@ function openDialog() {
 
 function syncModalInert() {
   const open = !!openDialog();
-  for (const sel of ["#sidebar", "main", "#toast-stack"]) {
+  for (const sel of ["#appbar", "#subnav", "main", "#toast-stack"]) {
     const el = document.querySelector(sel);
     if (el) el.inert = open;
   }
@@ -2325,11 +2337,6 @@ document.addEventListener("keydown", event => {
       return;
     }
   }
-  if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === "b") {
-    event.preventDefault();
-    toggleSidebar();
-    return;
-  }
   const tag = (document.activeElement?.tagName || "").toLowerCase();
   const typing = tag === "input" || tag === "textarea" || tag === "select" || document.activeElement?.isContentEditable;
   if (event.key === "Escape") {
@@ -2343,10 +2350,7 @@ document.addEventListener("keydown", event => {
     if (event.key === "ArrowRight") { event.preventDefault(); window.stepModelDrawer?.(1); return; }
   }
   if (typing || event.metaKey || event.ctrlKey || event.altKey) return;
-  if (event.key === "[") {
-    event.preventDefault();
-    toggleSidebar();
-  } else if (event.key.toLowerCase() === "p") {
+  if (event.key.toLowerCase() === "p") {
     event.preventDefault();
     window.plain?.toggle?.();
   } else if (event.key === "/") {
@@ -2368,7 +2372,6 @@ document.addEventListener("visibilitychange", () => {
 
 buildFocusBar();
 document.querySelectorAll('[role="tablist"]').forEach(bindTablist);
-applySidebar();
 applyLayout();
 switchBenchTab("coverage", false);
 
