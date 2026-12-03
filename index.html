@@ -257,13 +257,57 @@
       <div id="judge-body"></div>
     </section>
 
-    <section id="regular" class="card regular-card" data-section="regular" aria-label="Terminal workspace">
-      <h2>Terminal workspace <span class="tag">host coding</span></h2>
-      <p>Work in a shell on the machine with access to its files, network and GPU. Connect your coding agent to a model already running on that machine.</p>
-      <p class="hint">This page does not change modes or stop jobs. Addresses work on the named host only. A benchmark may be using the model or GPU.</p>
-      <div id="regular-hosts" class="regular-hosts" aria-live="polite">Checking loaded models…</div>
-      <div id="terminal-workspace"></div>
-      <p class="hint">Terminal tabs reconnect after a reload in this browser tab while this dashboard server is running. Close a terminal explicitly when finished; closing it can end its foreground process.</p>
+    <section id="regular" class="code-space" data-section="regular" aria-label="Code">
+      <div class="code-modebar" role="tablist" aria-label="Code views">
+        <button type="button" role="tab" id="cmode-write" class="code-mode active" aria-selected="true" aria-controls="code-write">Write Code</button>
+        <button type="button" role="tab" id="cmode-terminal" class="code-mode" aria-selected="false" aria-controls="code-terminal">Command Lines</button>
+      </div>
+
+      <div id="code-write" class="code-write" role="tabpanel" aria-labelledby="cmode-write">
+        <div class="code-side blueprint">
+          <div class="code-side-head">
+            <div class="code-seg" role="tablist" aria-label="Agent panel">
+              <button type="button" role="tab" class="code-seg-btn active" data-cpanel="agent" aria-selected="true">Agent</button>
+              <button type="button" role="tab" class="code-seg-btn" data-cpanel="chat" aria-selected="false">Chat</button>
+              <button type="button" role="tab" class="code-seg-btn" data-cpanel="compare" aria-selected="false">Compare</button>
+            </div>
+            <p class="code-modehint" id="code-modehint">Fully autonomous: the agent edits and runs on the target machine. You read the log.</p>
+          </div>
+          <div class="code-log" id="code-log">
+            <div class="code-msg"><span class="code-kicker">Agent · <span id="code-agent-model">checking the lab…</span></span><span>tokrate.py is open. Tell me what to build or change.</span></div>
+          </div>
+          <div class="code-compose">
+            <textarea id="code-prompt" placeholder="Ask the agent to change tokrate.py…" aria-label="Agent prompt"></textarea>
+            <p class="code-note" id="code-note">Runs are not wired in this checkout yet. Use Command Lines for a live shell.</p>
+            <button type="button" id="code-send" class="code-primary" disabled title="Agent execution is not wired in this checkout yet">Send to agent</button>
+          </div>
+        </div>
+
+        <div class="code-main">
+          <div class="code-editor blueprint">
+            <div class="code-editor-head">
+              <span class="code-path">~/work/tokrate.py</span>
+              <span class="code-target">runs on <b id="code-target">strix1</b></span>
+              <button type="button" id="code-run" class="code-primary" disabled title="Code execution is not wired in this checkout yet">Run</button>
+            </div>
+            <div class="code-editor-body">
+              <pre class="code-gutter" id="code-gutter" aria-hidden="true">1</pre>
+              <textarea id="code-buffer" spellcheck="false" wrap="off" aria-label="Code editor"></textarea>
+            </div>
+          </div>
+          <div class="code-output">
+            <div class="code-output-head"><span>Run output · <b id="code-output-host">strix1</b></span><button type="button" id="code-output-clear">Clear</button></div>
+            <pre id="code-output-text">ian@strix1 ~/work $</pre>
+          </div>
+        </div>
+      </div>
+
+      <div id="code-terminal" class="code-terminal" role="tabpanel" aria-labelledby="cmode-terminal" hidden>
+        <p class="code-hint">Work in a shell on the machine with access to its files, network and GPU. A benchmark may be using the model or GPU.</p>
+        <div id="regular-hosts" class="regular-hosts" aria-live="polite">Checking loaded models…</div>
+        <div id="terminal-workspace"></div>
+        <p class="code-hint">Terminal tabs reconnect after a reload in this browser tab while this dashboard server is running. Close a terminal explicitly when finished; closing it can end its foreground process.</p>
+      </div>
     </section>
 
     <section id="showcase" class="card showcase-card-section" data-section="showcase" aria-label="Showcase">
@@ -325,6 +369,7 @@
 <script src="/assets/xterm.js"></script>
 <script src="/assets/xterm-fit.js"></script>
 <script src="/assets/regular-terminal.js"></script>
+<script src="/assets/code-workspace.js"></script>
 <script src="/assets/labmap.js"></script>
 <script>
   // Installable dashboard (PWA): the worker caches only the app shell; live data always comes from the lab.
