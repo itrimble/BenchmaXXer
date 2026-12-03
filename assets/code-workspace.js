@@ -210,49 +210,24 @@
     return String(text).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   }
 
-  function inlineMd(text) {
-    return escapeHtml(text)
-      .replace(/`([^`]+)`/g, "<code>$1</code>")
-      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-      .replace(/\*([^*]+)\*/g, "<em>$1</em>")
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
-  }
-
   function markdownHtml(md) {
-    const lines = md.split("\n");
-    let html = "";
-    let inCode = false;
-    let code = [];
-    let list = null;
-    const closeList = () => { if (list) { html += `</${list}>`; list = null; } };
-    for (const line of lines) {
-      if (line.startsWith("```")) {
-        if (inCode) { html += `<pre><code>${escapeHtml(code.join("\n"))}</code></pre>`; code = []; inCode = false; }
-        else { closeList(); inCode = true; }
-        continue;
-      }
-      if (inCode) { code.push(line); continue; }
-      if (!line.trim()) { closeList(); continue; }
-      const heading = line.match(/^(#{1,6})\s+(.*)$/);
-      if (heading) { closeList(); html += `<h${heading[1].length}>${inlineMd(heading[2])}</h${heading[1].length}>`; continue; }
-      if (/^(---+|___+|\*\*\*+)$/.test(line.trim())) { closeList(); html += "<hr>"; continue; }
-      if (line.startsWith("> ")) { closeList(); html += `<blockquote>${inlineMd(line.slice(2))}</blockquote>`; continue; }
-      const item = line.match(/^\s*([-*]|\d+\.)\s+(.*)$/);
-      if (item) {
-        const kind = /\d/.test(item[1]) ? "ol" : "ul";
-        if (list !== kind) { closeList(); html += `<${kind}>`; list = kind; }
-        html += `<li>${inlineMd(item[2])}</li>`;
-        continue;
-      }
-      closeList();
-      html += `<p>${inlineMd(line)}</p>`;
-    }
-    if (inCode) html += `<pre><code>${escapeHtml(code.join("\n"))}</code></pre>`;
-    closeList();
+    const factory = window.markdownit;
+    if (!factory) return `<pre>${escapeHtml(md)}</pre>`;
+    const parser = factory({ html: false, linkify: true, typographer: true });
+    const rules = parser.renderer.rules;
+    const base = rules.link_open || ((tokens, index, options, env, self) => self.renderToken(tokens, index, options));
+    rules.link_open = (tokens, index, options, env, self) => {
+      tokens[index].attrSet("target", "_blank");
+      tokens[index].attrSet("rel", "noreferrer");
+      return base(tokens, index, options, env, self);
+    };
+    let html = parser.render(md);
+    html = html.replace(/<li>\[([ xX])\]\s/g, (match, state) =>
+      `<li><input type="checkbox" disabled${state.toLowerCase() === "x" ? " checked" : ""}> `);
     return html;
   }
 
-  const MARKDOWN_STYLE = "body{font:16px/1.6 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;color:#16222c;background:#fff;margin:0;padding:24px;}h1,h2,h3{line-height:1.25}pre{background:#f3f6f8;padding:12px;overflow:auto;border-radius:6px}code{background:#eef2f5;padding:1px 4px;border-radius:4px}blockquote{border-left:3px solid #36d6c3;margin:0;padding-left:12px;color:#4b5d6b}a{color:#0b7f72}";
+  const MARKDOWN_STYLE = "body{font:16px/1.65 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;color:#16222c;background:#fff;margin:0;padding:26px 28px;max-width:900px}h1,h2,h3,h4{line-height:1.25;margin:1.2em 0 .5em}h1{border-bottom:1px solid #e3e9ee;padding-bottom:.25em}pre{background:#f3f6f8;padding:12px 14px;overflow:auto;border-radius:6px}pre code{background:none;padding:0}code{background:#eef2f5;padding:1px 5px;border-radius:4px;font:13px/1.5 ui-monospace,Menlo,monospace}blockquote{border-left:3px solid #36d6c3;margin:1em 0;padding:.1em 0 .1em 14px;color:#4b5d6b}hr{border:0;border-top:1px solid #e3e9ee;margin:1.6em 0}a{color:#0b7f72}img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%;margin:1em 0}th,td{border:1px solid #d7e0e7;padding:6px 9px;text-align:left;vertical-align:top}th{background:#f3f6f8}del{color:#687b8a}li{margin:.2em 0}li input[type=checkbox]{margin-right:.4em}s,del{color:#687b8a}";
   const CSS_DEMO = '<header><h1>Preview</h1><p>Your CSS applied to a sample page.</p></header><main><section class="card"><h2>Card</h2><p>Body copy with <a href="#">a link</a>.</p><button class="btn">Button</button></section><ul><li>One</li><li>Two</li><li>Three</li></ul></main>';
 
   function previewDocument(name, code) {
@@ -492,7 +467,7 @@
   agentSelect.addEventListener("change", paintAvailability);
   updatePlaceholder();
   renderFileList();
-  autoPreview();
+  window.addEventListener("DOMContentLoaded", autoPreview, { once: true });
   target();
   checkAvailability();
   setInterval(target, 3000);

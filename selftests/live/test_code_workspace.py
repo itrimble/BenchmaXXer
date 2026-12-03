@@ -84,6 +84,11 @@ class CodePageTests(unittest.TestCase):
     def test_stream_route_exists(self):
         self.assertIn('/code/agent/stream', (ROOT / "bench.py").read_text())
 
+    def test_markdown_uses_the_bundled_renderer(self):
+        script = (ROOT / "assets" / "code-workspace.js").read_text()
+        self.assertIn("window.markdownit", script)
+        self.assertIn('/assets/file-viewer.js', (ROOT / "index.html").read_text())
+
     def test_page_has_both_code_views(self):
         html = (ROOT / "index.html").read_text()
         for token in ('id="cmode-write"', 'id="cmode-terminal"', 'id="code-buffer"', 'id="code-send"', 'id="code-run"',
