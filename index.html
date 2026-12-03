@@ -284,6 +284,9 @@
                 <option value="minimax">MiniMax</option>
               </select>
             </label>
+            <label class="code-agent-pick" for="code-model-select">Model
+              <select id="code-model-select" aria-label="Agent model"></select>
+            </label>
             <p class="code-modehint" id="code-modehint">The agent rewrites the file here; Run executes it on the target machine. You read the log.</p>
             <div class="code-agent-status" id="code-agent-status" aria-live="polite"><i></i><span>Idle</span></div>
           </div>
@@ -306,7 +309,7 @@
                 <summary class="mini ghost">Files</summary>
                 <div class="cl-menu code-file-menu" id="code-file-menu"></div>
               </details>
-              <span class="code-target">runs on <select id="code-target-select" aria-label="Target machine"></select></span>
+              <span class="code-target">run on <select id="code-target-select" aria-label="Run target machine"></select></span>
               <button type="button" id="code-preview-toggle" class="mini ghost" aria-pressed="false" title="Preview the current file">Preview</button>
               <button type="button" id="code-run" class="code-primary" disabled title="Run this file on the target machine">Run</button>
             </div>

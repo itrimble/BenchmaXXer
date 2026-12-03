@@ -24,6 +24,7 @@
   const modeTerminal = document.querySelector("#cmode-terminal");
   const targetSelect = document.querySelector("#code-target-select");
   const agentSelect = document.querySelector("#code-agent-select");
+  const modelSelect = document.querySelector("#code-model-select");
   const previewToggle = document.querySelector("#code-preview-toggle");
   const agentStatus = document.querySelector("#code-agent-status");
   const previewBox = document.querySelector("#code-preview");
@@ -32,6 +33,7 @@
 
   let targetHost = "strix1";
   let targetModel = "";
+  let selectedModel = localStorage.getItem("benchmaxxer.agent.model") || "";
   let panel = "agent";
   let available = false;
 
@@ -204,12 +206,73 @@
     minimax: { name: "MiniMax", hint: "MiniMax rewrites the file from this Mac; Run executes it on the target machine." },
   };
 
+  const MODEL_NAMES = {
+    "halogen-qwen3.8-flash-next": "Halogen Qwen3.8 Flash-Next",
+    "glm-flash-fast": "GLM-5.3 Flash (fast)",
+    "glm-flash": "GLM-5.3 Flash",
+    "glm-flash-2box": "GLM-5.3 Flash (2-box)",
+    "glm-flash-2box-fast": "GLM-5.3 Flash (2-box, fast)",
+    "flash-next": "Qwen3.8 Flash-Next",
+    "flash-next-vk": "Qwen3.8 Flash-Next (Vulkan)",
+    "flash-next-vk-dflash": "Qwen3.8 Flash-Next (Vulkan + DFlash)",
+    "flash-next-strata": "Qwen3.8 Flash-Next (Strata)",
+    "inkling2-mini": "Inkling 2 Mini",
+    "inkling2-mini-agent": "Inkling 2 Mini (agent)",
+    "inkling2-mini-fast": "Inkling 2 Mini (fast)",
+    "libstrix-inkling2-mini": "Inkling 2 Mini (libstrix)",
+    "qwen27b-q8": "Qwen3.8 27B (Q8)",
+    "qwen27b-q6k": "Qwen3.8 27B (Q6_K)",
+    "qwen27b-q4k": "Qwen3.8 27B (Q4_K)",
+    "qwen27b-bf16": "Qwen3.8 27B (bf16)",
+    "gemma4-heretic": "Gemma 4 26B A4B",
+    "gemma4-heretic-q6k": "Gemma 4 26B A4B (Q6_K)",
+    "gemma4-heretic-q8": "Gemma 4 26B A4B (Q8)",
+    "mellum": "Mellum 2.1 12B",
+    "deepseek41-flash": "DeepSeek V4.1 Flash",
+    "strixfold-deepseek-v4.1-flash": "DeepSeek V4.1 Flash (StrixFold)",
+  };
+  function modelEntries() {
+    const seen = new Map();
+    for (const host of state.data?.hosts || []) {
+      for (const model of host.models || []) {
+        const id = model.preset;
+        if (!id) continue;
+        const entry = seen.get(id) || { id, model, running: false, host: null };
+        if (model.state === "running") { entry.running = true; entry.host = host.host; entry.model = model; }
+        seen.set(id, entry);
+      }
+    }
+    return [...seen.values()].sort((a, b) => (Number(b.running) - Number(a.running)) || a.id.localeCompare(b.id));
+  }
+  function modelLabel(entry) {
+    const name = MODEL_NAMES[entry.id] || entry.id;
+    const quant = entry.model?.quant?.label;
+    const state = entry.running ? `running · ${entry.host}` : "loadable";
+    return `${name}${quant ? ` · ${quant}` : ""} · ${state}`;
+  }
+  function buildModels() {
+    const entries = modelEntries();
+    const signature = entries.map(e => `${e.id}:${e.running ? e.host : ""}`).join("|");
+    if (modelSelect.dataset.signature !== signature) {
+      modelSelect.dataset.signature = signature;
+      const previous = selectedModel;
+      modelSelect.replaceChildren(...entries.map(entry => {
+        const option = document.createElement("option");
+        option.value = entry.id;
+        option.textContent = modelLabel(entry);
+        return option;
+      }));
+      if (entries.some(e => e.id === previous)) modelSelect.value = previous;
+    }
+    return entries;
+  }
+
   function agentId() {
     return AGENTS[agentSelect.value] ? agentSelect.value : "local";
   }
   function agentLabel() {
     const id = agentId();
-    if (id === "local") return targetModel ? `${targetModel} · ${targetHost}` : `${targetHost} · no model loaded`;
+    if (id === "local") return selectedModel ? `${selectedModel} · lab router` : "no model selected";
     return id === "minimax" ? `${AGENTS[id].name} · this Mac` : `${AGENTS[id].name} · ${targetHost}`;
   }
 
@@ -310,7 +373,8 @@
     const id = agentId();
     runBtn.disabled = !available || !isPython();
     previewToggle.disabled = !previewable(currentFile);
-    sendBtn.disabled = !available || (id === "local" && !targetModel);
+    modelSelect.disabled = id !== "local";
+    sendBtn.disabled = !available || (id === "local" && !selectedModel);
     document.querySelector("#code-agent-model").textContent = agentLabel();
     if (!available) {
       note.textContent = "This dashboard is watch-only. Open the terminal-enabled dashboard to run code or send prompts.";
@@ -318,35 +382,44 @@
       sendBtn.title = "Watch-only dashboard";
       return;
     }
-    if (id === "local" && !targetModel) {
-      note.textContent = "No model is loaded on the target machine. Load one to send prompts; Python runs still work."
+    if (id === "local" && !selectedModel) {
+      note.textContent = "No model is selected. Choose one in the Model list; loadable models start on first use."
         + (isPython() ? "" : " Preview renders this file; Run is Python-only.");
       sendBtn.title = "No model is loaded on the target machine";
       return;
     }
-    note.textContent = AGENTS[id].hint + (isPython() ? "" : " Preview renders this file; Run is Python-only.");
+    const chosen = id === "local" ? modelEntries().find(entry => entry.id === selectedModel) : null;
+    note.textContent = AGENTS[id].hint
+      + (chosen && !chosen.running ? " This model is not loaded yet; the first reply waits for the load (1–4 minutes)." : "")
+      + (isPython() ? "" : " Preview renders this file; Run is Python-only.");
     runBtn.title = isPython() ? `Run ${currentFile} on ${targetHost}` : "Run supports Python files; use Preview for this file.";
     sendBtn.title = `Send this request with ${AGENTS[id].name}`;
   }
 
   function target() {
-    const hosts = (state.data?.hosts || []).filter(h => h.online && (h.models || []).some(m => m.state === "running"));
-    const signature = hosts.map(h => h.host + ":" + (h.models.find(m => m.state === "running")?.preset || "")).join("|");
+    const hosts = (state.data?.hosts || []).filter(h => h.online);
+    const signature = hosts.map(h => h.host).join("|");
     if (targetSelect.dataset.signature !== signature) {
       targetSelect.dataset.signature = signature;
       const previous = targetSelect.value || targetHost;
       targetSelect.replaceChildren(...hosts.map(h => {
-        const model = h.models.find(m => m.state === "running")?.preset || "no model";
         const option = document.createElement("option");
         option.value = h.host;
-        option.textContent = `${h.host} · ${model}`;
+        option.textContent = h.host;
         return option;
       }));
       if (hosts.some(h => h.host === previous)) targetSelect.value = previous;
     }
     const host = hosts.find(h => h.host === targetSelect.value) || hosts[0];
     targetHost = host?.host || "strix1";
-    targetModel = host?.models?.find(m => m.state === "running")?.preset || "";
+    const entries = buildModels();
+    if (entries.length && (!selectedModel || !entries.some(entry => entry.id === selectedModel))) {
+      selectedModel = host?.models?.find(m => m.state === "running")?.preset
+        || entries.find(entry => entry.running)?.id
+        || entries[0]?.id || "";
+    }
+    if (entries.length) modelSelect.value = selectedModel;
+    targetModel = selectedModel;
     document.querySelector("#code-output-host").textContent = targetHost;
     const shown = output.textContent.trim();
     if (/^ian@\S+ ~\/work \$$/.test(shown)) output.textContent = `ian@${targetHost} ~/work $`;
@@ -513,7 +586,7 @@
     const file = currentFile;
     try {
       await streamAgent({
-        host: targetHost, path: file, code: buffer.value, prompt, model: targetModel, agent: agentId(),
+        host: targetHost, path: file, code: buffer.value, prompt, model: selectedModel, agent: agentId(),
         mode: panel === "agent" ? "agent" : "chat",
       }, event => {
         if (event.type === "status") {
@@ -630,6 +703,12 @@
   syncAppbarHeight();
 
   agentSelect.addEventListener("change", paintAvailability);
+  modelSelect.addEventListener("change", () => {
+    selectedModel = modelSelect.value;
+    try { localStorage.setItem("benchmaxxer.agent.model", selectedModel); } catch { /* storage may be unavailable */ }
+    targetModel = selectedModel;
+    paintAvailability();
+  });
   updatePlaceholder();
   renderFileList();
   window.addEventListener("DOMContentLoaded", autoPreview, { once: true });

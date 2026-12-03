@@ -115,7 +115,8 @@ class CodePageTests(unittest.TestCase):
         html = (ROOT / "index.html").read_text()
         for token in ('id="cmode-write"', 'id="cmode-terminal"', 'id="code-buffer"', 'id="code-send"', 'id="code-run"',
                       'id="code-agent-select"', 'value="claude"', 'value="grok"', 'value="deepseek"', 'value="minimax"',
-                      'id="code-filename"', 'id="code-file-menu"', 'id="code-preview-toggle"', 'id="code-preview"'):
+                      'id="code-filename"', 'id="code-file-menu"', 'id="code-preview-toggle"', 'id="code-preview"',
+                      'id="code-model-select"'):
             self.assertIn(token, html)
 
 

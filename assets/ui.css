@@ -5342,3 +5342,5 @@ body[data-focus-view="regular"] .code-output { flex: 0 0 clamp(9rem, 24vh, 15rem
   cursor: pointer;
 }
 .code-save:hover { background: color-mix(in srgb, var(--teal) 10%, transparent); }
+.code-side-head .code-agent-pick { width: 100%; }
+.code-side-head .code-agent-pick select { flex: 1; min-width: 0; max-width: 100%; }

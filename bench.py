@@ -692,10 +692,12 @@ def code_agent_local(name, code, prompt, mode):
         ROUTER_CHAT, data=body,
         headers={"Content-Type": "application/json", "Authorization": "Bearer lab"})
     try:
-        with urllib.request.urlopen(request, timeout=90) as response:
+        with urllib.request.urlopen(request, timeout=300) as response:
             data = json.loads(response.read())
     except OSError as error:
-        raise ValueError(f"The lab router at 127.0.0.1:18150 did not answer: {error}") from error
+        raise ValueError(
+            "The local model did not answer within five minutes; it may be loading or busy. "
+            "Choose another model in the Model list.") from error
     reply = data["choices"][0]["message"]["content"].strip()
     updated, lang, truncated = extract_code(reply) if mode == "agent" else (None, "", False)
     return {"ok": True, "reply": reply, "code": updated, "lang": lang, "truncated": truncated, "model": model,
@@ -850,7 +852,13 @@ def stream_local_agent(name, code, request, mode, emit):
         ROUTER_CHAT, data=body,
         headers={"Content-Type": "application/json", "Authorization": "Bearer lab"})
     reply = ""
-    with urllib.request.urlopen(call, timeout=120) as response:
+    try:
+        response = urllib.request.urlopen(call, timeout=300)
+    except OSError as error:
+        raise ValueError(
+            "The local model did not answer within five minutes; it may be loading or busy. "
+            "Choose another model in the Model list.") from error
+    with response:
         for raw in response:
             line = raw.decode("utf-8", "replace").strip()
             if not line.startswith("data:"):

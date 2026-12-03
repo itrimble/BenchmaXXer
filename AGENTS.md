@@ -205,7 +205,9 @@ update the comment's date.
   `POST /code/run` writes the editor buffer to a temp folder on the named host and runs it with `python3` (20 s
   timeout), and `POST /code/agent` sends the file and request to the selected agent: the local lab router at
   `127.0.0.1:18150`, a host CLI (Claude, Grok, or DeepSeek `dsh headless`) in a temporary workspace, or MiniMax
-  through `mmx` on this Mac. Cloud agents send the file off-box; DeepSeek needs `DEEPSEEK_API_KEY` on the host.
+  through `mmx` on this Mac. The Local model list covers every catalog preset; the router loads an idle model on
+  first use, so the local request timeout is five minutes. Cloud agents send the file off-box; DeepSeek needs
+  `DEEPSEEK_API_KEY` on the host.
   `POST /code/agent/stream` is the NDJSON version the page uses: it streams deltas for the local and MiniMax
   agents, and a status then the result for the host CLIs. The Write Code preview is client-side and sandboxed; it
   supports HTML, SVG, Markdown, CSS, JavaScript, JSON and text. Run remains Python-only. All of these are refused
