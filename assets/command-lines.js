@@ -17,6 +17,7 @@
   let nextId = 0;
   let active = null;
   let focusedPane = 0;
+  const activeByPane = new Map();
   let split = false;
   let available = false;
   let openCodeAvailable = false;
@@ -41,6 +42,15 @@
   function setFocus(index) {
     focusedPane = index;
     paneEls.forEach((el, i) => el.classList.toggle("focused", i === index && split));
+    updateStatus();
+  }
+
+  function sessionsInPane(index) {
+    return [...sessions.values()].filter(s => s.pane === index);
+  }
+
+  function activeForPane(index) {
+    return activeByPane.get(index) || null;
   }
 
   function bytes(b64) {
@@ -48,30 +58,36 @@
   }
 
   function updateStatus() {
-    clearBtn.disabled = !active || !available;
-    if (!active) {
+    const current = activeForPane(focusedPane) || active;
+    clearBtn.disabled = !current || !available;
+    if (!current) {
       statusEl.textContent = "No session open";
       return;
     }
-    const host = (state.data?.hosts || []).find(h => h.host === active.host);
+    const host = (state.data?.hosts || []).find(h => h.host === current.host);
     const model = host?.models?.find(m => m.state === "running");
     statusEl.textContent = model
       ? `Session open · ${model.preset} · http://127.0.0.1:${model.port}/v1`
-      : `Session open · ${active.host} · no model loaded`;
+      : `Session open · ${current.host} · no model loaded`;
   }
 
   function select(session) {
     if (!session) return;
     active = session;
+    activeByPane.set(session.pane, session);
     for (const s of sessions.values()) {
-      s.screen.hidden = s.id !== session.id;
-      s.tab.classList.toggle("active", s.id === session.id);
-      s.tab.setAttribute("aria-selected", String(s.id === session.id));
+      const chosen = activeByPane.get(s.pane);
+      const visible = Boolean(chosen) && s.id === chosen.id;
+      s.screen.hidden = !visible;
+      s.tab.classList.toggle("active", visible);
+      s.tab.setAttribute("aria-selected", String(visible));
     }
     if (session.pane === 1 && !split) setSplit(true);
     setFocus(session.pane);
-    updateStatus();
-    requestAnimationFrame(() => { session.fit.fit(); session.term.focus(); });
+    requestAnimationFrame(() => {
+      for (const s of sessions.values()) if (!s.screen.hidden) s.fit.fit();
+      session.term.focus();
+    });
   }
 
   function send(session, action, data) {
@@ -117,16 +133,28 @@
     session.tab.remove();
     sessions.delete(session.id);
     updatePanes();
-    if (active === session) {
-      const next = [...sessions.values()].filter(s => s.pane === session.pane).pop() || [...sessions.values()].pop();
-      active = next || null;
-      if (next) select(next); else updateStatus();
+    if (activeForPane(session.pane) === session) {
+      const next = sessionsInPane(session.pane).pop() || null;
+      if (next) {
+        activeByPane.set(session.pane, next);
+        select(next);
+      } else {
+        activeByPane.delete(session.pane);
+      }
     }
+    if (active === session) active = activeForPane(focusedPane) || null;
+    updateStatus();
   }
 
-  async function openSession(host, program) {
+  async function openSession(host, program, forcePane = null) {
     if (!available) return;
-    const pane = split && focusedPane === 1 ? 1 : 0;
+    let pane = 0;
+    if (forcePane !== null) {
+      pane = forcePane;
+    } else if (split) {
+      const empty = [0, 1].find(index => sessionsInPane(index).length === 0);
+      pane = empty !== undefined ? empty : focusedPane;
+    }
     const screen = node("div", { className: "cl-screen", role: "tabpanel" });
     paneEls[pane].append(screen);
     const term = new Terminal({
@@ -184,19 +212,42 @@
         if (session.pane !== 1) continue;
         session.pane = 0;
         paneEls[0].append(session.screen);
+        activeByPane.delete(1);
       }
       focusedPane = 0;
-      if (active) select(active);
+      const current = activeForPane(0) || sessionsInPane(0).pop() || null;
+      if (current) select(current);
     }
     panesEl.classList.toggle("single", !split);
-    if (split) setFocus(focusedPane);
     updatePanes();
+    if (split) {
+      setFocus(focusedPane);
+      if (sessionsInPane(1).length === 0) {
+        const leftActive = activeForPane(0);
+        const candidate = sessionsInPane(0)
+          .filter(session => session !== leftActive && (!leftActive || session.host !== leftActive.host))
+          .sort((a, b) => b.id - a.id)[0];
+        if (candidate) {
+          candidate.pane = 1;
+          paneEls[1].append(candidate.screen);
+          activeByPane.set(1, candidate);
+          select(candidate);
+        } else {
+          const names = (state.data?.hosts || []).map(h => h.host);
+          const other = names.find(name => name !== (leftActive?.host || targetHost));
+          if (other) openSession(other, "shell", 1);
+        }
+      } else {
+        const right = activeForPane(1) || sessionsInPane(1).pop();
+        if (right) select(right);
+      }
+    }
     requestAnimationFrame(() => {
       for (const s of sessions.values()) if (!s.screen.hidden) s.fit.fit();
     });
   }
   splitBtn.addEventListener("click", () => setSplit(!split));
-  clearBtn.addEventListener("click", () => active?.term.clear());
+  clearBtn.addEventListener("click", () => (activeForPane(focusedPane) || active)?.term.clear());
 
   function buildAdds() {
     if (!available) {
