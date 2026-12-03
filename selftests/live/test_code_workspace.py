@@ -39,15 +39,23 @@ class CodeFileTests(unittest.TestCase):
 class AgentPayloadTests(unittest.TestCase):
     def test_rejects_an_empty_prompt(self):
         with self.assertRaises(ValueError):
-            bench.code_agent({"path": "tokrate.py", "code": "print(1)\n", "prompt": " ", "model": "glm-flash-fast"})
+            bench.code_agent([], {"path": "tokrate.py", "code": "print(1)\n", "prompt": " ", "model": "glm-flash-fast"})
 
     def test_rejects_a_model_path(self):
         with self.assertRaises(ValueError):
-            bench.code_agent({"path": "tokrate.py", "code": "print(1)\n", "prompt": "change it", "model": "../glm"})
+            bench.code_agent([], {"path": "tokrate.py", "code": "print(1)\n", "prompt": "change it", "model": "../glm"})
 
     def test_rejects_a_long_prompt(self):
         with self.assertRaises(ValueError):
-            bench.code_agent({"path": "tokrate.py", "code": "print(1)\n", "prompt": "x" * 4001, "model": "glm-flash-fast"})
+            bench.code_agent([], {"path": "tokrate.py", "code": "print(1)\n", "prompt": "x" * 4001, "model": "glm-flash-fast"})
+
+    def test_rejects_an_unknown_agent(self):
+        with self.assertRaises(ValueError):
+            bench.code_agent([], {"path": "tokrate.py", "code": "print(1)\n", "prompt": "change it",
+                              "model": "glm-flash-fast", "agent": "wat"})
+
+    def test_agent_options(self):
+        self.assertEqual(bench.CODE_AGENTS, ("local", "claude", "grok", "deepseek", "minimax"))
 
 
 class CodePageTests(unittest.TestCase):
@@ -59,7 +67,8 @@ class CodePageTests(unittest.TestCase):
 
     def test_page_has_both_code_views(self):
         html = (ROOT / "index.html").read_text()
-        for token in ('id="cmode-write"', 'id="cmode-terminal"', 'id="code-buffer"', 'id="code-send"', 'id="code-run"'):
+        for token in ('id="cmode-write"', 'id="cmode-terminal"', 'id="code-buffer"', 'id="code-send"', 'id="code-run"',
+                      'id="code-agent-select"', 'value="claude"', 'value="grok"', 'value="deepseek"', 'value="minimax"'):
             self.assertIn(token, html)
 
 

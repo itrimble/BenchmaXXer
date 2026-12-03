@@ -5195,3 +5195,22 @@ body[data-focus-view="regular"] .contextbar { display: none; }
 .bd-num { margin-right: .55rem; }
 .bd-table tr.focus td { background: #1b160a; color: #f4e6c6; }
 .bd-table-wrap { overflow-x: auto; }
+.code-agent-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--dim);
+  font-size: .68rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.code-agent-pick select {
+  padding: .18rem .4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: .3rem;
+  background: #0b131a;
+  color: var(--text);
+  font: 600 .72rem/1.2 ui-monospace, Menlo, monospace;
+  text-transform: none;
+  letter-spacing: 0;
+}

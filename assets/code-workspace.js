@@ -39,6 +39,7 @@
   const modeWrite = document.querySelector("#cmode-write");
   const modeTerminal = document.querySelector("#cmode-terminal");
   const targetSelect = document.querySelector("#code-target-select");
+  const agentSelect = document.querySelector("#code-agent-select");
   if (!buffer) return;
 
   let targetHost = "strix1";
@@ -118,21 +119,42 @@
     });
   });
 
+  const AGENTS = {
+    local: { name: "Local", hint: "Agent edits apply to the editor; Run executes the file with python3 on the target machine." },
+    claude: { name: "Claude Code", hint: "Claude Code edits the file in a temporary workspace on the target host; edits return to this editor." },
+    grok: { name: "Grok", hint: "Grok edits the file in a temporary workspace on the target host; edits return to this editor." },
+    deepseek: { name: "DeepSeek", hint: "DeepSeek Harness edits the file on the target host. It needs DEEPSEEK_API_KEY on that host." },
+    minimax: { name: "MiniMax", hint: "MiniMax rewrites the file from this Mac; Run executes it on the target machine." },
+  };
+
+  function agentId() {
+    return AGENTS[agentSelect.value] ? agentSelect.value : "local";
+  }
+  function agentLabel() {
+    const id = agentId();
+    if (id === "local") return targetModel ? `${targetModel} · ${targetHost}` : `${targetHost} · no model loaded`;
+    return id === "minimax" ? `${AGENTS[id].name} · this Mac` : `${AGENTS[id].name} · ${targetHost}`;
+  }
+
   function paintAvailability() {
+    const id = agentId();
     runBtn.disabled = !available;
-    sendBtn.disabled = !available || !targetModel;
+    sendBtn.disabled = !available || (id === "local" && !targetModel);
+    document.querySelector("#code-agent-model").textContent = agentLabel();
     if (!available) {
       note.textContent = "This dashboard is watch-only. Open the terminal-enabled dashboard to run code or send prompts.";
       runBtn.title = "Watch-only dashboard";
       sendBtn.title = "Watch-only dashboard";
-    } else if (!targetModel) {
+      return;
+    }
+    if (id === "local" && !targetModel) {
       note.textContent = "No model is loaded on the target machine. Load one to send prompts; Python runs still work.";
       sendBtn.title = "No model is loaded on the target machine";
-    } else {
-      note.textContent = "Agent edits apply to the editor; Run executes the file with python3 on the target machine.";
-      runBtn.title = `Run ${FILE} on ${targetHost}`;
-      sendBtn.title = `Send this request to ${targetModel} on ${targetHost}`;
+      return;
     }
+    note.textContent = AGENTS[id].hint;
+    runBtn.title = `Run ${FILE} on ${targetHost}`;
+    sendBtn.title = `Send this request with ${AGENTS[id].name}`;
   }
 
   function target() {
@@ -156,8 +178,6 @@
     document.querySelector("#code-output-host").textContent = targetHost;
     const shown = output.textContent.trim();
     if (/^ian@\S+ ~\/work \$$/.test(shown)) output.textContent = `ian@${targetHost} ~/work $`;
-    document.querySelector("#code-agent-model").textContent =
-      targetModel ? `${targetModel} · ${targetHost}` : `${targetHost} · no model loaded`;
     paintAvailability();
   }
   targetSelect.addEventListener("change", target);
@@ -192,12 +212,13 @@
     if (sendBtn.disabled || !prompt) return;
     sendBtn.disabled = true;
     sendBtn.textContent = "Working…";
-    const who = `${panel === "agent" ? "Agent" : panel === "chat" ? "Chat" : "Compare"} · ${targetModel}`;
+    const who = `${panel === "agent" ? "Agent" : panel === "chat" ? "Chat" : "Compare"} · ${agentId() === "local" ? targetModel : AGENTS[agentId()].name}`;
     showMessage("You", prompt);
     const pending = showMessage(who, "Thinking…", "pending");
     try {
       const result = await post("/code/agent", {
-        host: targetHost, path: FILE, code: buffer.value, prompt, model: targetModel, mode: panel === "agent" ? "agent" : "chat",
+        host: targetHost, path: FILE, code: buffer.value, prompt, model: targetModel, agent: agentId(),
+        mode: panel === "agent" ? "agent" : "chat",
       });
       pending.remove();
       showMessage(who, result.reply);
@@ -221,6 +242,7 @@
     output.textContent = `ian@${targetHost} ~/work $`;
   });
 
+  agentSelect.addEventListener("change", paintAvailability);
   target();
   checkAvailability();
   setInterval(target, 3000);

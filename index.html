@@ -275,6 +275,15 @@
               <button type="button" role="tab" class="code-seg-btn" data-cpanel="chat" aria-selected="false">Chat</button>
               <button type="button" role="tab" class="code-seg-btn" data-cpanel="compare" aria-selected="false">Compare</button>
             </div>
+            <label class="code-agent-pick" for="code-agent-select">Agent
+              <select id="code-agent-select">
+                <option value="local">Local · target model</option>
+                <option value="claude">Claude</option>
+                <option value="grok">Grok</option>
+                <option value="deepseek">DeepSeek</option>
+                <option value="minimax">MiniMax</option>
+              </select>
+            </label>
             <p class="code-modehint" id="code-modehint">The agent rewrites the file here; Run executes it on the target machine. You read the log.</p>
           </div>
           <div class="code-log" id="code-log">

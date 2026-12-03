@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import re
 import secrets
+import shutil
 import subprocess
 import sys
 import threading
@@ -635,18 +636,21 @@ def code_run(hosts, payload):
     }
 
 
-def code_agent(payload):
-    """Ask the local lab router to edit or explain the editor buffer. No tools, no host changes."""
-    name, code = code_file(payload)
-    prompt = payload.get("prompt")
-    if not isinstance(prompt, str) or not prompt.strip():
-        raise ValueError("Write a request for the agent first.")
-    if len(prompt) > 4000:
-        raise ValueError("The request is longer than 4000 characters.")
-    model = payload.get("model")
+CODE_AGENTS = ("local", "claude", "grok", "deepseek", "minimax")
+
+
+def code_prompt(name, code, request, mode):
+    if mode == "chat":
+        return (f"Answer this question about the Python file {name}. Do not edit any files.\n\n"
+                f"File:\n```python\n{code}\n```\n\nQuestion: {request}")
+    return (f"You are in a temporary workspace. The file {name} contains:\n\n```python\n{code}\n```\n\n"
+            f"Request: {request}\n\nEdit {name} in place. Reply with one short sentence describing the change.")
+
+
+def code_agent_local(name, code, prompt, mode):
+    model = prompt.get("model")
     if not isinstance(model, str) or not CODE_MODEL.fullmatch(model):
         raise ValueError("Invalid model id.")
-    mode = payload.get("mode") if payload.get("mode") in ("agent", "chat") else "agent"
     system = (
         "You are a coding agent working in a small Python workspace. Return the complete updated "
         "file in one fenced code block tagged python, then one short sentence describing the change. "
@@ -655,7 +659,7 @@ def code_agent(payload):
         "Answer the question about the attached Python file. Do not rewrite the whole file unless "
         "the request asks for it. Do not use tools."
     )
-    user = f"File: {name}\n\n```python\n{code}\n```\n\nRequest: {prompt.strip()}"
+    user = f"File: {name}\n\n```python\n{code}\n```\n\nRequest: {prompt.get('prompt').strip()}"
     body = json.dumps({
         "model": model,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -676,8 +680,109 @@ def code_agent(payload):
         blocks = re.findall(r"```(?:python)?\s*\n(.*?)```", reply, re.S)
         if blocks and len(blocks[0].encode()) <= 65536:
             updated = blocks[0].rstrip() + "\n"
-    return {"reply": reply, "code": updated, "model": model, "mode": mode}
+    return {"ok": True, "reply": reply, "code": updated, "model": model, "mode": mode, "agent": "local"}
 
+
+def code_agent_cli(hosts, name, code, request, mode, agent):
+    host = fleet.check_name(request.get("host"), "host")
+    if host not in hosts:
+        raise ValueError("Unknown host.")
+    commands = {
+        "claude": "timeout 110s claude -p \"$(cat prompt.txt)\" --output-format text --allowedTools \"Read,Edit,Write\"",
+        "grok": "timeout 110s grok --output-format plain --always-approve \"$(cat prompt.txt)\"",
+        "deepseek": "timeout 110s dsh headless \"$(cat prompt.txt)\"",
+    }
+    command = commands.get(agent)
+    if not command:
+        raise ValueError("Unknown agent.")
+    prompt = code_prompt(name, code, request.get("prompt").strip(), mode)
+    token = secrets.token_hex(6)
+    remote = f"~/bench-data/code-space/agent-{token}"
+    payload = json.dumps({"name": name, "code": code, "prompt": prompt}).encode()
+    setup = (
+        "mkdir -p ~/bench-data/code-space && "
+        f"d={remote} && mkdir -p \"$d\" && cd \"$d\" && "
+        f"python3 -c 'import json,sys,pathlib; d=json.load(sys.stdin); "
+        f"pathlib.Path(d[\"name\"]).write_text(d[\"code\"]); "
+        f"pathlib.Path(\"prompt.txt\").write_text(d[\"prompt\"])'"
+    )
+    fleet.ssh_run(host, setup, stdin=payload.decode(), timeout=30)
+    run = (
+        f"cd {remote} && {command}; rc=$?; "
+        'echo "___BMX_RC___$rc"; echo "___BMX_CODE___"; cat ' + name + '; cd ~; rm -rf ' + remote
+    )
+    started = time.monotonic()
+    result = fleet.ssh_run(host, run, timeout=130)
+    stdout = result.stdout or ""
+    stderr = result.stderr or ""
+    marker = stdout.find("___BMX_RC___")
+    head, body = stdout[:marker] if marker >= 0 else stdout, stdout[marker:] if marker >= 0 else ""
+    match = re.search(r"___BMX_RC___(\d+)", body)
+    rc = int(match.group(1)) if match else (result.returncode or 1)
+    updated = body.split("___BMX_CODE___", 1)[1].strip("\n") if "___BMX_CODE___" in body else code
+    reply = (head + ("\n" + stderr if stderr else "")).strip()[-8000:]
+    ok = rc == 0 and "MISSING_CREDENTIAL" not in reply and "command not found" not in reply
+    return {
+        "ok": ok, "exit": rc, "reply": reply, "code": updated if ok and updated != code else None,
+        "model": agent, "mode": mode, "agent": agent, "host": host,
+        "elapsed_ms": int((time.monotonic() - started) * 1000),
+    }
+
+
+def code_agent_minimax(name, code, request, mode):
+    mmx = Path.home() / ".npm-global" / "lib" / "node_modules" / "mmx-cli" / "dist" / "mmx.mjs"
+    if not mmx.exists():
+        raise ValueError("The MiniMax CLI (mmx) is not installed on this machine.")
+    node = shutil.which("node") or "/opt/homebrew/bin/node"
+    ask = request.get("prompt").strip()
+    if mode == "chat":
+        prompt = (f"Answer this question about the Python file {name}. Do not edit or rewrite the file.\n\n"
+                  f"File:\n```python\n{code}\n```\n\nQuestion: {ask}")
+    else:
+        prompt = (f"Rewrite the Python file {name} as requested. Return the complete updated file in one "
+                  f"fenced code block tagged python, then one short sentence. Do not invent other files.\n\n"
+                  f"Current file:\n```python\n{code}\n```\n\nRequest: {ask}")
+    started = time.monotonic()
+    try:
+        result = subprocess.run(
+            [node, str(mmx), "text", "chat", "--message", prompt, "--output", "json", "--max-tokens", "4096"],
+            capture_output=True, text=True, timeout=120)
+    except subprocess.TimeoutExpired as error:
+        raise ValueError("MiniMax did not answer within 120 seconds.") from error
+    if result.returncode:
+        detail = (result.stderr or result.stdout).strip()[-800:] or f"mmx exited {result.returncode}"
+        raise ValueError(f"MiniMax: {detail}")
+    try:
+        data = json.loads(result.stdout)
+        reply = "".join(part.get("text", "") for part in data.get("content", []) if part.get("type") == "text").strip()
+    except (ValueError, AttributeError, TypeError) as error:
+        raise ValueError("MiniMax returned an unreadable reply.") from error
+    updated = None
+    if mode == "agent":
+        blocks = re.findall(r"```(?:python)?\s*\n(.*?)```", reply, re.S)
+        if blocks and len(blocks[0].encode()) <= 65536:
+            updated = blocks[0].rstrip() + "\n"
+    return {"ok": True, "reply": reply, "code": updated, "model": "MiniMax-M3.1-Flash", "mode": mode,
+            "agent": "minimax", "elapsed_ms": int((time.monotonic() - started) * 1000)}
+
+
+def code_agent(hosts, payload):
+    """Run the selected agent: the local lab router, a host CLI, or MiniMax on this machine."""
+    name, code = code_file(payload)
+    request = payload.get("prompt")
+    if not isinstance(request, str) or not request.strip():
+        raise ValueError("Write a request for the agent first.")
+    if len(request) > 4000:
+        raise ValueError("The request is longer than 4000 characters.")
+    agent = payload.get("agent", "local")
+    if agent not in CODE_AGENTS:
+        raise ValueError("Unknown agent.")
+    mode = payload.get("mode") if payload.get("mode") in ("agent", "chat") else "agent"
+    if agent == "local":
+        return code_agent_local(name, code, payload, mode)
+    if agent == "minimax":
+        return code_agent_minimax(name, code, payload, mode)
+    return code_agent_cli(hosts, name, code, payload, mode, agent)
 
 def web(hosts, port, recorder_on=True, watch_only=False, autoplay_on=True):
     jobs, lock = {}, threading.Lock()
@@ -1061,7 +1166,7 @@ def web(hosts, port, recorder_on=True, watch_only=False, autoplay_on=True):
                 if self.path == "/code/agent":
                     if origin != f"http://{self.headers.get('Host')}":
                         return self.send_json(403, {"error": "Code actions require a same-origin browser request."})
-                    return self.send_json(200, code_agent(payload))
+                    return self.send_json(200, code_agent(hosts, payload))
                 if self.path.startswith("/terminal/"):
                     if origin != f"http://{self.headers.get('Host')}":
                         return self.send_json(403, {"error": "Terminal requires a same-origin browser request."})
