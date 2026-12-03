@@ -306,11 +306,13 @@
                 <div class="cl-menu code-file-menu" id="code-file-menu"></div>
               </details>
               <span class="code-target">runs on <select id="code-target-select" aria-label="Target machine"></select></span>
-              <button type="button" id="code-run" class="code-primary" disabled title="Code execution is not wired in this checkout yet">Run</button>
+              <button type="button" id="code-preview-toggle" class="mini ghost" aria-pressed="false" title="Preview the current file">Preview</button>
+              <button type="button" id="code-run" class="code-primary" disabled title="Run this file on the target machine">Run</button>
             </div>
             <div class="code-editor-body">
               <pre class="code-gutter" id="code-gutter" aria-hidden="true">1</pre>
               <textarea id="code-buffer" spellcheck="false" wrap="off" aria-label="Code editor" placeholder="# Ask the agent to build something, or start typing."></textarea>
+              <div id="code-preview" class="code-preview" hidden></div>
             </div>
           </div>
           <div class="code-output">

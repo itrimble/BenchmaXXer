@@ -25,7 +25,20 @@ class CodeFileTests(unittest.TestCase):
 
     def test_rejects_another_extension(self):
         with self.assertRaises(ValueError):
-            bench.code_file({"path": "run.sh", "code": "echo 1\n"})
+            bench.code_file({"path": "notes.rst", "code": "hello\n"})
+
+    def test_agent_accepts_vibe_coder_types(self):
+        for name in ("index.html", "style.css", "app.js", "App.tsx", "data.json", "README.md", "icon.svg"):
+            self.assertEqual(bench.code_file({"path": name, "code": ""}, allow_empty=True)[0], name)
+
+    def test_run_stays_python(self):
+        with self.assertRaises(ValueError):
+            bench.code_file({"path": "index.html", "code": "<h1>hi</h1>"})
+
+    def test_language_mapping(self):
+        self.assertEqual(bench.code_language("index.html")[0], "html")
+        self.assertEqual(bench.code_language("app.js")[0], "javascript")
+        self.assertEqual(bench.code_language("main.py")[0], "python")
 
     def test_rejects_an_empty_editor(self):
         with self.assertRaises(ValueError):
@@ -68,10 +81,14 @@ class CodePageTests(unittest.TestCase):
     def test_worker_precaches_the_script(self):
         self.assertIn('"/assets/code-workspace.js"', (ROOT / "assets" / "sw.js").read_text())
 
+    def test_stream_route_exists(self):
+        self.assertIn('/code/agent/stream', (ROOT / "bench.py").read_text())
+
     def test_page_has_both_code_views(self):
         html = (ROOT / "index.html").read_text()
         for token in ('id="cmode-write"', 'id="cmode-terminal"', 'id="code-buffer"', 'id="code-send"', 'id="code-run"',
-                      'id="code-agent-select"', 'value="claude"', 'value="grok"', 'value="deepseek"', 'value="minimax"'):
+                      'id="code-agent-select"', 'value="claude"', 'value="grok"', 'value="deepseek"', 'value="minimax"',
+                      'id="code-filename"', 'id="code-file-menu"', 'id="code-preview-toggle"', 'id="code-preview"'):
             self.assertIn(token, html)
 
 

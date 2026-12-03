@@ -591,8 +591,26 @@ def capture_stream(hosts, benchmark_id, key):
 
 
 ROUTER_CHAT = "http://127.0.0.1:18150/v1/chat/completions"
-CODE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\.py$")
+CODE_NAME = re.compile(
+    r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\."
+    r"(?:py|html?|css|m?js|cjs|jsx|tsx?|json|md|markdown|svg|txt|ya?ml|toml|sh|bash|"
+    r"c|h|cpp|hpp|cc|cs|go|rs|gd|java|kt|swift|sql|xml|ini|cfg)$", re.I)
 CODE_MODEL = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$")
+CODE_LANG = {
+    ".py": "python", ".html": "html", ".htm": "html", ".css": "css",
+    ".js": "javascript", ".mjs": "javascript", ".cjs": "javascript", ".jsx": "jsx",
+    ".ts": "typescript", ".tsx": "tsx", ".json": "json", ".md": "markdown", ".markdown": "markdown",
+    ".svg": "svg", ".txt": "text", ".yml": "yaml", ".yaml": "yaml", ".toml": "toml",
+    ".sh": "bash", ".bash": "bash", ".c": "c", ".h": "c", ".cpp": "cpp", ".hpp": "cpp",
+    ".cc": "cpp", ".cs": "csharp", ".go": "go", ".rs": "rust", ".gd": "gdscript",
+    ".java": "java", ".kt": "kotlin", ".swift": "swift", ".sql": "sql", ".xml": "xml",
+    ".ini": "ini", ".cfg": "ini",
+}
+
+
+def code_language(name):
+    suffix = Path(name).suffix.lower()
+    return CODE_LANG.get(suffix, "text"), suffix
 
 
 def code_file(payload, allow_empty=False):
@@ -603,6 +621,8 @@ def code_file(payload, allow_empty=False):
     code = payload.get("code")
     if not isinstance(code, str) or (not allow_empty and not code.strip()):
         raise ValueError("The editor is empty.")
+    if not allow_empty and Path(name).suffix.lower() != ".py":
+        raise ValueError("Run supports Python files; use Preview for other types.")
     if len(code.encode()) > 65536:
         raise ValueError("Code is longer than 64 KiB.")
     return name, code
@@ -640,26 +660,28 @@ CODE_AGENTS = ("local", "claude", "grok", "deepseek", "minimax")
 
 
 def code_prompt(name, code, request, mode):
+    lang, _ = code_language(name)
     if mode == "chat":
-        return (f"Answer this question about the Python file {name}. Do not edit any files.\n\n"
-                f"File:\n```python\n{code}\n```\n\nQuestion: {request}")
-    return (f"You are in a temporary workspace. The file {name} contains:\n\n```python\n{code}\n```\n\n"
+        return (f"Answer this question about the {lang} file {name}. Do not edit any files.\n\n"
+                f"File:\n```{lang}\n{code}\n```\n\nQuestion: {request}")
+    return (f"You are in a temporary workspace. The file {name} contains:\n\n```{lang}\n{code}\n```\n\n"
             f"Request: {request}\n\nEdit {name} in place. Reply with one short sentence describing the change.")
 
 
 def code_agent_local(name, code, prompt, mode):
+    lang, _ = code_language(name)
     model = prompt.get("model")
     if not isinstance(model, str) or not CODE_MODEL.fullmatch(model):
         raise ValueError("Invalid model id.")
     system = (
-        "You are a coding agent working in a small Python workspace. Return the complete updated "
-        "file in one fenced code block tagged python, then one short sentence describing the change. "
+        f"You are a coding agent working in a small {lang} workspace. Return the complete updated "
+        f"file in one fenced code block tagged {lang}, then one short sentence describing the change. "
         "Do not use tools and do not invent other files."
         if mode == "agent" else
-        "Answer the question about the attached Python file. Do not rewrite the whole file unless "
+        f"Answer the question about the attached {lang} file. Do not rewrite the whole file unless "
         "the request asks for it. Do not use tools."
     )
-    user = f"File: {name}\n\n```python\n{code}\n```\n\nRequest: {prompt.get('prompt').strip()}"
+    user = f"File: {name}\n\n```{lang}\n{code}\n```\n\nRequest: {prompt.get('prompt').strip()}"
     body = json.dumps({
         "model": model,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -677,7 +699,7 @@ def code_agent_local(name, code, prompt, mode):
     reply = data["choices"][0]["message"]["content"].strip()
     updated = None
     if mode == "agent":
-        blocks = re.findall(r"```(?:python)?\s*\n(.*?)```", reply, re.S)
+        blocks = re.findall(r"```(?:[A-Za-z0-9+#._-]+)?\s*\n(.*?)```", reply, re.S)
         if blocks and len(blocks[0].encode()) <= 65536:
             updated = blocks[0].rstrip() + "\n"
     return {"ok": True, "reply": reply, "code": updated, "model": model, "mode": mode, "agent": "local"}
@@ -735,13 +757,14 @@ def code_agent_minimax(name, code, request, mode):
         raise ValueError("The MiniMax CLI (mmx) is not installed on this machine.")
     node = shutil.which("node") or "/opt/homebrew/bin/node"
     ask = request.get("prompt").strip()
+    lang, _ = code_language(name)
     if mode == "chat":
-        prompt = (f"Answer this question about the Python file {name}. Do not edit or rewrite the file.\n\n"
-                  f"File:\n```python\n{code}\n```\n\nQuestion: {ask}")
+        prompt = (f"Answer this question about the {lang} file {name}. Do not edit or rewrite the file.\n\n"
+                  f"File:\n```{lang}\n{code}\n```\n\nQuestion: {ask}")
     else:
-        prompt = (f"Rewrite the Python file {name} as requested. Return the complete updated file in one "
-                  f"fenced code block tagged python, then one short sentence. Do not invent other files.\n\n"
-                  f"Current file:\n```python\n{code}\n```\n\nRequest: {ask}")
+        prompt = (f"Rewrite the {lang} file {name} as requested. Return the complete updated file in one "
+                  f"fenced code block tagged {lang}, then one short sentence. Do not invent other files.\n\n"
+                  f"Current file:\n```{lang}\n{code}\n```\n\nRequest: {ask}")
     started = time.monotonic()
     try:
         result = subprocess.run(
@@ -759,11 +782,117 @@ def code_agent_minimax(name, code, request, mode):
         raise ValueError("MiniMax returned an unreadable reply.") from error
     updated = None
     if mode == "agent":
-        blocks = re.findall(r"```(?:python)?\s*\n(.*?)```", reply, re.S)
+        blocks = re.findall(r"```(?:[A-Za-z0-9+#._-]+)?\s*\n(.*?)```", reply, re.S)
         if blocks and len(blocks[0].encode()) <= 65536:
             updated = blocks[0].rstrip() + "\n"
     return {"ok": True, "reply": reply, "code": updated, "model": "MiniMax-M3.1-Flash", "mode": mode,
             "agent": "minimax", "elapsed_ms": int((time.monotonic() - started) * 1000)}
+
+
+def extract_code(reply):
+    blocks = re.findall(r"```(?:[A-Za-z0-9+#._-]+)?\s*\n(.*?)```", reply, re.S)
+    if blocks and len(blocks[0].encode()) <= 65536:
+        return blocks[0].rstrip() + "\n"
+    return None
+
+
+def code_agent_request(payload):
+    name, code = code_file(payload, allow_empty=True)
+    request = payload.get("prompt")
+    if not isinstance(request, str) or not request.strip():
+        raise ValueError("Write a request for the agent first.")
+    if len(request) > 4000:
+        raise ValueError("The request is longer than 4000 characters.")
+    agent = payload.get("agent", "local")
+    if agent not in CODE_AGENTS:
+        raise ValueError("Unknown agent.")
+    mode = payload.get("mode") if payload.get("mode") in ("agent", "chat") else "agent"
+    return name, code, request.strip(), agent, mode
+
+
+def stream_local_agent(name, code, request, mode, emit):
+    lang, _ = code_language(name)
+    model = request.get("model")
+    if not isinstance(model, str) or not CODE_MODEL.fullmatch(model):
+        raise ValueError("Invalid model id.")
+    system = (
+        f"You are a coding agent working in a small {lang} workspace. Return the complete updated "
+        f"file in one fenced code block tagged {lang}, then one short sentence describing the change. "
+        "Do not use tools and do not invent other files."
+        if mode == "agent" else
+        f"Answer the question about the attached {lang} file. Do not rewrite the whole file unless "
+        "the request asks for it. Do not use tools."
+    )
+    user = f"File: {name}\n\n```{lang}\n{code}\n```\n\nRequest: {request.get('prompt').strip()}"
+    body = json.dumps({
+        "model": model,
+        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+        "max_tokens": 2048, "temperature": 0.2, "stream": True,
+    }).encode()
+    call = urllib.request.Request(
+        ROUTER_CHAT, data=body,
+        headers={"Content-Type": "application/json", "Authorization": "Bearer lab"})
+    reply = ""
+    with urllib.request.urlopen(call, timeout=120) as response:
+        for raw in response:
+            line = raw.decode("utf-8", "replace").strip()
+            if not line.startswith("data:"):
+                continue
+            data = line[5:].strip()
+            if data == "[DONE]":
+                break
+            try:
+                chunk = json.loads(data)
+            except ValueError:
+                continue
+            choice = (chunk.get("choices") or [{}])[0]
+            delta = choice.get("delta") or {}
+            text = delta.get("content") or choice.get("text") or ""
+            if text:
+                reply += text
+                emit({"type": "delta", "text": text})
+    if not reply.strip():
+        raise ValueError("The model returned an empty reply.")
+    updated = extract_code(reply) if mode == "agent" else None
+    emit({"type": "done", "reply": reply.strip(), "code": updated, "model": model, "mode": mode,
+          "agent": "local", "ok": True})
+
+
+def stream_minimax(name, code, request, mode, emit):
+    # mmx does not emit token deltas in a pipe; send the finished reply as one delta.
+    result = code_agent_minimax(name, code, request, mode)
+    emit({"type": "delta", "text": result["reply"]})
+    emit({"type": "done", **result})
+
+
+
+def stream_code_agent(handler, hosts, payload):
+    name, code, request, agent, mode = code_agent_request(payload)
+    handler.send_response(200)
+    handler.send_header("Content-Type", "application/x-ndjson")
+    handler.send_header("Cache-Control", "no-store")
+    handler.send_header("Connection", "close")
+    handler.end_headers()
+    handler.close_connection = True
+
+    def emit(event):
+        handler.wfile.write((json.dumps(event) + "\n").encode("utf-8"))
+        handler.wfile.flush()
+
+    try:
+        if agent == "local":
+            if not isinstance(payload, dict):
+                raise ValueError("Invalid request.")
+            stream_local_agent(name, code, payload, mode, emit)
+        elif agent == "minimax":
+            stream_minimax(name, code, payload, mode, emit)
+        else:
+            labels = {"claude": "Claude", "grok": "Grok", "deepseek": "DeepSeek"}
+            emit({"type": "status", "text": f"{labels.get(agent, agent)} is working in a temporary workspace…"})
+            result = code_agent_cli(hosts, name, code, payload, mode, agent)
+            emit({"type": "done", **result})
+    except Exception as error:  # noqa: BLE001 - reported to the browser as a stream event
+        emit({"type": "error", "message": str(error)})
 
 
 def code_agent(hosts, payload):
@@ -1167,6 +1296,13 @@ def web(hosts, port, recorder_on=True, watch_only=False, autoplay_on=True):
                     if origin != f"http://{self.headers.get('Host')}":
                         return self.send_json(403, {"error": "Code actions require a same-origin browser request."})
                     return self.send_json(200, code_agent(hosts, payload))
+                if self.path == "/code/agent/stream":
+                    if origin != f"http://{self.headers.get('Host')}":
+                        return self.send_json(403, {"error": "Code actions require a same-origin browser request."})
+                    try:
+                        return stream_code_agent(self, hosts, payload)
+                    except ValueError as error:
+                        return self.send_json(400, {"error": str(error)})
                 if self.path.startswith("/terminal/"):
                     if origin != f"http://{self.headers.get('Host')}":
                         return self.send_json(403, {"error": "Terminal requires a same-origin browser request."})

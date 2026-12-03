@@ -206,7 +206,10 @@ update the comment's date.
   timeout), and `POST /code/agent` sends the file and request to the selected agent: the local lab router at
   `127.0.0.1:18150`, a host CLI (Claude, Grok, or DeepSeek `dsh headless`) in a temporary workspace, or MiniMax
   through `mmx` on this Mac. Cloud agents send the file off-box; DeepSeek needs `DEEPSEEK_API_KEY` on the host.
-  Both routes are refused on a `--watch-only` server. Load, reload and unload change
+  `POST /code/agent/stream` is the NDJSON version the page uses: it streams deltas for the local and MiniMax
+  agents, and a status then the result for the host CLIs. The Write Code preview is client-side and sandboxed; it
+  supports HTML, SVG, Markdown, CSS, JavaScript, JSON and text. Run remains Python-only. All of these are refused
+  on a `--watch-only` server. Load, reload and unload change
   shared machines; ask first.
 - This directory is a local git checkout. `git status` is the source of truth for the branch and for uncommitted files. Keep a copy of anything you replace, and report every file you changed. Do not commit `artifacts/` or `receipts/`.
 

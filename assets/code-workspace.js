@@ -4,7 +4,7 @@
   const { state, request, post } = window.lab;
   const FILES_KEY = "benchmaxxer.files.v1";
   const CURRENT_KEY = "benchmaxxer.file.current";
-  const FILE_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\.py$/;
+  const FILE_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}\.(?:py|html?|css|m?js|cjs|jsx|tsx?|json|md|markdown|svg|txt|ya?ml|toml|sh|bash|c|h|cpp|hpp|cc|cs|go|rs|gd|java|kt|swift|sql|xml|ini|cfg)$/i;
   const buffer = document.querySelector("#code-buffer");
 
   const gutter = document.querySelector("#code-gutter");
@@ -24,6 +24,9 @@
   const modeTerminal = document.querySelector("#cmode-terminal");
   const targetSelect = document.querySelector("#code-target-select");
   const agentSelect = document.querySelector("#code-agent-select");
+  const previewToggle = document.querySelector("#code-preview-toggle");
+  const previewBox = document.querySelector("#code-preview");
+  const editorBody = buffer.closest(".code-editor-body");
   if (!buffer) return;
 
   let targetHost = "strix1";
@@ -93,6 +96,8 @@
     save();
     updatePlaceholder();
     renderFileList();
+    autoPreview();
+    paintAvailability();
     buffer.focus();
   }
 
@@ -119,10 +124,12 @@
     save();
     updatePlaceholder();
     renderFileList();
+    autoPreview();
+    paintAvailability();
     buffer.focus();
   }
   newFileBtn.addEventListener("click", newFile);
-  buffer.addEventListener("input", () => { paintGutter(); save(); });
+  buffer.addEventListener("input", () => { paintGutter(); save(); schedulePreview(); });
   buffer.addEventListener("scroll", () => { gutter.scrollTop = buffer.scrollTop; });
   buffer.addEventListener("keydown", event => {
     if (event.key !== "Tab") return;
@@ -199,9 +206,128 @@
     return id === "minimax" ? `${AGENTS[id].name} · this Mac` : `${AGENTS[id].name} · ${targetHost}`;
   }
 
+  function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  }
+
+  function inlineMd(text) {
+    return escapeHtml(text)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+  }
+
+  function markdownHtml(md) {
+    const lines = md.split("\n");
+    let html = "";
+    let inCode = false;
+    let code = [];
+    let list = null;
+    const closeList = () => { if (list) { html += `</${list}>`; list = null; } };
+    for (const line of lines) {
+      if (line.startsWith("```")) {
+        if (inCode) { html += `<pre><code>${escapeHtml(code.join("\n"))}</code></pre>`; code = []; inCode = false; }
+        else { closeList(); inCode = true; }
+        continue;
+      }
+      if (inCode) { code.push(line); continue; }
+      if (!line.trim()) { closeList(); continue; }
+      const heading = line.match(/^(#{1,6})\s+(.*)$/);
+      if (heading) { closeList(); html += `<h${heading[1].length}>${inlineMd(heading[2])}</h${heading[1].length}>`; continue; }
+      if (/^(---+|___+|\*\*\*+)$/.test(line.trim())) { closeList(); html += "<hr>"; continue; }
+      if (line.startsWith("> ")) { closeList(); html += `<blockquote>${inlineMd(line.slice(2))}</blockquote>`; continue; }
+      const item = line.match(/^\s*([-*]|\d+\.)\s+(.*)$/);
+      if (item) {
+        const kind = /\d/.test(item[1]) ? "ol" : "ul";
+        if (list !== kind) { closeList(); html += `<${kind}>`; list = kind; }
+        html += `<li>${inlineMd(item[2])}</li>`;
+        continue;
+      }
+      closeList();
+      html += `<p>${inlineMd(line)}</p>`;
+    }
+    if (inCode) html += `<pre><code>${escapeHtml(code.join("\n"))}</code></pre>`;
+    closeList();
+    return html;
+  }
+
+  const MARKDOWN_STYLE = "body{font:16px/1.6 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;color:#16222c;background:#fff;margin:0;padding:24px;}h1,h2,h3{line-height:1.25}pre{background:#f3f6f8;padding:12px;overflow:auto;border-radius:6px}code{background:#eef2f5;padding:1px 4px;border-radius:4px}blockquote{border-left:3px solid #36d6c3;margin:0;padding-left:12px;color:#4b5d6b}a{color:#0b7f72}";
+  const CSS_DEMO = '<header><h1>Preview</h1><p>Your CSS applied to a sample page.</p></header><main><section class="card"><h2>Card</h2><p>Body copy with <a href="#">a link</a>.</p><button class="btn">Button</button></section><ul><li>One</li><li>Two</li><li>Three</li></ul></main>';
+
+  function previewDocument(name, code) {
+    const lower = name.toLowerCase();
+    if (lower.endsWith(".html") || lower.endsWith(".htm")) return code;
+    if (lower.endsWith(".svg")) return `<!doctype html><html><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#111">${code}</body></html>`;
+    if (lower.endsWith(".md") || lower.endsWith(".markdown")) return `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${MARKDOWN_STYLE}</style></head><body>${markdownHtml(code)}</body></html>`;
+    if (lower.endsWith(".json")) {
+      let text = code;
+      try { text = JSON.stringify(JSON.parse(code), null, 2); } catch { /* show the raw text */ }
+      return `<!doctype html><html><head><style>body{margin:0;background:#fff}pre{margin:0;padding:16px;color:#16222c;font:12px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap}</style></head><body><pre>${escapeHtml(text)}</pre></body></html>`;
+    }
+    if (lower.endsWith(".css")) return `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${code}</style></head><body>${CSS_DEMO}</body></html>`;
+    if (lower.endsWith(".js") || lower.endsWith(".mjs") || lower.endsWith(".cjs")) {
+      const script = code.replace(/<\/script/gi, "<\\/script");
+      return `<!doctype html><html><head><style>body{margin:0;background:#fff;color:#16222c;font:13px/1.5 ui-monospace,Menlo,monospace}pre{margin:0;padding:14px;white-space:pre-wrap}</style></head><body><pre id="out"></pre><script>const out=document.getElementById('out');const log=(...a)=>{out.textContent+=a.map(String).join(' ')+'\\n'};console.log=log;console.info=log;window.onerror=(m)=>log('Error:',m);try{${script}}catch(e){log('Error:',e.message)}</script></body></html>`;
+    }
+    if (lower.endsWith(".txt")) return `<!doctype html><html><body style="margin:0;background:#fff"><pre style="margin:0;padding:16px;color:#16222c;font:12px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap">${escapeHtml(code)}</pre></body></html>`;
+    return null;
+  }
+
+  function previewable(name) {
+    return /\.(html?|svg|md|markdown|json|css|m?js|cjs|txt)$/i.test(name);
+  }
+  function autoPreviewKind(name) {
+    return /\.(html?|svg|md|markdown)$/i.test(name);
+  }
+
+  function renderPreview() {
+    if (previewBox.hidden) return;
+    const documentText = previewDocument(currentFile, buffer.value);
+    if (documentText === null) {
+      previewBox.replaceChildren(node("pre", { textContent: "Preview supports HTML, SVG, Markdown, CSS, JS, JSON and text." }));
+      return;
+    }
+    let frame = previewBox.querySelector("iframe");
+    if (!frame) {
+      frame = document.createElement("iframe");
+      frame.setAttribute("sandbox", "allow-scripts allow-forms allow-popups allow-modals");
+      frame.title = "Preview";
+      previewBox.replaceChildren(frame);
+    }
+    frame.srcdoc = documentText;
+  }
+
+  let previewTimer = null;
+  function schedulePreview() {
+    if (previewBox.hidden) return;
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(renderPreview, 250);
+  }
+
+  function setPreview(on, silent = false) {
+    const allowed = previewable(currentFile);
+    const show = Boolean(on) && allowed;
+    previewBox.hidden = !show;
+    editorBody.classList.toggle("previewing", show);
+    previewToggle.setAttribute("aria-pressed", String(show));
+    previewToggle.disabled = !allowed;
+    previewToggle.title = allowed ? "Preview the current file" : "Preview supports HTML, SVG, Markdown, CSS, JS, JSON and text";
+    if (show) renderPreview();
+  }
+  function autoPreview() {
+    setPreview(autoPreviewKind(currentFile));
+  }
+  previewToggle.addEventListener("click", () => setPreview(previewBox.hidden));
+
+  function isPython() {
+    return /\.py$/i.test(currentFile);
+  }
+
   function paintAvailability() {
     const id = agentId();
-    runBtn.disabled = !available;
+    runBtn.disabled = !available || !isPython();
+    previewToggle.disabled = !previewable(currentFile);
     sendBtn.disabled = !available || (id === "local" && !targetModel);
     document.querySelector("#code-agent-model").textContent = agentLabel();
     if (!available) {
@@ -211,12 +337,13 @@
       return;
     }
     if (id === "local" && !targetModel) {
-      note.textContent = "No model is loaded on the target machine. Load one to send prompts; Python runs still work.";
+      note.textContent = "No model is loaded on the target machine. Load one to send prompts; Python runs still work."
+        + (isPython() ? "" : " Preview renders this file; Run is Python-only.");
       sendBtn.title = "No model is loaded on the target machine";
       return;
     }
-    note.textContent = AGENTS[id].hint;
-    runBtn.title = `Run ${currentFile} on ${targetHost}`;
+    note.textContent = AGENTS[id].hint + (isPython() ? "" : " Preview renders this file; Run is Python-only.");
+    runBtn.title = isPython() ? `Run ${currentFile} on ${targetHost}` : "Run supports Python files; use Preview for this file.";
     sendBtn.title = `Send this request with ${AGENTS[id].name}`;
   }
 
@@ -271,6 +398,31 @@
     }
   });
 
+  async function streamAgent(payload, onEvent) {
+    const response = await fetch("/code/agent/stream", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+    });
+    if (!response.ok) {
+      let message = `Agent request failed (${response.status}).`;
+      try { message = (await response.json()).error || message; } catch { /* keep the status text */ }
+      throw new Error(message);
+    }
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let index;
+      while ((index = buffer.indexOf("\n")) >= 0) {
+        const line = buffer.slice(0, index).trim();
+        buffer = buffer.slice(index + 1);
+        if (line) onEvent(JSON.parse(line));
+      }
+    }
+  }
+
   sendBtn.addEventListener("click", async () => {
     const prompt = promptBox.value.trim();
     if (sendBtn.disabled || !prompt) return;
@@ -279,19 +431,43 @@
     const who = `${panel === "agent" ? "Agent" : panel === "chat" ? "Chat" : "Compare"} · ${agentId() === "local" ? targetModel : AGENTS[agentId()].name}`;
     showMessage("You", prompt);
     const pending = showMessage(who, "Thinking…", "pending");
+    const body = pending.lastElementChild;
+    let started = false;
+    let failure = null;
+    let final = null;
+    const file = currentFile;
     try {
-      const file = currentFile;
-      const result = await post("/code/agent", {
+      await streamAgent({
         host: targetHost, path: file, code: buffer.value, prompt, model: targetModel, agent: agentId(),
         mode: panel === "agent" ? "agent" : "chat",
+      }, event => {
+        if (event.type === "status") {
+          body.textContent = event.text;
+        } else if (event.type === "delta") {
+          if (!started) { body.textContent = ""; started = true; }
+          body.textContent += event.text;
+          log.scrollTop = log.scrollHeight;
+        } else if (event.type === "done") {
+          final = event;
+        } else if (event.type === "error") {
+          failure = event.message;
+        }
       });
-      pending.remove();
-      showMessage(who, result.reply);
-      if (result.code) {
-        files[file] = result.code;
+      if (failure) throw new Error(failure);
+      if (!final) throw new Error("The agent stream ended without a result.");
+      pending.classList.remove("pending");
+      if (started) {
+        body.textContent = final.reply || "Done.";
+      } else {
+        pending.remove();
+        showMessage(who, final.reply || "Done.");
+      }
+      if (final.code) {
+        files[file] = final.code;
         if (file === currentFile) {
-          buffer.value = result.code;
+          buffer.value = final.code;
           paintGutter();
+          schedulePreview();
         }
         save();
         showMessage("Editor", `${file} updated from the agent reply. Run it to test.`, "system");
@@ -316,6 +492,7 @@
   agentSelect.addEventListener("change", paintAvailability);
   updatePlaceholder();
   renderFileList();
+  autoPreview();
   target();
   checkAvailability();
   setInterval(target, 3000);
