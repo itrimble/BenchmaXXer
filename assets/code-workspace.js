@@ -129,7 +129,13 @@
     buffer.focus();
   }
   newFileBtn.addEventListener("click", newFile);
-  buffer.addEventListener("input", () => { paintGutter(); save(); schedulePreview(); });
+  buffer.addEventListener("input", () => {
+    paintGutter();
+    save();
+    schedulePreview();
+    requestAnimationFrame(() => { gutter.scrollTop = buffer.scrollTop; });
+  });
+  buffer.addEventListener("focus", () => { requestAnimationFrame(() => { gutter.scrollTop = buffer.scrollTop; }); });
   buffer.addEventListener("scroll", () => { gutter.scrollTop = buffer.scrollTop; });
   buffer.addEventListener("keydown", event => {
     if (event.key !== "Tab") return;
@@ -464,6 +470,14 @@
   document.addEventListener("click", event => {
     if (filesDetails?.open && !filesDetails.contains(event.target)) filesDetails.open = false;
   });
+  function syncAppbarHeight() {
+    const bar = document.querySelector(".appbar");
+    if (bar) document.documentElement.style.setProperty("--appbar-h", `${bar.offsetHeight}px`);
+  }
+  new ResizeObserver(syncAppbarHeight).observe(document.querySelector(".appbar") || document.body);
+  window.addEventListener("resize", syncAppbarHeight);
+  syncAppbarHeight();
+
   agentSelect.addEventListener("change", paintAvailability);
   updatePlaceholder();
   renderFileList();
