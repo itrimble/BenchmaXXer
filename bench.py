@@ -685,7 +685,7 @@ def code_agent_local(name, code, prompt, mode):
     body = json.dumps({
         "model": model,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-        "max_tokens": 2048,
+        "max_tokens": 4096,
         "temperature": 0.2,
     }).encode()
     request = urllib.request.Request(
@@ -697,12 +697,9 @@ def code_agent_local(name, code, prompt, mode):
     except OSError as error:
         raise ValueError(f"The lab router at 127.0.0.1:18150 did not answer: {error}") from error
     reply = data["choices"][0]["message"]["content"].strip()
-    updated = None
-    if mode == "agent":
-        blocks = re.findall(r"```(?:[A-Za-z0-9+#._-]+)?\s*\n(.*?)```", reply, re.S)
-        if blocks and len(blocks[0].encode()) <= 65536:
-            updated = blocks[0].rstrip() + "\n"
-    return {"ok": True, "reply": reply, "code": updated, "model": model, "mode": mode, "agent": "local"}
+    updated, lang = extract_code(reply) if mode == "agent" else (None, "")
+    return {"ok": True, "reply": reply, "code": updated, "lang": lang, "model": model, "mode": mode,
+            "agent": "local"}
 
 
 def code_agent_cli(hosts, name, code, request, mode, agent):
@@ -768,7 +765,7 @@ def code_agent_minimax(name, code, request, mode):
     started = time.monotonic()
     try:
         result = subprocess.run(
-            [node, str(mmx), "text", "chat", "--message", prompt, "--output", "json", "--max-tokens", "4096"],
+            [node, str(mmx), "text", "chat", "--message", prompt, "--output", "json", "--max-tokens", "8192"],
             capture_output=True, text=True, timeout=120)
     except subprocess.TimeoutExpired as error:
         raise ValueError("MiniMax did not answer within 120 seconds.") from error
@@ -780,20 +777,18 @@ def code_agent_minimax(name, code, request, mode):
         reply = "".join(part.get("text", "") for part in data.get("content", []) if part.get("type") == "text").strip()
     except (ValueError, AttributeError, TypeError) as error:
         raise ValueError("MiniMax returned an unreadable reply.") from error
-    updated = None
-    if mode == "agent":
-        blocks = re.findall(r"```(?:[A-Za-z0-9+#._-]+)?\s*\n(.*?)```", reply, re.S)
-        if blocks and len(blocks[0].encode()) <= 65536:
-            updated = blocks[0].rstrip() + "\n"
-    return {"ok": True, "reply": reply, "code": updated, "model": "MiniMax-M3.1-Flash", "mode": mode,
-            "agent": "minimax", "elapsed_ms": int((time.monotonic() - started) * 1000)}
+    if not reply:
+        raise ValueError("MiniMax returned no text; its thinking used the whole token budget. Try a shorter request or another agent.")
+    updated, lang = extract_code(reply) if mode == "agent" else (None, "")
+    return {"ok": True, "reply": reply, "code": updated, "lang": lang, "model": "MiniMax-M3.1-Flash",
+            "mode": mode, "agent": "minimax", "elapsed_ms": int((time.monotonic() - started) * 1000)}
 
 
 def extract_code(reply):
-    blocks = re.findall(r"```(?:[A-Za-z0-9+#._-]+)?\s*\n(.*?)```", reply, re.S)
-    if blocks and len(blocks[0].encode()) <= 65536:
-        return blocks[0].rstrip() + "\n"
-    return None
+    match = re.search(r"```([A-Za-z0-9+#._-]*)[ \t]*\n(.*?)```", reply, re.S)
+    if match and len(match.group(2).encode()) <= 65536:
+        return match.group(2).rstrip() + "\n", match.group(1).lower()
+    return None, ""
 
 
 def code_agent_request(payload):
@@ -827,7 +822,7 @@ def stream_local_agent(name, code, request, mode, emit):
     body = json.dumps({
         "model": model,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-        "max_tokens": 2048, "temperature": 0.2, "stream": True,
+        "max_tokens": 4096, "temperature": 0.2, "stream": True,
     }).encode()
     call = urllib.request.Request(
         ROUTER_CHAT, data=body,
@@ -853,9 +848,9 @@ def stream_local_agent(name, code, request, mode, emit):
                 emit({"type": "delta", "text": text})
     if not reply.strip():
         raise ValueError("The model returned an empty reply.")
-    updated = extract_code(reply) if mode == "agent" else None
-    emit({"type": "done", "reply": reply.strip(), "code": updated, "model": model, "mode": mode,
-          "agent": "local", "ok": True})
+    updated, lang = extract_code(reply) if mode == "agent" else (None, "")
+    emit({"type": "done", "reply": reply.strip(), "code": updated, "lang": lang, "model": model,
+          "mode": mode, "agent": "local", "ok": True})
 
 
 def stream_minimax(name, code, request, mode, emit):

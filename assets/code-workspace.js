@@ -25,6 +25,7 @@
   const targetSelect = document.querySelector("#code-target-select");
   const agentSelect = document.querySelector("#code-agent-select");
   const previewToggle = document.querySelector("#code-preview-toggle");
+  const agentStatus = document.querySelector("#code-agent-status");
   const previewBox = document.querySelector("#code-preview");
   const editorBody = buffer.closest(".code-editor-body");
   if (!buffer) return;
@@ -379,6 +380,52 @@
     }
   });
 
+  let workTimer = null;
+  let workStart = 0;
+  let workChars = 0;
+  function paintStatus(state, label) {
+    if (!agentStatus) return;
+    agentStatus.dataset.state = state;
+    agentStatus.lastElementChild.textContent = label;
+  }
+  function startWork() {
+    clearInterval(workTimer);
+    workStart = performance.now();
+    workChars = 0;
+    paintStatus("working", "Working · 0s");
+    workTimer = setInterval(() => {
+      paintStatus("working", `Working · ${((performance.now() - workStart) / 1000).toFixed(0)}s · ${workChars.toLocaleString()} chars`);
+    }, 1000);
+  }
+  function stopWork(state) {
+    clearInterval(workTimer);
+    workTimer = null;
+    paintStatus(state, `${state === "done" ? "Finished" : "Error"} · ${((performance.now() - workStart) / 1000).toFixed(1)}s`);
+  }
+
+  const LANG_EXT = {
+    python: "py", py: "py", html: "html", htm: "html", css: "css", javascript: "js", js: "js",
+    typescript: "ts", ts: "ts", jsx: "jsx", tsx: "tsx", json: "json", markdown: "md", md: "md",
+    svg: "svg", bash: "sh", sh: "sh", yaml: "yml", yml: "yml",
+  };
+  const LANG_FILE = {
+    html: "index.html", css: "style.css", javascript: "app.js", typescript: "app.ts",
+    python: "main.py", json: "data.json", markdown: "README.md", svg: "image.svg",
+  };
+  function codeFileName(lang, current) {
+    const ext = LANG_EXT[String(lang || "").toLowerCase()];
+    if (!ext) return current;
+    if (current.toLowerCase().endsWith(`.${ext}`)) return current;
+    return LANG_FILE[String(lang).toLowerCase()] || `main.${ext}`;
+  }
+  function collapseFences(reply) {
+    const text = String(reply || "");
+    return text.replace(/```[\s\S]*?```/g, block => {
+      const lines = Math.max(0, block.split("\n").length - 2);
+      return `[code block · ${lines} lines]`;
+    }).trim() || "Finished.";
+  }
+
   async function streamAgent(payload, onEvent) {
     const response = await fetch("/code/agent/stream", {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
@@ -412,6 +459,8 @@
     const who = `${panel === "agent" ? "Agent" : panel === "chat" ? "Chat" : "Compare"} · ${agentId() === "local" ? targetModel : AGENTS[agentId()].name}`;
     showMessage("You", prompt);
     const pending = showMessage(who, "Thinking…", "pending");
+    const startedAt = performance.now();
+    startWork();
     const body = pending.lastElementChild;
     let started = false;
     let failure = null;
@@ -427,6 +476,7 @@
         } else if (event.type === "delta") {
           if (!started) { body.textContent = ""; started = true; }
           body.textContent += event.text;
+          workChars += event.text.length;
           log.scrollTop = log.scrollHeight;
         } else if (event.type === "done") {
           final = event;
@@ -437,24 +487,54 @@
       if (failure) throw new Error(failure);
       if (!final) throw new Error("The agent stream ended without a result.");
       pending.classList.remove("pending");
-      if (started) {
-        body.textContent = final.reply || "Done.";
-      } else {
-        pending.remove();
-        showMessage(who, final.reply || "Done.");
+      const reply = final.reply || "Done.";
+      body.textContent = collapseFences(reply);
+      if (/```/.test(reply)) {
+        const details = document.createElement("details");
+        details.className = "code-reply";
+        const summary = document.createElement("summary");
+        summary.textContent = "Show full reply";
+        const pre = document.createElement("pre");
+        pre.textContent = reply;
+        details.append(summary, pre);
+        pending.append(details);
       }
+      stopWork("done");
+      const done = document.createElement("span");
+      done.className = "code-done";
+      done.textContent = `Finished · ${((performance.now() - startedAt) / 1000).toFixed(1)}s`;
+      pending.append(done);
       if (final.code) {
-        files[file] = final.code;
-        if (file === currentFile) {
+        let target = file;
+        if (final.lang) target = codeFileName(final.lang, file);
+        const lines = final.code.split("\n").length - (final.code.endsWith("\n") ? 1 : 0);
+        if (target !== file) {
+          files[target] = final.code;
+          save();
+          currentFile = target;
+          filenameInput.value = target;
           buffer.value = final.code;
           paintGutter();
-          schedulePreview();
+          save();
+          updatePlaceholder();
+          renderFileList();
+          autoPreview();
+          paintAvailability();
+          showMessage("Editor", `Created ${target} · ${lines} lines. Preview or Run it.`, "system");
+        } else {
+          files[file] = final.code;
+          if (file === currentFile) {
+            buffer.value = final.code;
+            paintGutter();
+            schedulePreview();
+          }
+          save();
+          showMessage("Editor", `${file} updated · ${lines} lines. Run it or open Preview.`, "system");
         }
-        save();
-        showMessage("Editor", `${file} updated from the agent reply. Run it to test.`, "system");
       }
       promptBox.value = "";
     } catch (error) {
+      stopWork("error");
       pending.remove();
       showMessage("Error", error.message, "error");
     } finally {

@@ -35,6 +35,11 @@ class CodeFileTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             bench.code_file({"path": "index.html", "code": "<h1>hi</h1>"})
 
+    def test_extract_code_language(self):
+        code, lang = bench.extract_code("```html\n<h1>hi</h1>\n```")
+        self.assertEqual(lang, "html")
+        self.assertEqual(code, "<h1>hi</h1>\n")
+
     def test_language_mapping(self):
         self.assertEqual(bench.code_language("index.html")[0], "html")
         self.assertEqual(bench.code_language("app.js")[0], "javascript")
