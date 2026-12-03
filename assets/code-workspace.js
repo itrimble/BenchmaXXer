@@ -418,11 +418,41 @@
     if (current.toLowerCase().endsWith(`.${ext}`)) return current;
     return LANG_FILE[String(lang).toLowerCase()] || `main.${ext}`;
   }
+  function requestedFileName(prompt) {
+    const text = String(prompt || "").toLowerCase();
+    const wants = (pattern, ext, name) => pattern.test(text) && !currentFile.toLowerCase().endsWith(`.${ext}`);
+    if (wants(/\bhtml\b/, "html", "index.html")) return "index.html";
+    if (wants(/\bcss\b/, "css", "style.css")) return "style.css";
+    if (wants(/\b(?:javascript|js)\b/, "js", "app.js")) return "app.js";
+    return currentFile;
+  }
+
+  function inferReplyLang(code) {
+    const head = code.trimStart().slice(0, 400).toLowerCase();
+    if (head.startsWith("<!doctype") || head.startsWith("<html")) return "html";
+    if (head.startsWith("<svg")) return "svg";
+    if (/<(?:div|style|script|body|head)\b/.test(head)) return "html";
+    if (/^(?:[.#@]?[a-z0-9_-]+[^{}]*\{)/.test(head)) return "css";
+    if (/^(?:import|from|def |class |print\()/.test(head)) return "python";
+    if (/^(?:function|const |let |var )/.test(head)) return "javascript";
+    return "";
+  }
+
+  function extractReplyCode(reply) {
+    const match = String(reply || "").match(/```([A-Za-z0-9+#._-]*)[ \t]*\n([\s\S]*?)(```|$)/);
+    if (!match) return null;
+    const code = match[2].replace(/\s+$/, "") + "\n";
+    const lang = match[1].toLowerCase() || inferReplyLang(code);
+    return { code, lang, file: codeFileName(lang, currentFile) };
+  }
+
   function collapseFences(reply) {
     const text = String(reply || "");
-    return text.replace(/```[\s\S]*?```/g, block => {
-      const lines = Math.max(0, block.split("\n").length - 2);
-      return `[code block · ${lines} lines]`;
+    return text.replace(/```[\s\S]*?(?:```|$)/g, block => {
+      const closed = block.trimEnd().endsWith("```");
+      const body = block.replace(/^```[^\n]*\n?/, "").replace(/```\s*$/, "");
+      const lines = Math.max(0, body.split("\n").length - (body.endsWith("\n") ? 1 : 0));
+      return `[code block · ${lines} lines${closed ? "" : " · truncated"}]`;
     }).trim() || "Finished.";
   }
 
@@ -456,6 +486,21 @@
     if (sendBtn.disabled || !prompt) return;
     sendBtn.disabled = true;
     sendBtn.textContent = "Working…";
+    const requested = requestedFileName(prompt);
+    if (requested !== currentFile) {
+      save();
+      if (typeof files[requested] !== "string") files[requested] = "";
+      currentFile = requested;
+      filenameInput.value = requested;
+      buffer.value = files[requested];
+      paintGutter();
+      save();
+      updatePlaceholder();
+      renderFileList();
+      autoPreview();
+      paintAvailability();
+      showMessage("Editor", `Opened ${requested} for this request.`, "system");
+    }
     const who = `${panel === "agent" ? "Agent" : panel === "chat" ? "Chat" : "Compare"} · ${agentId() === "local" ? targetModel : AGENTS[agentId()].name}`;
     showMessage("You", prompt);
     const pending = showMessage(who, "Thinking…", "pending");
@@ -498,11 +543,32 @@
         pre.textContent = reply;
         details.append(summary, pre);
         pending.append(details);
+        const extracted = extractReplyCode(reply);
+        if (extracted && extracted.file) {
+          const saveButton = document.createElement("button");
+          saveButton.type = "button";
+          saveButton.className = "code-save";
+          saveButton.textContent = `Save code as ${extracted.file}`;
+          saveButton.addEventListener("click", () => {
+            files[extracted.file] = extracted.code;
+            currentFile = extracted.file;
+            filenameInput.value = extracted.file;
+            buffer.value = extracted.code;
+            paintGutter();
+            save();
+            updatePlaceholder();
+            renderFileList();
+            autoPreview();
+            paintAvailability();
+            showMessage("Editor", `Saved ${extracted.file} · ${extracted.code.split("\n").length - 1} lines.`, "system");
+          });
+          pending.append(saveButton);
+        }
       }
       stopWork("done");
       const done = document.createElement("span");
       done.className = "code-done";
-      done.textContent = `Finished · ${((performance.now() - startedAt) / 1000).toFixed(1)}s`;
+      done.textContent = `Finished · ${((performance.now() - startedAt) / 1000).toFixed(1)}s${final.truncated ? " · truncated" : ""}`;
       pending.append(done);
       if (final.code) {
         let target = file;
@@ -531,6 +597,11 @@
           save();
           showMessage("Editor", `${file} updated · ${lines} lines. Run it or open Preview.`, "system");
         }
+        if (final.truncated) {
+          showMessage("Warning", "The reply ended before the closing code fence. The file may be incomplete; try again or ask for a smaller file.", "warn");
+        }
+      } else if (final.truncated) {
+        showMessage("Warning", "The reply ended before the closing code fence, so nothing was saved.", "warn");
       }
       promptBox.value = "";
     } catch (error) {

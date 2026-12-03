@@ -36,9 +36,26 @@ class CodeFileTests(unittest.TestCase):
             bench.code_file({"path": "index.html", "code": "<h1>hi</h1>"})
 
     def test_extract_code_language(self):
-        code, lang = bench.extract_code("```html\n<h1>hi</h1>\n```")
+        code, lang, truncated = bench.extract_code("```html\n<h1>hi</h1>\n```")
         self.assertEqual(lang, "html")
         self.assertEqual(code, "<h1>hi</h1>\n")
+        self.assertFalse(truncated)
+
+    def test_extract_code_infers_an_unlabelled_html_fence(self):
+        code, lang, _ = bench.extract_code("```\n<!doctype html>\n<html><body><div>hi</div></body></html>\n```")
+        self.assertEqual(lang, "html")
+
+    def test_infers_languages(self):
+        self.assertEqual(bench.infer_language("<!doctype html>\n<html></html>"), "html")
+        self.assertEqual(bench.infer_language(".top { color: red; }"), "css")
+        self.assertEqual(bench.infer_language("print('hi')"), "python")
+        self.assertEqual(bench.infer_language("const x = 1;"), "javascript")
+
+    def test_extract_code_reports_an_unclosed_fence(self):
+        code, lang, truncated = bench.extract_code("```html\n<h1>hi</h1>\n")
+        self.assertEqual(lang, "html")
+        self.assertEqual(code, "<h1>hi</h1>\n")
+        self.assertTrue(truncated)
 
     def test_language_mapping(self):
         self.assertEqual(bench.code_language("index.html")[0], "html")

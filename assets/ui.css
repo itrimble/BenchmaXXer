@@ -5329,3 +5329,16 @@ body[data-focus-view="regular"] .code-output { flex: 0 0 clamp(9rem, 24vh, 15rem
 .code-agent-status[data-state="done"] i { background: var(--teal); }
 .code-agent-status[data-state="error"] i { background: var(--red); }
 @keyframes code-pulse { 50% { opacity: .3; } }
+.code-msg.warn { color: var(--amber); }
+.code-save {
+  align-self: flex-start;
+  margin-top: .35rem;
+  padding: .22rem .55rem;
+  border: 1px solid color-mix(in srgb, var(--teal) 45%, var(--line));
+  border-radius: .3rem;
+  background: transparent;
+  color: var(--teal);
+  font-size: .7rem;
+  cursor: pointer;
+}
+.code-save:hover { background: color-mix(in srgb, var(--teal) 10%, transparent); }

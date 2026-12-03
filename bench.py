@@ -685,7 +685,7 @@ def code_agent_local(name, code, prompt, mode):
     body = json.dumps({
         "model": model,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-        "max_tokens": 4096,
+        "max_tokens": 16384,
         "temperature": 0.2,
     }).encode()
     request = urllib.request.Request(
@@ -697,9 +697,9 @@ def code_agent_local(name, code, prompt, mode):
     except OSError as error:
         raise ValueError(f"The lab router at 127.0.0.1:18150 did not answer: {error}") from error
     reply = data["choices"][0]["message"]["content"].strip()
-    updated, lang = extract_code(reply) if mode == "agent" else (None, "")
-    return {"ok": True, "reply": reply, "code": updated, "lang": lang, "model": model, "mode": mode,
-            "agent": "local"}
+    updated, lang, truncated = extract_code(reply) if mode == "agent" else (None, "", False)
+    return {"ok": True, "reply": reply, "code": updated, "lang": lang, "truncated": truncated, "model": model,
+            "mode": mode, "agent": "local"}
 
 
 def code_agent_cli(hosts, name, code, request, mode, agent):
@@ -779,16 +779,38 @@ def code_agent_minimax(name, code, request, mode):
         raise ValueError("MiniMax returned an unreadable reply.") from error
     if not reply:
         raise ValueError("MiniMax returned no text; its thinking used the whole token budget. Try a shorter request or another agent.")
-    updated, lang = extract_code(reply) if mode == "agent" else (None, "")
-    return {"ok": True, "reply": reply, "code": updated, "lang": lang, "model": "MiniMax-M3.1-Flash",
-            "mode": mode, "agent": "minimax", "elapsed_ms": int((time.monotonic() - started) * 1000)}
+    updated, lang, truncated = extract_code(reply) if mode == "agent" else (None, "", False)
+    return {"ok": True, "reply": reply, "code": updated, "lang": lang, "truncated": truncated,
+            "model": "MiniMax-M3.1-Flash", "mode": mode, "agent": "minimax",
+            "elapsed_ms": int((time.monotonic() - started) * 1000)}
+
+
+def infer_language(code):
+    head = code.lstrip()[:400].lower()
+    if head.startswith("<!doctype") or head.startswith("<html") or head.startswith("<svg"):
+        return "html" if not head.startswith("<svg") else "svg"
+    if "<div" in head or "<style" in head or "<script" in head:
+        return "html"
+    if re.match(r"^(?:[.#@]?[a-z0-9_-]+[^{}]*\{)", head):
+        return "css"
+    if re.match(r"^(?:import|from|def |class |print\(|#!.*python)", head):
+        return "python"
+    if re.match(r"^(?:function|const |let |var |=>|import )", head):
+        return "javascript"
+    return ""
 
 
 def extract_code(reply):
-    match = re.search(r"```([A-Za-z0-9+#._-]*)[ \t]*\n(.*?)```", reply, re.S)
-    if match and len(match.group(2).encode()) <= 65536:
-        return match.group(2).rstrip() + "\n", match.group(1).lower()
-    return None, ""
+    match = re.search(r"```([A-Za-z0-9+#._-]*)[ \t]*\n(.*?)(```|$)", reply, re.S)
+    if not match:
+        return None, "", False
+    code = match.group(2).rstrip() + "\n"
+    if len(code.encode()) > 65536:
+        return None, match.group(1).lower(), False
+    lang = match.group(1).lower()
+    if not lang:
+        lang = infer_language(code)
+    return code, lang, match.group(3) == ""
 
 
 def code_agent_request(payload):
@@ -822,7 +844,7 @@ def stream_local_agent(name, code, request, mode, emit):
     body = json.dumps({
         "model": model,
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-        "max_tokens": 4096, "temperature": 0.2, "stream": True,
+        "max_tokens": 16384, "temperature": 0.2, "stream": True,
     }).encode()
     call = urllib.request.Request(
         ROUTER_CHAT, data=body,
@@ -848,9 +870,9 @@ def stream_local_agent(name, code, request, mode, emit):
                 emit({"type": "delta", "text": text})
     if not reply.strip():
         raise ValueError("The model returned an empty reply.")
-    updated, lang = extract_code(reply) if mode == "agent" else (None, "")
-    emit({"type": "done", "reply": reply.strip(), "code": updated, "lang": lang, "model": model,
-          "mode": mode, "agent": "local", "ok": True})
+    updated, lang, truncated = extract_code(reply) if mode == "agent" else (None, "", False)
+    emit({"type": "done", "reply": reply.strip(), "code": updated, "lang": lang, "truncated": truncated,
+          "model": model, "mode": mode, "agent": "local", "ok": True})
 
 
 def stream_minimax(name, code, request, mode, emit):
