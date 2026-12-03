@@ -183,6 +183,8 @@ Below 80rem the Showcase tab shortens to "Showcase" and the utility labels colla
 
 The network pill ("n/n online") stays in the top bar at desktop widths. Sections clear the sticky bar by 4.6rem when jumped to.
 
+Rankings has two views: **Leaderboard** and **Technical breakdown**. The breakdown is a report, not a score table: a model-family switch, an engine speed ladder from measured sweeps, weight bars, decode and prefill charts over the measured contexts, and a cross-model matrix with average scripted scores. Blank cells mean unmeasured, never zero.
+
 The Code tab has its own switch: **Write Code** shows the agent panel and the editor; **Command Lines** shows the terminal workspace. Run writes the buffer to a temporary folder on the selected host and runs it with `python3` (20 s timeout). Agent sends the file and the request to the target host's loaded lab model and applies the returned fenced code block; Chat answers without editing. Compare is not wired yet. Command Lines is the real shell path: one tab bar with `+ host` and `+ OpenCode host` quick-add buttons, a Split view toggle for a second pane, and a footer with the active model and endpoint.
 
 ## Elevation & Depth

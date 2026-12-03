@@ -12,6 +12,7 @@ const SHELL = [
   "/assets/splitter.js", "/assets/labmap.js", "/assets/session.js", "/assets/file-viewer.js", "/assets/judge.js", "/assets/showcase.js",
   "/assets/xterm.css", "/assets/xterm.js", "/assets/xterm-fit.js", "/assets/regular-terminal.js",
   "/assets/code-workspace.js",
+  "/assets/breakdown.js",
   "/assets/command-lines.js",
   "/assets/benchmaxxer-logo.png", "/assets/benchmaxxer-mark.png", "/assets/benchmaxxer-favicon.png",
   "/assets/icon-192.png", "/assets/icon-512.png", "/assets/space-grotesk.ttf",

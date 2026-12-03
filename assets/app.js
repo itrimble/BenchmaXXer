@@ -3,13 +3,14 @@ const $ = selector => document.querySelector(selector);
 const ACCENTS = ["var(--teal)", "var(--purple)", "var(--blue)", "var(--amber)"];
 const STATE_LABEL = { running: "Loaded", stopped: "Available", loading: "Loading…", failed: "Failed" };
 const HEADROOM = 10; // same allowance fleet.load uses; an estimate, not a measurement
-const VIEWS = ["machines", "session", "telemetry", "leaderboard", "models", "run", "benchmarks", "judge", "regular", "showcase", "labmap"];
+const VIEWS = ["machines", "session", "telemetry", "leaderboard", "breakdown", "models", "run", "benchmarks", "judge", "regular", "showcase", "labmap"];
 const PT = (tech, simple) => (window.plain ? window.plain.t(tech, simple) : tech);
 const VIEW_TITLES = {
   machines: ["Overview", "Computers"],
   session: ["Live Sessions", "Watch AI Work"],
   telemetry: ["Telemetry", "Speed & Heat"],
   leaderboard: ["Leaderboard", "Rankings"],
+  breakdown: ["Technical breakdown", "Technical breakdown"],
   models: ["Model Library", "AI Models"],
   run: ["Run a Model", "Try a Model"],
   benchmarks: ["Benchmarks", "Tests & Results"],
@@ -1893,6 +1894,7 @@ const FOCUS_LABELS = {
   session: ["Live session", "Watch AI Work"],
   telemetry: ["Telemetry", "Speed & Heat"],
   leaderboard: ["Leaderboard", "Rankings"],
+  breakdown: ["Technical breakdown", "Technical breakdown"],
   models: ["Models", "AI Models"],
   run: ["Run a model", "Try a Model"],
   benchmarks: ["Benchmarks", "Tests & Results"],
@@ -1908,7 +1910,7 @@ const NAV_GROUPS = {
   models: { label: "AI Models", default: "models", views: ["models", "run"] },
   code: { label: "Code", default: "regular", views: ["regular"] },
   tests: { label: "Tests", default: "benchmarks", views: ["benchmarks", "judge"] },
-  rankings: { label: "Rankings", default: "leaderboard", views: ["leaderboard"] },
+  rankings: { label: "Rankings", default: "leaderboard", views: ["leaderboard", "breakdown"] },
   showcase: { label: "See What They Built", default: "showcase", views: ["showcase"] },
 };
 
@@ -2053,6 +2055,7 @@ function applyLayout() {
     session: $("#session"),
     telemetry: $("#telemetry"),
     leaderboard: $("#leaderboard"),
+    breakdown: $("#breakdown"),
     workspace: $(".split"),
     models: $("#models"),
     run: $("#run"),
@@ -2073,6 +2076,7 @@ function applyLayout() {
     map.session?.setAttribute("data-view-hidden", v === "session" ? "false" : "true");
     map.telemetry?.setAttribute("data-view-hidden", v === "telemetry" ? "false" : "true");
     map.leaderboard?.setAttribute("data-view-hidden", v === "leaderboard" ? "false" : "true");
+    map.breakdown?.setAttribute("data-view-hidden", v === "breakdown" ? "false" : "true");
     map.workspace?.setAttribute("data-view-hidden", (v === "models" || v === "run") ? "false" : "true");
     map.models?.setAttribute("data-view-hidden", v === "models" ? "false" : "true");
     map.run?.setAttribute("data-view-hidden", v === "run" ? "false" : "true");
@@ -2090,6 +2094,7 @@ function setView(view) {
   state.activeView = view;
   applyLayout();
   if (view === "telemetry") requestAnimationFrame(() => window.lab?.renderCharts?.());
+  if (view === "breakdown") requestAnimationFrame(() => window.renderBreakdown?.());
 }
 
 function navigateTo(view) {
@@ -2100,6 +2105,7 @@ function navigateTo(view) {
     applyLayout();
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (view === "telemetry") requestAnimationFrame(() => window.lab?.renderCharts?.());
+    if (view === "breakdown") requestAnimationFrame(() => window.renderBreakdown?.());
   } else {
     setNavActive(view);
     (view === "machines" ? $("#overview-summary") : document.getElementById(view))?.scrollIntoView({ behavior: "smooth", block: "start" });
