@@ -77,10 +77,11 @@ class Session:
             env = {**os.environ, "TERM": "xterm-256color", "COLORTERM": "truecolor"}
             argv = ["ssh", "-tt", "-o", "BatchMode=yes", "-o", "ConnectTimeout=6",
                     "-o", "ControlMaster=no", "-o", "ControlPath=none", host]
+            keys_env = ('set -a; for f in "$HOME/.config/agent-keys/"*.env; do [ -r "$f" ] && . "$f"; done; set +a; ')
             harness_map = {
                 "opencode": "exec opencode",
                 "claude": "exec claude",
-                "grok": "exec grok",
+                "grok": keys_env + "exec grok",
                 "deepseek": "exec dsh dsh-tui",
                 "minimax": "exec mise exec -- mcode",
             }
@@ -90,7 +91,7 @@ class Session:
                 key = self.GROK_MODELS.get(model)
                 if not key:
                     raise ValueError("That model is not configured for Grok.")
-                harness_map["grok"] = f"exec grok -m {key}"
+                harness_map["grok"] = keys_env + f"exec grok -m {key}"
             harness = harness_map.get(program)
             if harness:
                 argv.append('export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"; ' + harness)

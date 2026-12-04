@@ -3,6 +3,7 @@ import os
 import subprocess
 import time
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import regular_terminal
@@ -17,6 +18,11 @@ class TerminalTests(unittest.TestCase):
             session.assert_not_called()
             terminals.dispatch("open", {"host": "strix1", "cols": 80, "rows": 24, "program": "opencode"})
             session.assert_called_once_with("strix1", 80, 24, "opencode", None)
+
+    def test_grok_inherits_agent_keys(self):
+        source = Path(regular_terminal.__file__).read_text()
+        self.assertIn('.config/agent-keys/', source)
+        self.assertIn("keys_env + \"exec grok\"", source)
 
     def test_model_is_passed_only_to_model_harnesses(self):
         terminals = regular_terminal.Terminals(["strix1"])
