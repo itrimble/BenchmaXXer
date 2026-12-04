@@ -57,6 +57,10 @@ BPW_TOKEN = re.compile(r"(\d+(?:\.\d+)?)\s*bpw", re.I)
 # 2026): v2 = 4-bit experts and trunk, 6-bit mixing layers, 8-bit draft head, 4.16 bits a weight on average; the FP8
 # n-gram table is a separate file and not counted.
 HALOGEN_CHECKPOINTS = {"qwen38-flash-next-v2.hgn": ("int4 mix (Halogen v2)", 4.16)}
+# StrixFold runs from the bundle prepare_inputs.sh builds out of the EXL3 pack (LibertAIDAI DeepSeek-V4.1-Flash-1017
+# EXL3 2.9 bpw @ c178a01): its folder name keeps the revision, not the bpw. The pack itself was moved to the NAS
+# vault on 4 Dec 2026; only the per-rank caches and the Engram shards stay on the boxes.
+STRIXFOLD_BUNDLES = {"inputs-tp2-c178a012": ("EXL3 2.9 bpw", 2.9)}
 
 
 def quant_info(file, engine=None, nbytes=0, arch=None):
@@ -71,6 +75,9 @@ def quant_info(file, engine=None, nbytes=0, arch=None):
     hits = QUANT_TOKEN.findall(name) or QUANT_TOKEN.findall(file or "")
     if hits:
         label = hits[-1].upper().replace("GSQ-RCO-", "GSQ-RCO ")
+    elif engine == "StrixFold" and name in STRIXFOLD_BUNDLES:
+        label, known_bpw = STRIXFOLD_BUNDLES[name]
+        return {"label": label, "bpw": known_bpw}
     elif engine == "StrixFold" and (m := BPW_TOKEN.search(file or "")):
         label = f"EXL3 {m.group(1)} bpw"
     elif engine == "libstrix":
@@ -227,9 +234,16 @@ def _attach_halogen(models, extras):
     """A Halogen container is not a llama-server unit. One container marks the one Halogen preset."""
     matches = [ex for ex in extras if (ex.get("engine") or {}).get("name") == "Halogen"]
     targets = [m for m in models if m.get("recipe_engine") == "Halogen" and m["state"] not in ("running", "loading")]
-    if len(matches) != 1 or len(targets) != 1:
+    if len(matches) != 1 or not targets:
         return
     extra = matches[0]
+    if len(targets) > 1:
+        # several Halogen models on one box (Flash-Next and the Flint preview, 4 Dec 2026): the container's own model
+        # name, or its image tag, says which one is running
+        said = f"{extra.get('model') or ''} {(extra.get('engine') or {}).get('exe') or ''}".lower()
+        targets = [m for m in targets if ("flint" in (m.get("file") or "")) == ("flint" in said)]
+        if len(targets) != 1:
+            return
     target = targets[0]
     target["state"] = "running"
     target["port"] = extra.get("port") or HALOGEN_PORT
@@ -274,8 +288,8 @@ def _load_libstrix(host, preset, model, status):
 
 def _halogen_checkpoint(model):
     rel = model.get("file") or ""
-    if not HALOGEN_FILE.fullmatch(rel) or ".." in rel or not rel.endswith(".hgn"):
-        raise ValueError("Halogen preset is not an .hgn checkpoint under halogen/.")
+    if not HALOGEN_FILE.fullmatch(rel) or ".." in rel or not (rel.endswith(".hgn") or rel.endswith("/flint-int4")):
+        raise ValueError("Halogen preset is not an .hgn checkpoint or the flint-int4 folder under halogen/.")
     return rel
 
 
@@ -286,7 +300,8 @@ def _load_halogen(host, preset, model, status):
     if model["gib"] > free:
         raise ValueError(f"{preset} needs about {model['gib']:.0f} GiB for the checkpoint set; "
                          f"{host} has {free:.0f} GiB of GTT free.")
-    ssh(host, HALOGEN_SCRIPT + f'exec "$s" start {HALOGEN_PORT} "$HOME/models/{rel}"', timeout=960)
+    # vision on (the router's loader does the same): without HALOGEN_VISION=1 Flash-Next starts text-only; Flint ignores it
+    ssh(host, HALOGEN_SCRIPT + f'HALOGEN_VISION=1 exec "$s" start {HALOGEN_PORT} "$HOME/models/{rel}"', timeout=960)
     return find(probe(host), preset)
 
 

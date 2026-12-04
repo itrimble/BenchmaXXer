@@ -705,7 +705,7 @@ else:
                 present = os.path.isfile(os.path.join(path, "config.json")) and os.path.isfile(os.path.join(path, "mtp.safetensors"))
                 nbytes = sum(os.path.getsize(os.path.join(r, n)) for r, _, ns in os.walk(path) for n in ns) if present else 0
             elif engine == "StrixFold" and os.path.isdir(path):
-                # an EXL3 pack folder; both boxes hold the whole pack, each rank loads its half
+                # the prepared bundle folder: each box keeps only its own rank's cache (strix2 rank 0, strix1 rank 1)
                 nbytes = sum(os.path.getsize(os.path.join(r, n)) for r, _, ns in os.walk(path) for n in ns)
                 present = True
             else:

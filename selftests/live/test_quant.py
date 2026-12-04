@@ -22,6 +22,7 @@ class QuantInfoTests(unittest.TestCase):
 
     def test_other_engines(self):
         self.assertEqual(fleet.quant_info("strixfold/libertai-2.9bpw", "StrixFold")["label"], "EXL3 2.9 bpw")
+        self.assertEqual(fleet.quant_info("strixfold/inputs-tp2-c178a012", "StrixFold"), {"label": "EXL3 2.9 bpw", "bpw": 2.9})
         self.assertEqual(fleet.quant_info("halogen/q/qwen38-flash-next-v2.hgn", "Halogen"),
                          {"label": "int4 mix (Halogen v2)", "bpw": 4.16})
         self.assertEqual(fleet.quant_info("halogen/q/other.hgn", "Halogen")["label"], "Halogen .hgn")

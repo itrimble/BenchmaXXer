@@ -326,7 +326,7 @@ def inventory(hosts=("strix1", "strix2"), force=False):
                         "action": f"python3 scripts/model-stage.py offload {rel} --host {fullest} --delete-local",
                     })
                     reclaim_by_host[fullest] = round(reclaim_by_host[fullest] + on_hosts[fullest]["gib"], 2)
-                elif top == "strixfold" and "inputs-tp2" not in rel:
+                elif top == "strixfold" and "inputs-tp2" not in rel and "ds1017" not in rel:  # the bundle and its Engram are runtime files
                     reclaim.append({
                         "host": fullest, "rel": rel, "gib": on_hosts[fullest]["gib"],
                         "reason": "legacy_strixfold_duplicated_both_hosts",
