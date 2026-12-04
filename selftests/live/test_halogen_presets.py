@@ -33,8 +33,13 @@ class HalogenPresetsTest(unittest.TestCase):
         fleet._attach_halogen(m, [{"engine": {"name": "Halogen"}, "port": 18102}])
         self.assertEqual(self.running(m), ["halogen-qwen3.8-flash-next"])
 
+    def test_flint_label(self):
+        self.assertEqual(fleet.quant_info("halogen/flint-int4", "Halogen")["label"], "int4 (Flint, Halogen preview)")
+        self.assertEqual(fleet.quant_info("halogen/flint-v1.1-int4", "Halogen")["label"], "int4 (Flint, Halogen preview)")
+
     def test_checkpoint_paths(self):
         self.assertEqual(fleet._halogen_checkpoint({"file": "halogen/flint-int4"}), "halogen/flint-int4")
+        self.assertEqual(fleet._halogen_checkpoint({"file": "halogen/flint-v1.1-int4"}), "halogen/flint-v1.1-int4")
         self.assertTrue(fleet._halogen_checkpoint({"file": "halogen/q/qwen38-flash-next-v2.hgn"}).endswith(".hgn"))
         for bad in ("halogen/../etc/x.hgn", "official/flint-int4", "halogen/q/model.gguf"):
             with self.assertRaises(ValueError):

@@ -3,7 +3,7 @@ const $ = selector => document.querySelector(selector);
 const ACCENTS = ["var(--teal)", "var(--purple)", "var(--blue)", "var(--amber)"];
 const STATE_LABEL = { running: "Loaded", stopped: "Available", loading: "Loading…", failed: "Failed" };
 const HEADROOM = 10; // same allowance fleet.load uses; an estimate, not a measurement
-const VIEWS = ["machines", "session", "telemetry", "leaderboard", "breakdown", "models", "run", "benchmarks", "judge", "regular", "showcase", "labmap"];
+const VIEWS = ["machines", "session", "telemetry", "leaderboard", "breakdown", "serving", "models", "run", "benchmarks", "judge", "regular", "showcase", "labmap"];
 const PT = (tech, simple) => (window.plain ? window.plain.t(tech, simple) : tech);
 const VIEW_TITLES = {
   machines: ["Overview", "Computers"],
@@ -11,6 +11,7 @@ const VIEW_TITLES = {
   telemetry: ["Telemetry", "Speed & Heat"],
   leaderboard: ["Leaderboard", "Rankings"],
   breakdown: ["Technical breakdown", "Technical breakdown"],
+  serving: ["Serving", "One box vs every box"],
   models: ["Model Library", "AI Models"],
   run: ["Run a Model", "Try a Model"],
   benchmarks: ["Benchmarks", "Tests & Results"],
@@ -591,6 +592,70 @@ function renderLibCapacity() {
         : node("span", { className: "cap-meta", textContent: h.online ? "Memory information unavailable" : "Computer is offline" }));
   });
   box.replaceChildren(...items);
+  renderLibDaily();
+}
+
+/* The everyday model (models/recipes.json "daily", 4 Dec 2026): which model is kept on every coding box, how many
+   boxes run it right now, and a switch to pin it (the loader will not evict it; each box's router reloads it when the
+   box is empty) or let boxes swap it like any other model. One box simply means a fleet of one. */
+/* Benchmark batches: split one model's tasks across every box with a running queue worker (recipes.json
+   benchmark.split_across_boxes, on by default). One box online gets every task. */
+function renderBenchSplit() {
+  const box = $("#bench-split");
+  const settings = state.data?.lab_settings;
+  if (!box || !settings || !settings.benchmark) return;
+  const online = (state.data.hosts || []).filter(h => h.online).length;
+  const split = settings.benchmark.split_across_boxes !== false;
+  const toggle = node("button", { type: "button", className: "mini" + (split ? " active" : ""),
+    textContent: split ? "Split across boxes: on" : "Split across boxes: off" });
+  toggle.addEventListener("click", async () => {
+    toggle.disabled = true;
+    try {
+      await post("/lab/daily", { split_across_boxes: !split });
+      toast(split ? "Batches now run one model per box" : "Batches now split each model across boxes");
+      await refresh();
+    } catch (error) {
+      toast(error.message || "Could not change the setting", "error");
+    } finally { toggle.disabled = false; }
+  });
+  box.replaceChildren(node("strong", { textContent: "Benchmark batches: " }), toggle,
+    node("small", { className: "muted", textContent: split
+      ? ` Each model's tasks are dealt across every box with a running queue worker (${online} online now); one box gets them all.`
+      : " Each box benchmarks a different model." }));
+}
+
+function renderLibDaily() {
+  renderBenchSplit();
+  const box = $("#lib-daily");
+  if (!box || !state.data) return;
+  const hosts = (state.data.hosts || []).filter(h => h.online);
+  // The Mac's recipes.json (lab_settings) is the source of truth; box probes see a change a few seconds later.
+  const daily = (state.data.lab_settings?.daily?.model ? state.data.lab_settings.daily : null)
+    || hosts.map(h => h.daily).find(d => d && d.model);
+  if (!daily) { box.replaceChildren(); return; }
+  const running = hosts.filter(h => (h.models || []).some(m => m.preset === daily.model && m.state === "running"));
+  const pinned = daily.pin_all_boxes === true;
+  const toggle = node("button", { type: "button", className: "mini" + (pinned ? " active" : ""),
+    textContent: pinned ? "Pinned on every box" : "Not pinned",
+    title: pinned ? "Click to let boxes swap the everyday model out for another model on request."
+                  : "Click to keep the everyday model loaded on every box." });
+  toggle.addEventListener("click", async () => {
+    toggle.disabled = true;
+    try {
+      await post("/lab/daily", { pin_all_boxes: !pinned });
+      toast(pinned ? "Boxes may now swap the everyday model" : "Everyday model pinned on every box");
+      await refresh();
+    } catch (error) {
+      toast(error.message || "Could not change pinning", "error");
+    } finally { toggle.disabled = false; }
+  });
+  box.replaceChildren(
+    node("strong", { textContent: "Everyday model: " }),
+    node("span", { textContent: `${daily.model} · running on ${running.length} of ${hosts.length} box${hosts.length === 1 ? "" : "es"}` }),
+    toggle,
+    node("small", { className: "muted", textContent: hosts.length > 1
+      ? " Coding requests are shared across every box that runs it; a conversation stays on its box."
+      : " One box online: requests go to it." }));
 }
 
 // Instrument Rail live host micro-readouts (expanded rows + collapsed 6-segment vertical S1/S2 LED meters)
@@ -753,6 +818,27 @@ function libraryIcon(name) {
 function libraryBadge(icon, label, title) {
   return node("span", { className: "library-badge library-badge-" + icon, title }, libraryIcon(icon), label);
 }
+/* A model's serving recipe (models/recipes.json): what it runs with when a client sends no sampling settings, which is
+   every coding client we use. card = the model card; community = a vetted published recipe; tuned = our own deviation;
+   engine = no published values. */
+function recipeBadge(r) {
+  const s = r.sampling || {};
+  const parts = [["temp", s.temperature], ["top-p", s.top_p], ["top-k", s.top_k], ["min-p", s.min_p]]
+    .filter(([, v]) => v !== undefined && v !== null).map(([k, v]) => `${k} ${v}`);
+  if (r.max_tokens_default) parts.push(`replies up to ${Number(r.max_tokens_default).toLocaleString()} tokens`);
+  const label = { card: "Model card settings", community: "Community recipe", tuned: "Tuned settings", engine: "Engine defaults" }[r.source] || "Settings";
+  const title = [`${label}${parts.length ? ": " + parts.join(", ") : ""}.`,
+    r.deviations?.length ? `Deviations: ${r.deviations.join("; ")}.` : "",
+    r.applied_by === "engine" ? "Applied by the engine itself." : "Applied by the server when a request sends none; a request's own settings win.",
+    r.source_url ? `Source: ${r.source_url} (checked ${r.checked || "?"}).` : ""].filter(Boolean).join(" ");
+  const badge = libraryBadge("tools", label, title);
+  badge.classList.add("library-badge-recipe", "recipe-" + (r.source || "unknown"));
+  if (!r.source_url) return badge;
+  const link = node("a", { href: r.source_url, target: "_blank", rel: "noopener noreferrer", className: "recipe-link", title });
+  link.append(badge);
+  return link;
+}
+
 function archLine(m) {
   const a = m.arch;
   if (!a || !a.params_total) return null;
@@ -777,6 +863,8 @@ function modelCapabilities(model, preflight, hosts) {
     : "No image capability is reported by the current preset or a running server. The underlying model may still support images.");
   if (!reported && !configured) imageBadge.classList.add("library-badge-unknown");
   badges.push(imageBadge);
+  const recipe = versions.map(m => m.recipe).find(Boolean);
+  if (recipe) badges.push(recipeBadge(recipe));
   if (preflight?.passed) badges.push(libraryBadge("tools", "Tool calls checked", `Historical preflight passed ${preflight.date || "on an unknown date"} using ${preflight.provider || "an unspecified provider"}${preflight.candidate ? ` (${preflight.candidate})` : ""}. This is not a test of the current server. ${preflight.notes || ""}`));
   return badges.length ? node("div", { className: "library-capabilities" }, ...badges) : null;
 }
@@ -1895,6 +1983,7 @@ const FOCUS_LABELS = {
   telemetry: ["Telemetry", "Speed & Heat"],
   leaderboard: ["Leaderboard", "Rankings"],
   breakdown: ["Technical breakdown", "Technical breakdown"],
+  serving: ["Serving", "One box vs every box"],
   models: ["Models", "AI Models"],
   run: ["Run a model", "Try a Model"],
   benchmarks: ["Benchmarks", "Tests & Results"],
@@ -1910,7 +1999,7 @@ const NAV_GROUPS = {
   models: { label: "AI Models", default: "models", views: ["models", "run"] },
   code: { label: "Code", default: "regular", views: ["regular"] },
   tests: { label: "Tests", default: "benchmarks", views: ["benchmarks", "judge"] },
-  rankings: { label: "Rankings", default: "leaderboard", views: ["leaderboard", "breakdown"] },
+  rankings: { label: "Rankings", default: "leaderboard", views: ["leaderboard", "breakdown", "serving"] },
   showcase: { label: "See What They Built", default: "showcase", views: ["showcase"] },
 };
 
@@ -2056,6 +2145,7 @@ function applyLayout() {
     telemetry: $("#telemetry"),
     leaderboard: $("#leaderboard"),
     breakdown: $("#breakdown"),
+    serving: $("#serving"),
     workspace: $(".split"),
     models: $("#models"),
     run: $("#run"),
@@ -2077,6 +2167,7 @@ function applyLayout() {
     map.telemetry?.setAttribute("data-view-hidden", v === "telemetry" ? "false" : "true");
     map.leaderboard?.setAttribute("data-view-hidden", v === "leaderboard" ? "false" : "true");
     map.breakdown?.setAttribute("data-view-hidden", v === "breakdown" ? "false" : "true");
+    map.serving?.setAttribute("data-view-hidden", v === "serving" ? "false" : "true");
     map.workspace?.setAttribute("data-view-hidden", (v === "models" || v === "run") ? "false" : "true");
     map.models?.setAttribute("data-view-hidden", v === "models" ? "false" : "true");
     map.run?.setAttribute("data-view-hidden", v === "run" ? "false" : "true");
@@ -2095,6 +2186,7 @@ function setView(view) {
   applyLayout();
   if (view === "telemetry") requestAnimationFrame(() => window.lab?.renderCharts?.());
   if (view === "breakdown") requestAnimationFrame(() => window.renderBreakdown?.());
+  if (view === "serving") requestAnimationFrame(() => window.renderServing?.());
 }
 
 function navigateTo(view) {
@@ -2106,6 +2198,7 @@ function navigateTo(view) {
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (view === "telemetry") requestAnimationFrame(() => window.lab?.renderCharts?.());
     if (view === "breakdown") requestAnimationFrame(() => window.renderBreakdown?.());
+    if (view === "serving") requestAnimationFrame(() => window.renderServing?.());
   } else {
     setNavActive(view);
     (view === "machines" ? $("#overview-summary") : document.getElementById(view))?.scrollIntoView({ behavior: "smooth", block: "start" });

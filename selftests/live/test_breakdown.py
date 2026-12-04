@@ -19,7 +19,15 @@ class BreakdownPageTests(unittest.TestCase):
     def test_rankings_offers_the_view(self):
         app = (ROOT / "assets" / "app.js").read_text()
         self.assertIn('"breakdown"', app)
-        self.assertIn('views: ["leaderboard", "breakdown"]', app)
+        self.assertIn('views: ["leaderboard", "breakdown", "serving"]', app)
+
+    def test_serving_view_is_wired(self):   # Rankings → Serving (4 Dec 2026)
+        app = (ROOT / "assets" / "app.js").read_text()
+        page = (ROOT / "index.html").read_text()
+        self.assertIn('"serving"', app)
+        self.assertIn('id="serving-body"', page)
+        self.assertIn("/assets/serving.js", page)
+        self.assertIn('"/serving"', (ROOT / "assets" / "serving.js").read_text())
 
     def test_renderer_reads_only_the_live_catalog(self):
         script = (ROOT / "assets" / "breakdown.js").read_text()

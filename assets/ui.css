@@ -5466,3 +5466,21 @@ body[data-focus-view="regular"] .code-output { flex: 0 0 clamp(9rem, 24vh, 15rem
 .cl-menu-back { color: var(--dim) !important; }
 .cl-menu-back:hover { color: var(--text) !important; }
 .cl-menu-back { position: sticky; top: 0; z-index: 1; background: #0b131a; }
+
+/* Everyday model panel and recipe badges (AI Models, 4 Dec 2026) */
+.lib-daily { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 12px; font-size: 13px; }
+.lib-daily:empty { display: none; }
+.lib-daily .mini.active { border-color: var(--good, #7ee2b8); color: var(--good, #7ee2b8); }
+a.recipe-link { text-decoration: none; color: inherit; }
+.library-badge-recipe.recipe-card, .library-badge-recipe.recipe-community { border-color: rgba(126, 226, 184, 0.5); }
+.library-badge-recipe.recipe-tuned { border-color: rgba(246, 201, 110, 0.6); }
+.library-badge-recipe.recipe-engine { opacity: 0.75; }
+
+/* Serving view (Rankings → Serving, 4 Dec 2026): one box vs every box */
+#serving-body { padding: 1.1rem 1.25rem 1.4rem; }
+#serving-body h2 { font-family: var(--display); font-size: clamp(1.3rem, 2.6vw, 2rem); text-transform: uppercase; letter-spacing: .02em; margin: 0 0 .3rem; }
+#serving-body .breakdown-section { margin-top: 1.3rem; }
+#serving-body .breakdown-section h3 { color: #cfdae3; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 .3rem; }
+.breakdown-table { width: 100%; border-collapse: collapse; margin-top: .5rem; font-size: .85rem; }
+.breakdown-table th { text-align: left; color: #7f93a4; font-weight: 600; font-size: .7rem; letter-spacing: .08em; padding: .45rem .6rem; border-bottom: 1px solid #26313b; }
+.breakdown-table td { padding: .45rem .6rem; border-bottom: 1px solid #1d252d; font-variant-numeric: tabular-nums; }

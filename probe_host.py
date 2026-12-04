@@ -685,6 +685,14 @@ def host_health(active_pids):
 if script is None:
     out["error"] = "model-serve.sh is not installed"
 else:
+    # Serving recipes (models/recipes.json beside presets.tsv, 4 Dec 2026): what each preset runs with when a client
+    # sends no sampling fields, and which model is the everyday one pinned on every box.
+    try:
+        with open(os.path.join(os.path.dirname(script), "..", "models", "recipes.json")) as rf:
+            _recipes = json.load(rf)
+    except (OSError, ValueError):
+        _recipes = {}
+    out["daily"] = _recipes.get("daily")
     with open(os.path.join(os.path.dirname(script), "..", "models", "presets.tsv")) as table:
         for line in table:
             f = line.rstrip("\n").split("\t")
@@ -699,6 +707,10 @@ else:
             engine = _recipe_engine(f[7] if len(f) > 7 else "")
             if engine == "Halogen" and path.endswith(".hgn"):
                 nbytes, present = _halogen_resident(path)
+            elif engine == "Halogen" and os.path.isdir(path):
+                # Halogen's Flint preview: a folder of int4 safetensors (RecursiveSI/flint-int4), served by its own image
+                present = os.path.isfile(os.path.join(path, "config.json"))
+                nbytes = sum(os.path.getsize(os.path.join(r, n)) for r, _, ns in os.walk(path) for n in ns) if present else 0
             elif engine == "libstrix":
                 # a safetensors checkpoint folder (thinkingmachines/Inkling-2-Mini): present once its config and the
                 # DSpark draft are there; fleet reports the reservation, not this size, as the model's memory
@@ -719,6 +731,7 @@ else:
                 "vision": f[2] != "-",
                 "bytes": nbytes, "present": present,
                 "abliterated": f[1].startswith("abliterated/"),
+                "recipe": (_recipes.get("recipes") or {}).get(f[0]),
             })
 
 # Installed GGUFs that no preset covers (first shard only; vision projectors and control vectors are not models).

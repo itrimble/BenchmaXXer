@@ -35,6 +35,7 @@ LIBSTRIX_SCRIPT = ('s=~/projects/bosgame/guide/scripts/libstrix-serve.sh; '
                    '[ -x "$s" ] || { echo "libstrix-serve.sh is not installed on this host" >&2; exit 2; }; ')
 LIBSTRIX_DIR = re.compile(r"libstrix/[A-Za-z0-9._-]{1,80}")
 HALOGEN_FILE = re.compile(r"halogen/[A-Za-z0-9._+/-]{1,160}")
+FLINT_DIR = re.compile(r"/flint(-v[0-9.]+)?-int4$")   # RecursiveSI/flint-int4, flint-v1.1-int4 (Halogen's Flint preview)
 GIB = 2**30
 MODES = ("bench", "regular")  # scripts/machine-mode.py marks a host; "regular" means Ian is coding there
 MODE_FILE = "~/.local/state/bench-suite/mode"
@@ -82,6 +83,8 @@ def quant_info(file, engine=None, nbytes=0, arch=None):
         label = f"EXL3 {m.group(1)} bpw"
     elif engine == "libstrix":
         label = "NVFP4/MXFP8 (libstrix)"   # Inkling 2 Mini's release checkpoint: NVFP4 experts, MXFP8 in layers 20-23
+    elif engine == "Halogen" and FLINT_DIR.search("/" + name):
+        return {"label": "int4 (Flint, Halogen preview)", "bpw": None}
     elif (file or "").endswith(".hgn"):
         label, known_bpw = HALOGEN_CHECKPOINTS.get(name, ("Halogen .hgn", None))
         if known_bpw:
@@ -176,6 +179,7 @@ def probe(host):
             "agent_ready": preset["ctx"] >= AGENT_MIN_CTX, "boxes": preset.get("boxes", 1),
             "recipe_engine": preset.get("recipe_engine") or "llama.cpp",
             "arch": preset.get("arch"), "vision": preset.get("vision", False), "engine": server.get("engine"),
+            "recipe": preset.get("recipe"),
             "vision_live": server.get("vision_live"), "thinking": server.get("thinking"),
             "chat_template_sha256": server.get("chat_template_sha256"), "build_info": server.get("build_info"),
             "file": preset.get("file") or "", "bytes": preset.get("bytes") or 0,
@@ -214,6 +218,7 @@ def probe(host):
         "http_benches": raw.get("http_benches") or [],
         "health": raw.get("health") or {},
         "mode": raw.get("mode") if raw.get("mode") in MODES else "",
+        "daily": raw.get("daily"),   # models/recipes.json: the everyday model and whether it is pinned on every box
     }
 
 
@@ -288,8 +293,8 @@ def _load_libstrix(host, preset, model, status):
 
 def _halogen_checkpoint(model):
     rel = model.get("file") or ""
-    if not HALOGEN_FILE.fullmatch(rel) or ".." in rel or not (rel.endswith(".hgn") or rel.endswith("/flint-int4")):
-        raise ValueError("Halogen preset is not an .hgn checkpoint or the flint-int4 folder under halogen/.")
+    if not HALOGEN_FILE.fullmatch(rel) or ".." in rel or not (rel.endswith(".hgn") or FLINT_DIR.search(rel)):
+        raise ValueError("Halogen preset is not an .hgn checkpoint or a flint[-vX.Y]-int4 folder under halogen/.")
     return rel
 
 

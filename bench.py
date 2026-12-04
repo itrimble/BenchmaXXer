@@ -8,6 +8,7 @@ import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import importlib.util
 import json
+import os
 from pathlib import Path
 import re
 import secrets
@@ -79,6 +80,48 @@ ENGINE_META = [
     {"id": "halogen-flash-server", "name": "Halogen", "formats": "HGN1 checkpoint + ngram table (container)",
      "summary": "Rootless Podman server for the Qwen3.8 Flash Next v2 checkpoint. It does not load the Unsloth GGUF."},
 ]
+
+
+RECIPES = Path.home() / "projects" / "bosgame" / "guide" / "models" / "recipes.json"
+
+
+def lab_settings():
+    """The two lab-wide switches in recipes.json: the everyday model (pinned on every box or not) and whether a
+    model's benchmark tasks are split across boxes. {} when the file is missing."""
+    try:
+        data = json.loads(RECIPES.read_text())
+    except (OSError, ValueError):
+        return {}
+    return {"daily": data.get("daily") or {}, "benchmark": data.get("benchmark") or {}}
+
+
+def set_daily_pin(payload):
+    """POST /lab/daily {"pin_all_boxes": bool} and/or {"split_across_boxes": bool}.
+    pin_all_boxes: whether the everyday model stays loaded on every box (the loader refuses to evict it, and each box's
+    router reloads it when the box is empty) or may be swapped out like any other model. split_across_boxes: whether
+    the benchmark queue deals one model's tasks across every box with a running worker. recipes.json is synced to both
+    boxes; the probe and the queue read it on their next look (seconds)."""
+    pin, split = payload.get("pin_all_boxes"), payload.get("split_across_boxes")
+    if pin is None and split is None:
+        raise ValueError("Send pin_all_boxes or split_across_boxes.")
+    for name, value in (("pin_all_boxes", pin), ("split_across_boxes", split)):
+        if value is not None and not isinstance(value, bool):
+            raise ValueError(f"{name} must be true or false.")
+    if not RECIPES.is_file() or RECIPES.is_symlink():
+        raise ValueError("recipes.json is missing on this Mac.")
+    data = json.loads(RECIPES.read_text())
+    if pin is not None:
+        daily = data.get("daily") or {}
+        if not daily.get("model"):
+            raise ValueError("recipes.json names no everyday model.")
+        daily["pin_all_boxes"] = pin
+        data["daily"] = daily
+    if split is not None:
+        data["benchmark"] = dict(data.get("benchmark") or {}, split_across_boxes=split)
+    tmp = RECIPES.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(data, indent=2) + "\n")
+    os.replace(tmp, RECIPES)
+    return {"ok": True, **lab_settings()}
 
 
 def _load_engines_snapshot():
@@ -1259,6 +1302,14 @@ def web(hosts, port, recorder_on=True, watch_only=False, autoplay_on=True):
                 with ThreadPoolExecutor(max_workers=len(hosts)) as pool:
                     samples = list(pool.map(fleet.live_vitals, hosts))
                 self.send_json(200, {"hosts": samples})
+            elif path == "/serving":   # latest scripts/serving/serving_bench.py result, copied to ~/bench-data/serving
+                found = sorted((Path.home() / "bench-data" / "serving").glob("serving-*.json"))
+                if not found:
+                    return self.send_json(404, {"error": "No serving benchmark yet: run scripts/serving/serving_bench.py on a box and copy the JSON to ~/bench-data/serving/."})
+                try:
+                    return self.send_json(200, json.loads(found[-1].read_text()))
+                except (OSError, ValueError) as error:
+                    return self.send_json(500, {"error": f"Unreadable serving result: {error}"})
             elif path == "/lab-map":   # lab_map.py: live scan of both hosts, cached ten minutes; ?force=1 rescans
                 import lab_map
                 qs = parse_qs(query, max_num_fields=4)
@@ -1306,7 +1357,7 @@ def web(hosts, port, recorder_on=True, watch_only=False, autoplay_on=True):
                 except Exception:
                     storage_inv = None
                 self.send_json(200, {
-                    "benchmarks": CATALOG, "hosts": statuses, "pairs": pairs(statuses),
+                    "benchmarks": CATALOG, "hosts": statuses, "pairs": pairs(statuses), "lab_settings": lab_settings(),
                     "engines": engine_inventory(statuses),
                     "sweeps": lab_intel.load_sweep_benchmarks(statuses),
                     "model_meta": lab_intel.load_model_catalog(),
@@ -1334,6 +1385,13 @@ def web(hosts, port, recorder_on=True, watch_only=False, autoplay_on=True):
                 if not 0 < length <= limit:
                     raise ValueError("Invalid request length.")
                 payload = json.loads(self.rfile.read(length))
+                if self.path == "/lab/daily":   # pin the everyday model on every box, or let boxes swap it (recipes.json)
+                    if origin != f"http://{self.headers.get('Host')}":
+                        return self.send_json(403, {"error": "Changing the everyday model needs a same-origin browser request."})
+                    try:
+                        return self.send_json(200, set_daily_pin(payload))
+                    except ValueError as error:
+                        return self.send_json(400, {"error": str(error)})
                 if self.path == "/code/run":
                     if origin != f"http://{self.headers.get('Host')}":
                         return self.send_json(403, {"error": "Code actions require a same-origin browser request."})
