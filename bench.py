@@ -1069,7 +1069,7 @@ def web(hosts, port, recorder_on=True, watch_only=False, autoplay_on=True):
                 return self.send_json(403, {"error": "Unexpected Host header"})
             path, _, query = self.path.partition("?")
             if path == "/terminal/status":
-                return self.send_json(200, {"available": not watch_only, "programs": ["shell", "opencode", "claude", "grok", "deepseek"] if not watch_only else []})
+                return self.send_json(200, {"available": not watch_only, "programs": ["shell", "opencode", "claude", "grok", "deepseek", "minimax"] if not watch_only else []})
             if path == "/events":
                 return stream.serve_events(self, query, hosts, sampler)
             host_act = HOST_ACTION_ROUTE.match(path)

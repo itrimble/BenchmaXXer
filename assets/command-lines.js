@@ -24,6 +24,7 @@
   let available = false;
   let programs = [];
   const HARNESSES = [["opencode", "OpenCode"], ["claude", "Claude"], ["grok", "Grok"], ["deepseek", "DeepSeek"]];
+  const HARNESS_NAMES = { opencode: "OpenCode", claude: "Claude", grok: "Grok", deepseek: "DeepSeek", minimax: "MiniMax" };
 
   const paneEls = [0, 1].map(index => {
     const el = node("div", { className: "cl-pane" });
@@ -78,6 +79,10 @@
     if (keysBar) keysBar.hidden = !current;
     if (!current) {
       statusEl.textContent = "No session open";
+      return;
+    }
+    if (current.host === "mac") {
+      statusEl.textContent = "Session open · MiniMax · this Mac";
       return;
     }
     const host = (state.data?.hosts || []).find(h => h.host === current.host);
@@ -141,7 +146,7 @@
   }
 
   function closeSession(session) {
-    const kind = session.program === "shell" ? "shell" : (HARNESSES.find(([id]) => id === session.program)?.[1] || session.program);
+    const kind = session.program === "shell" ? "shell" : (HARNESS_NAMES[session.program] || session.program);
     if (!confirm(`Close ${kind} on ${session.host}? Its foreground process may stop.`)) return;
     session.stopped = true;
     if (session.token) post("/terminal/close", { session: session.token }).catch(() => {});
@@ -199,8 +204,10 @@
     }
     const id = ++nextId;
     let label;
-    if (program !== "shell") {
-      label = `${HARNESSES.find(([id]) => id === program)?.[1] || program} ${host}`;
+    if (program === "minimax") {
+      label = "MiniMax (this Mac)";
+    } else if (program !== "shell") {
+      label = `${HARNESS_NAMES[program] || program} ${host}`;
     } else {
       const count = (shellCounts.get(host) || 0) + 1;
       shellCounts.set(host, count);
@@ -298,17 +305,16 @@
         choice.addEventListener("click", () => { details.open = false; openSession(host, id); });
         menu.append(choice);
       }
-      const mini = node("button", {
-        type: "button", textContent: "MiniMax · Write Code",
-        title: "MiniMax runs on this Mac. Opens the MiniMax agent in Write Code.",
-      });
-      mini.addEventListener("click", () => {
-        details.open = false;
-        window.dispatchEvent(new CustomEvent("lab:use-agent", { detail: "minimax" }));
-      });
-      menu.append(mini);
       details.append(menu);
       buttons.push(details);
+    }
+    if (programs.includes("minimax")) {
+      const mini = node("button", {
+        type: "button", className: "cl-add", textContent: "+ MiniMax",
+        title: "Open a MiniMax chat on this Mac",
+      });
+      mini.addEventListener("click", () => openSession("mac", "minimax"));
+      buttons.push(mini);
     }
     addsEl.replaceChildren(...buttons);
   }

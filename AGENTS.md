@@ -210,8 +210,10 @@ update the comment's date.
   `DEEPSEEK_API_KEY` on the host.
   `POST /code/agent/stream` is the NDJSON version the page uses: it streams deltas for the local and MiniMax
   agents, and a status then the result for the host CLIs. The Write Code preview is client-side and sandboxed; it
-  supports HTML, SVG, Markdown, CSS, JavaScript, JSON and text. Run remains Python-only. All of these are refused
-  on a `--watch-only` server. Load, reload and unload change
+  supports HTML, SVG, Markdown, CSS, JavaScript, JSON and text. Run remains Python-only.
+  Terminal programs are `shell`, `opencode`, `claude`, `grok`, `deepseek` (the `dsh-tui` profile) and `minimax`.
+  The first five run on the named host; `minimax` runs locally on this Mac under the synthetic host `mac` through
+  `scripts/minimax-repl.py` and `mmx`. All of these are refused on a `--watch-only` server. Load, reload and unload change
   shared machines; ask first.
 - This directory is a local git checkout. `git status` is the source of truth for the branch and for uncommitted files. Keep a copy of anything you replace, and report every file you changed. Do not commit `artifacts/` or `receipts/`.
 

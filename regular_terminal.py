@@ -7,6 +7,8 @@ import secrets
 import json
 import struct
 import subprocess
+import sys
+from pathlib import Path
 import termios
 import threading
 
@@ -37,7 +39,7 @@ finally:
 
 class Session:
     def __init__(self, host, cols, rows, program="shell"):
-        if program not in ("shell", "opencode", "claude", "grok", "deepseek"):
+        if program not in ("shell", "opencode", "claude", "grok", "deepseek", "minimax"):
             raise ValueError("Unknown terminal program.")
         self.lock = threading.Lock()
         self.data = bytearray()
@@ -47,16 +49,21 @@ class Session:
         try:
             self.resize(cols, rows)
             env = {**os.environ, "TERM": "xterm-256color", "COLORTERM": "truecolor"}
-            argv = ["ssh", "-tt", "-o", "BatchMode=yes", "-o", "ConnectTimeout=6",
-                    "-o", "ControlMaster=no", "-o", "ControlPath=none", host]
-            harness = {
-                "opencode": "exec opencode",
-                "claude": "exec claude",
-                "grok": "exec grok",
-                "deepseek": "exec dsh tui",
-            }.get(program)
-            if harness:
-                argv.append('export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"; ' + harness)
+            if host == "mac":
+                if program != "minimax":
+                    raise ValueError("This Mac only offers the MiniMax chat.")
+                argv = [sys.executable, str(Path(__file__).resolve().parent / "scripts" / "minimax-repl.py")]
+            else:
+                argv = ["ssh", "-tt", "-o", "BatchMode=yes", "-o", "ConnectTimeout=6",
+                        "-o", "ControlMaster=no", "-o", "ControlPath=none", host]
+                harness = {
+                    "opencode": "exec opencode",
+                    "claude": "exec claude",
+                    "grok": "exec grok",
+                    "deepseek": "exec dsh dsh-tui",
+                }.get(program)
+                if harness:
+                    argv.append('export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"; ' + harness)
             self.process = subprocess.Popen(
                 argv,
                 stdin=slave, stdout=slave, stderr=slave, env=env, start_new_session=True, close_fds=True)
@@ -119,7 +126,7 @@ class Session:
 
 class Terminals:
     def __init__(self, hosts):
-        self.hosts = set(hosts)
+        self.hosts = set(hosts) | {"mac"}
         self.sessions = {}
         self.lock = threading.Lock()
 
@@ -138,7 +145,7 @@ class Terminals:
             if host not in self.hosts:
                 raise ValueError("Unknown host.")
             program = payload.get("program", "shell")
-            if program not in ("shell", "opencode", "claude", "grok", "deepseek"):
+            if program not in ("shell", "opencode", "claude", "grok", "deepseek", "minimax"):
                 raise ValueError("Unknown terminal program.")
             with self.lock:
                 if len(self.sessions) >= 12:

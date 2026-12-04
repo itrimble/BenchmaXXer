@@ -106,6 +106,14 @@ class CodePageTests(unittest.TestCase):
     def test_stream_route_exists(self):
         self.assertIn('/code/agent/stream', (ROOT / "bench.py").read_text())
 
+    def test_minimax_and_deepseek_terminals_are_wired(self):
+        terminal = (ROOT / "regular_terminal.py").read_text()
+        self.assertIn('"deepseek": "exec dsh dsh-tui"', terminal)
+        self.assertIn('if host == "mac"', terminal)
+        self.assertIn("minimax-repl.py", terminal)
+        self.assertTrue((ROOT / "scripts" / "minimax-repl.py").exists())
+        self.assertIn('"minimax"', (ROOT / "bench.py").read_text())
+
     def test_markdown_uses_the_bundled_renderer(self):
         script = (ROOT / "assets" / "code-workspace.js").read_text()
         self.assertIn("window.markdownit", script)
