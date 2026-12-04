@@ -108,12 +108,12 @@ class CodePageTests(unittest.TestCase):
 
     def test_opencode_and_grok_model_pickers_are_wired(self):
         terminal = (ROOT / "regular_terminal.py").read_text()
-        self.assertIn("opencode mini --model lab/", terminal)
-        self.assertIn("GROK_MODELS", terminal)
-        self.assertIn("grok -m", terminal)
+        self.assertIn("exec opencode-lab mini", terminal)
+        self.assertIn("grok_models(host).get(model)", terminal)
+        self.assertIn("exec grok-lab", terminal)
         cli = (ROOT / "assets" / "command-lines.js").read_text()
         self.assertIn("fillModelMenu", cli)
-        self.assertIn("LAB_MODELS", cli)
+        self.assertIn('request("/lab/models")', cli)
 
     def test_minimax_and_deepseek_terminals_are_wired(self):
         terminal = (ROOT / "regular_terminal.py").read_text()

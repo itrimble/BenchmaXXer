@@ -36,32 +36,19 @@ finally:
 '''
 
 
-class Session:
-    GROK_MODELS = {
-        "halogen-qwen3.8-flash-next": "lab-halogen",
-        "flash-next": "lab-flash-next",
-        "flash-next-strata": "lab-flash-next-strata",
-        "flash-next-vk": "lab-flash-next-vk",
-        "flash-next-vk-dflash": "lab-flash-next-vk-dflash",
-        "gemma4-heretic": "lab-gemma4-heretic",
-        "gemma4-heretic-q6k": "lab-gemma4-heretic-q6k",
-        "gemma4-heretic-q8": "lab-gemma4-heretic-q8",
-        "glm-flash": "lab-glm-flash",
-        "glm-flash-fast": "lab-glm",
-        "glm-flash-2box": "lab-glm-flash-2box",
-        "glm-flash-2box-fast": "lab-glm-flash-2box-fast",
-        "inkling2-mini": "lab-inkling2-mini",
-        "inkling2-mini-agent": "lab-inkling2-mini-agent",
-        "inkling2-mini-fast": "lab-inkling2-mini-fast",
-        "libstrix-inkling2-mini": "lab-libstrix",
-        "mellum": "lab-mellum",
-        "qwen27b-bf16": "lab-qwen27b-bf16",
-        "qwen27b-q4k": "lab-qwen27b-q4k",
-        "qwen27b-q6k": "lab-qwen27b-q6k",
-        "qwen27b-q8": "lab-qwen27b",
-        "deepseek41-flash": "lab-dsv41",
-    }
+def grok_models(host):
+    """Read only valid lab model IDs and launch keys from this host's Grok configuration."""
+    script = """import json, pathlib, tomllib
+cfg = tomllib.loads((pathlib.Path.home()/'.grok/config.toml').read_text())
+print(json.dumps({v['model']: k for k, v in cfg.get('model', {}).items()
+                  if isinstance(v, dict) and v.get('base_url', '').rstrip('/') == 'http://127.0.0.1:18150/v1'
+                  and isinstance(v.get('model'), str)}))"""
+    rows = json.loads(fleet.ssh(host, "python3 -", stdin=script, timeout=8))
+    safe = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,80}")
+    return {model: key for model, key in rows.items() if safe.fullmatch(model) and safe.fullmatch(key)}
 
+
+class Session:
     def __init__(self, host, cols, rows, program="shell", model=None):
         if program not in ("shell", "opencode", "claude", "grok", "deepseek", "minimax"):
             raise ValueError("Unknown terminal program.")
@@ -85,12 +72,12 @@ class Session:
                 "minimax": "exec mise exec -- mcode",
             }
             if program == "opencode" and model:
-                harness_map["opencode"] = f"exec opencode mini --model lab/{model}"
+                harness_map["opencode"] = f"LAB_MODEL={model} exec opencode-lab mini"
             if program == "grok" and model:
-                key = self.GROK_MODELS.get(model)
+                key = grok_models(host).get(model)
                 if not key:
                     raise ValueError("That model is not configured for Grok.")
-                harness_map["grok"] = f"exec grok -m {key}"
+                harness_map["grok"] = f"LAB_MODEL={key} exec grok-lab"
             harness = harness_map.get(program)
             if harness:
                 argv.append('export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"; ' + harness)

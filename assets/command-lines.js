@@ -25,32 +25,6 @@
   let programs = [];
   const HARNESSES = [["opencode", "OpenCode"], ["claude", "Claude"], ["grok", "Grok"], ["deepseek", "DeepSeek"], ["minimax", "MiniMax"]];
   const HARNESS_NAMES = { opencode: "OpenCode", claude: "Claude", grok: "Grok", deepseek: "DeepSeek", minimax: "MiniMax" };
-  const MODEL_NAMES = {
-    "halogen-qwen3.8-flash-next": "Halogen Qwen3.8 Flash-Next",
-    "flash-next": "Qwen3.8 Flash-Next",
-    "flash-next-strata": "Flash-Next · Strata",
-    "flash-next-vk": "Flash-Next · Vulkan",
-    "flash-next-vk-dflash": "Flash-Next · Vulkan + DFlash",
-    "gemma4-heretic": "Gemma 4 26B A4B",
-    "gemma4-heretic-q6k": "Gemma 4 · Q6_K",
-    "gemma4-heretic-q8": "Gemma 4 · Q8",
-    "glm-flash": "GLM-5.3 Flash · 16K",
-    "glm-flash-fast": "GLM-5.3 Flash",
-    "glm-flash-2box": "GLM-5.3 Flash · 2-box",
-    "glm-flash-2box-fast": "GLM-5.3 Flash · 2-box fast",
-    "inkling2-mini": "Inkling 2 Mini",
-    "inkling2-mini-agent": "Inkling 2 Mini · agent",
-    "inkling2-mini-fast": "Inkling 2 Mini · fast",
-    "libstrix-inkling2-mini": "Inkling 2 Mini · libstrix",
-    "mellum": "Mellum 2.1 12B",
-    "qwen27b-bf16": "Qwen3.8 27B · bf16",
-    "qwen27b-q4k": "Qwen3.8 27B · Q4_K",
-    "qwen27b-q6k": "Qwen3.8 27B · Q6_K",
-    "qwen27b-q8": "Qwen3.8 27B · Q8",
-    "deepseek41-flash": "DeepSeek V4.1 Flash",
-  };
-  const LAB_MODELS = Object.keys(MODEL_NAMES);
-
   const paneEls = [0, 1].map(index => {
     const el = node("div", { className: "cl-pane" });
     el.dataset.pane = String(index);
@@ -303,14 +277,6 @@
   splitBtn.addEventListener("click", () => setSplit(!split));
   clearBtn.addEventListener("click", () => (activeForPane(focusedPane) || active)?.term.clear());
 
-  function modelStatus(host, id) {
-    const entry = (state.data?.hosts || []).find(h => h.host === host)?.models?.find(m => m.preset === id);
-    if (!entry) return "";
-    if (entry.state === "running") return "running";
-    if (entry.present) return "installed";
-    return "elsewhere";
-  }
-
   function fillHarnessMenu(menu, host, details, harnesses) {
     menu.replaceChildren();
     for (const [id, name] of harnesses) {
@@ -326,26 +292,35 @@
     }
   }
 
-  function fillModelMenu(menu, host, program, harnessName, details, harnesses) {
+  async function fillModelMenu(menu, host, program, harnessName, details, harnesses) {
     const back = node("button", { type: "button", className: "cl-menu-back", textContent: "← Back" });
     back.addEventListener("click", () => fillHarnessMenu(menu, host, details, harnesses));
     const title = node("div", { className: "cl-menu-title", textContent: `${harnessName} · ${host}` });
     const def = node("button", { type: "button", textContent: "Default model", title: "Open with the harness default" });
     def.addEventListener("click", () => { details.open = false; openSession(host, program); });
-    const models = LAB_MODELS.map(id => {
-      const status = modelStatus(host, id);
-      const button = node("button", {
-        type: "button",
-        textContent: `${MODEL_NAMES[id]}${status ? ` · ${status}` : ""}`,
-        title: id,
+    const loading = node("div", { className: "cl-menu-title", textContent: "Loading models…" });
+    menu.replaceChildren(back, title, def, loading);
+    try {
+      const [catalog, configured] = await Promise.all([
+        request("/lab/models"),
+        program === "grok" ? request("/terminal/models?host=" + encodeURIComponent(host)) : null,
+      ]);
+      if (!menu.contains(loading)) return;
+      const allowed = configured && new Set(configured.models);
+      const buttons = catalog.models.filter(m => !allowed || allowed.has(m.id)).map(model => {
+        const status = [model.status, ...(model.hosts || [])].join(" · ");
+        const button = node("button", { type: "button", textContent: model.id + " · " + status,
+          disabled: model.status === "unavailable", title: model.owned_by });
+        button.addEventListener("click", () => {
+          details.open = false;
+          openSession(host, program, model.id, model.id);
+        });
+        return button;
       });
-      button.addEventListener("click", () => {
-        details.open = false;
-        openSession(host, program, id, MODEL_NAMES[id]);
-      });
-      return button;
-    });
-    menu.replaceChildren(back, title, def, ...models);
+      menu.replaceChildren(back, title, def, ...buttons);
+    } catch {
+      loading.textContent = "Model catalog unavailable";
+    }
     menu.scrollTop = 0;
   }
 
