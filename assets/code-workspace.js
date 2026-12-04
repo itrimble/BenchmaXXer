@@ -33,9 +33,11 @@
 
   let targetHost = "strix1";
   let targetModel = "";
-  let selectedModel = localStorage.getItem("benchmaxxer.agent.model") || "";
+  let preferredModel = localStorage.getItem("benchmaxxer.agent.model") || "";
+  let selectedModel = "";
   let panel = "agent";
   let available = false;
+  let workTimer = null;
 
   let files = {};
   try { files = JSON.parse(localStorage.getItem(FILES_KEY) || "{}") || {}; } catch { files = {}; }
@@ -207,13 +209,18 @@
   };
 
   let routerEntries = [];
+  let refreshingModels = false;
   async function refreshRouterModels() {
+    if (refreshingModels) return;
+    refreshingModels = true;
     try {
       const { models } = await request("/lab/models");
       routerEntries = models.map(m => ({ id: m.id, running: m.status === "running",
         status: m.status, host: (m.hosts || []).join(", "), engine: m.owned_by, boxes: m.boxes }));
     } catch {
       routerEntries = routerEntries.map(m => ({ ...m, status: "stale", running: false }));
+    } finally {
+      refreshingModels = false;
     }
     target();
   }
@@ -349,7 +356,7 @@
     runBtn.disabled = !available || !isPython();
     previewToggle.disabled = !previewable(currentFile);
     modelSelect.disabled = id !== "local";
-    sendBtn.disabled = !available || (id === "local" && !selectedModel);
+    sendBtn.disabled = workTimer !== null || !available || (id === "local" && !selectedModel);
     document.querySelector("#code-agent-model").textContent = agentLabel();
     if (!available) {
       note.textContent = "This dashboard is watch-only. Open the terminal-enabled dashboard to run code or send prompts.";
@@ -388,10 +395,11 @@
     const host = hosts.find(h => h.host === targetSelect.value) || hosts[0];
     targetHost = host?.host || "strix1";
     const entries = buildModels();
-    if (!selectedModel && !localStorage.getItem("benchmaxxer.agent.model")) {
-      selectedModel = entries.find(e => e.running)?.id || entries.find(e => e.status === "loadable")?.id || "";
+    if (!preferredModel) {
+      preferredModel = entries.find(e => e.running)?.id || entries.find(e => e.status === "loadable")?.id || "";
     }
-    if (!entries.some(e => e.id === selectedModel && ["running", "loadable"].includes(e.status))) selectedModel = "";
+    selectedModel = entries.some(e => e.id === preferredModel && ["running", "loadable"].includes(e.status))
+      ? preferredModel : "";
     modelSelect.value = selectedModel;
     targetModel = selectedModel;
     document.querySelector("#code-output-host").textContent = targetHost;
@@ -427,7 +435,6 @@
     }
   });
 
-  let workTimer = null;
   let workStart = 0;
   let workChars = 0;
   function paintStatus(state, label) {
@@ -678,7 +685,7 @@
 
   agentSelect.addEventListener("change", paintAvailability);
   modelSelect.addEventListener("change", () => {
-    selectedModel = modelSelect.value;
+    preferredModel = selectedModel = modelSelect.value;
     try { localStorage.setItem("benchmaxxer.agent.model", selectedModel); } catch { /* storage may be unavailable */ }
     targetModel = selectedModel;
     paintAvailability();
