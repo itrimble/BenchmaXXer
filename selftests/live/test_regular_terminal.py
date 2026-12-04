@@ -16,7 +16,17 @@ class TerminalTests(unittest.TestCase):
                 terminals.dispatch("open", {"host": "strix1", "cols": 80, "rows": 24, "program": "opencode; id"})
             session.assert_not_called()
             terminals.dispatch("open", {"host": "strix1", "cols": 80, "rows": 24, "program": "opencode"})
-            session.assert_called_once_with("strix1", 80, 24, "opencode")
+            session.assert_called_once_with("strix1", 80, 24, "opencode", None)
+
+    def test_model_is_passed_only_to_model_harnesses(self):
+        terminals = regular_terminal.Terminals(["strix1"])
+        with patch.object(regular_terminal, "Session") as session:
+            terminals.dispatch("open", {"host": "strix1", "cols": 80, "rows": 24,
+                                        "program": "opencode", "model": "mellum"})
+            session.assert_called_once_with("strix1", 80, 24, "opencode", "mellum")
+            with self.assertRaises(ValueError):
+                terminals.dispatch("open", {"host": "strix1", "cols": 80, "rows": 24,
+                                            "program": "minimax", "model": "mellum"})
 
     def test_host_validation_precedes_process_launch(self):
         terminals = regular_terminal.Terminals(["strix1"])

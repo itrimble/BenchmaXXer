@@ -213,7 +213,8 @@ update the comment's date.
   supports HTML, SVG, Markdown, CSS, JavaScript, JSON and text. Run remains Python-only.
   Terminal programs are `shell`, `opencode`, `claude`, `grok`, `deepseek` (the `dsh-tui` profile) and `minimax`
   (MiniMax Code `mcode`, launched through `mise exec -- mcode`). All run on the named strix host and are refused on
-  a `--watch-only` server. Load, reload and unload change
+  a `--watch-only` server. OpenCode and Grok accept a lab preset: OpenCode runs `opencode mini --model lab/<preset>`,
+  Grok maps the preset to its `lab-*` config key and runs `grok -m <key>`; the picker lists the 22 lab presets. Load, reload and unload change
   shared machines; ask first.
 - This directory is a local git checkout. `git status` is the source of truth for the branch and for uncommitted files. Keep a copy of anything you replace, and report every file you changed. Do not commit `artifacts/` or `receipts/`.
 

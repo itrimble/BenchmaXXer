@@ -3,6 +3,7 @@ import base64
 import fcntl
 import os
 import pty
+import re
 import secrets
 import json
 import struct
@@ -36,9 +37,36 @@ finally:
 
 
 class Session:
-    def __init__(self, host, cols, rows, program="shell"):
+    GROK_MODELS = {
+        "halogen-qwen3.8-flash-next": "lab-halogen",
+        "flash-next": "lab-flash-next",
+        "flash-next-strata": "lab-flash-next-strata",
+        "flash-next-vk": "lab-flash-next-vk",
+        "flash-next-vk-dflash": "lab-flash-next-vk-dflash",
+        "gemma4-heretic": "lab-gemma4-heretic",
+        "gemma4-heretic-q6k": "lab-gemma4-heretic-q6k",
+        "gemma4-heretic-q8": "lab-gemma4-heretic-q8",
+        "glm-flash": "lab-glm-flash",
+        "glm-flash-fast": "lab-glm",
+        "glm-flash-2box": "lab-glm-flash-2box",
+        "glm-flash-2box-fast": "lab-glm-flash-2box-fast",
+        "inkling2-mini": "lab-inkling2-mini",
+        "inkling2-mini-agent": "lab-inkling2-mini-agent",
+        "inkling2-mini-fast": "lab-inkling2-mini-fast",
+        "libstrix-inkling2-mini": "lab-libstrix",
+        "mellum": "lab-mellum",
+        "qwen27b-bf16": "lab-qwen27b-bf16",
+        "qwen27b-q4k": "lab-qwen27b-q4k",
+        "qwen27b-q6k": "lab-qwen27b-q6k",
+        "qwen27b-q8": "lab-qwen27b",
+        "deepseek41-flash": "lab-dsv41",
+    }
+
+    def __init__(self, host, cols, rows, program="shell", model=None):
         if program not in ("shell", "opencode", "claude", "grok", "deepseek", "minimax"):
             raise ValueError("Unknown terminal program.")
+        if model is not None and (program not in ("opencode", "grok") or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", str(model))):
+            raise ValueError("Invalid terminal model.")
         self.lock = threading.Lock()
         self.data = bytearray()
         self.offset = 0
@@ -49,13 +77,21 @@ class Session:
             env = {**os.environ, "TERM": "xterm-256color", "COLORTERM": "truecolor"}
             argv = ["ssh", "-tt", "-o", "BatchMode=yes", "-o", "ConnectTimeout=6",
                     "-o", "ControlMaster=no", "-o", "ControlPath=none", host]
-            harness = {
+            harness_map = {
                 "opencode": "exec opencode",
                 "claude": "exec claude",
                 "grok": "exec grok",
                 "deepseek": "exec dsh dsh-tui",
                 "minimax": "exec mise exec -- mcode",
-            }.get(program)
+            }
+            if program == "opencode" and model:
+                harness_map["opencode"] = f"exec opencode mini --model lab/{model}"
+            if program == "grok" and model:
+                key = self.GROK_MODELS.get(model)
+                if not key:
+                    raise ValueError("That model is not configured for Grok.")
+                harness_map["grok"] = f"exec grok -m {key}"
+            harness = harness_map.get(program)
             if harness:
                 argv.append('export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"; ' + harness)
             self.process = subprocess.Popen(
@@ -139,12 +175,15 @@ class Terminals:
             if host not in self.hosts:
                 raise ValueError("Unknown host.")
             program = payload.get("program", "shell")
+            model = payload.get("model")
             if program not in ("shell", "opencode", "claude", "grok", "deepseek", "minimax"):
                 raise ValueError("Unknown terminal program.")
+            if model is not None and (program not in ("opencode", "grok") or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", str(model))):
+                raise ValueError("Invalid terminal model.")
             with self.lock:
                 if len(self.sessions) >= 12:
                     raise ValueError("Terminal session limit reached.")
-                session = Session(host, payload.get("cols"), payload.get("rows"), program)
+                session = Session(host, payload.get("cols"), payload.get("rows"), program, model)
                 token = secrets.token_urlsafe(32)
                 self.sessions[token] = session
             return {"session": token}

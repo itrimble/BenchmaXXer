@@ -106,6 +106,15 @@ class CodePageTests(unittest.TestCase):
     def test_stream_route_exists(self):
         self.assertIn('/code/agent/stream', (ROOT / "bench.py").read_text())
 
+    def test_opencode_and_grok_model_pickers_are_wired(self):
+        terminal = (ROOT / "regular_terminal.py").read_text()
+        self.assertIn("opencode mini --model lab/", terminal)
+        self.assertIn("GROK_MODELS", terminal)
+        self.assertIn("grok -m", terminal)
+        cli = (ROOT / "assets" / "command-lines.js").read_text()
+        self.assertIn("fillModelMenu", cli)
+        self.assertIn("LAB_MODELS", cli)
+
     def test_minimax_and_deepseek_terminals_are_wired(self):
         terminal = (ROOT / "regular_terminal.py").read_text()
         self.assertIn('"deepseek": "exec dsh dsh-tui"', terminal)

@@ -5244,6 +5244,7 @@ body[data-focus-view="regular"] .contextbar { display: none; }
   flex-direction: column;
 }
 .cl-menu button {
+  flex: none;
   padding: .32rem .5rem;
   border: 0;
   border-radius: .25rem;
@@ -5460,3 +5461,8 @@ body[data-focus-view="regular"] .code-output { flex: 0 0 clamp(9rem, 24vh, 15rem
   /* A horizontally clipped row was hiding the harness menu. Let it wrap and show. */
   .cl-adds { flex-wrap: wrap; overflow: visible; }
 }
+.cl-menu { max-height: 60vh; overflow-y: auto; }
+.cl-menu-title { padding: .35rem .5rem; color: #8da1b2; font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; }
+.cl-menu-back { color: var(--dim) !important; }
+.cl-menu-back:hover { color: var(--text) !important; }
+.cl-menu-back { position: sticky; top: 0; z-index: 1; background: #0b131a; }

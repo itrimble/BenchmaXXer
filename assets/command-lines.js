@@ -25,6 +25,31 @@
   let programs = [];
   const HARNESSES = [["opencode", "OpenCode"], ["claude", "Claude"], ["grok", "Grok"], ["deepseek", "DeepSeek"], ["minimax", "MiniMax"]];
   const HARNESS_NAMES = { opencode: "OpenCode", claude: "Claude", grok: "Grok", deepseek: "DeepSeek", minimax: "MiniMax" };
+  const MODEL_NAMES = {
+    "halogen-qwen3.8-flash-next": "Halogen Qwen3.8 Flash-Next",
+    "flash-next": "Qwen3.8 Flash-Next",
+    "flash-next-strata": "Flash-Next · Strata",
+    "flash-next-vk": "Flash-Next · Vulkan",
+    "flash-next-vk-dflash": "Flash-Next · Vulkan + DFlash",
+    "gemma4-heretic": "Gemma 4 26B A4B",
+    "gemma4-heretic-q6k": "Gemma 4 · Q6_K",
+    "gemma4-heretic-q8": "Gemma 4 · Q8",
+    "glm-flash": "GLM-5.3 Flash · 16K",
+    "glm-flash-fast": "GLM-5.3 Flash",
+    "glm-flash-2box": "GLM-5.3 Flash · 2-box",
+    "glm-flash-2box-fast": "GLM-5.3 Flash · 2-box fast",
+    "inkling2-mini": "Inkling 2 Mini",
+    "inkling2-mini-agent": "Inkling 2 Mini · agent",
+    "inkling2-mini-fast": "Inkling 2 Mini · fast",
+    "libstrix-inkling2-mini": "Inkling 2 Mini · libstrix",
+    "mellum": "Mellum 2.1 12B",
+    "qwen27b-bf16": "Qwen3.8 27B · bf16",
+    "qwen27b-q4k": "Qwen3.8 27B · Q4_K",
+    "qwen27b-q6k": "Qwen3.8 27B · Q6_K",
+    "qwen27b-q8": "Qwen3.8 27B · Q8",
+    "deepseek41-flash": "DeepSeek V4.1 Flash",
+  };
+  const LAB_MODELS = Object.keys(MODEL_NAMES);
 
   const paneEls = [0, 1].map(index => {
     const el = node("div", { className: "cl-pane" });
@@ -81,8 +106,8 @@
       statusEl.textContent = "No session open";
       return;
     }
-    if (current.program !== "shell" && current.program !== "opencode") {
-      statusEl.textContent = `Session open · ${HARNESS_NAMES[current.program] || current.program} · ${current.host}`;
+    if ((current.program !== "shell" && current.program !== "opencode") || current.modelName) {
+      statusEl.textContent = `Session open · ${HARNESS_NAMES[current.program] || current.program}${current.modelName ? ` · ${current.modelName}` : ""} · ${current.host}`;
       return;
     }
     const host = (state.data?.hosts || []).find(h => h.host === current.host);
@@ -168,7 +193,7 @@
     updateStatus();
   }
 
-  async function openSession(host, program, forcePane = null) {
+  async function openSession(host, program, model = null, modelName = "", forcePane = null) {
     if (!available) return;
     let pane = 0;
     if (forcePane !== null) {
@@ -197,7 +222,7 @@
     screen.addEventListener("pointerdown", () => { if (window.matchMedia("(pointer: coarse)").matches) term.focus(); });
     let opened;
     try {
-      opened = await post("/terminal/open", { host, cols: term.cols, rows: term.rows, program });
+      opened = await post("/terminal/open", { host, cols: term.cols, rows: term.rows, program, model: model || undefined });
     } catch (error) {
       term.write(`\r\n[Could not open terminal: ${error.message}]\r\n`);
       return;
@@ -205,7 +230,7 @@
     const id = ++nextId;
     let label;
     if (program !== "shell") {
-      label = `${HARNESS_NAMES[program] || program} ${host}`;
+      label = `${HARNESS_NAMES[program] || program} ${host}${modelName ? ` · ${modelName}` : ""}`;
     } else {
       const count = (shellCounts.get(host) || 0) + 1;
       shellCounts.set(host, count);
@@ -221,7 +246,7 @@
       closeSession(session);
     });
     tab.append(close);
-    const session = { id, host, program, label, term, fit, screen, tab, pane, token: opened.session, cursor: 0, stopped: false, queue: Promise.resolve() };
+    const session = { id, host, program, model, modelName, label, term, fit, screen, tab, pane, token: opened.session, cursor: 0, stopped: false, queue: Promise.resolve() };
     sessions.set(id, session);
     updatePanes();
     tab.addEventListener("click", () => select(session));
@@ -264,7 +289,7 @@
         } else {
           const names = (state.data?.hosts || []).map(h => h.host);
           const other = names.find(name => name !== (leftActive?.host || targetHost));
-          if (other) openSession(other, "shell", 1);
+          if (other) openSession(other, "shell", null, "", 1);
         }
       } else {
         const right = activeForPane(1) || sessionsInPane(1).pop();
@@ -277,6 +302,52 @@
   }
   splitBtn.addEventListener("click", () => setSplit(!split));
   clearBtn.addEventListener("click", () => (activeForPane(focusedPane) || active)?.term.clear());
+
+  function modelStatus(host, id) {
+    const entry = (state.data?.hosts || []).find(h => h.host === host)?.models?.find(m => m.preset === id);
+    if (!entry) return "";
+    if (entry.state === "running") return "running";
+    if (entry.present) return "installed";
+    return "elsewhere";
+  }
+
+  function fillHarnessMenu(menu, host, details, harnesses) {
+    menu.replaceChildren();
+    for (const [id, name] of harnesses) {
+      const choice = node("button", { type: "button", textContent: name, title: `Open ${name} on ${host}` });
+      if (id === "opencode" || id === "grok") {
+        choice.textContent = `${name} …`;
+        choice.title = `Choose a model for ${name} on ${host}`;
+        choice.addEventListener("click", () => fillModelMenu(menu, host, id, name, details, harnesses));
+      } else {
+        choice.addEventListener("click", () => { details.open = false; openSession(host, id); });
+      }
+      menu.append(choice);
+    }
+  }
+
+  function fillModelMenu(menu, host, program, harnessName, details, harnesses) {
+    const back = node("button", { type: "button", className: "cl-menu-back", textContent: "← Back" });
+    back.addEventListener("click", () => fillHarnessMenu(menu, host, details, harnesses));
+    const title = node("div", { className: "cl-menu-title", textContent: `${harnessName} · ${host}` });
+    const def = node("button", { type: "button", textContent: "Default model", title: "Open with the harness default" });
+    def.addEventListener("click", () => { details.open = false; openSession(host, program); });
+    const models = LAB_MODELS.map(id => {
+      const status = modelStatus(host, id);
+      const button = node("button", {
+        type: "button",
+        textContent: `${MODEL_NAMES[id]}${status ? ` · ${status}` : ""}`,
+        title: id,
+      });
+      button.addEventListener("click", () => {
+        details.open = false;
+        openSession(host, program, id, MODEL_NAMES[id]);
+      });
+      return button;
+    });
+    menu.replaceChildren(back, title, def, ...models);
+    menu.scrollTop = 0;
+  }
 
   function buildAdds() {
     if (!available) {
@@ -298,11 +369,7 @@
       const details = node("details", { className: "cl-harness" });
       details.append(node("summary", { className: "cl-add", textContent: `+ Agent ${host}` }));
       const menu = node("div", { className: "cl-menu" });
-      for (const [id, name] of harnesses) {
-        const choice = node("button", { type: "button", textContent: name, title: `Open ${name} on ${host}` });
-        choice.addEventListener("click", () => { details.open = false; openSession(host, id); });
-        menu.append(choice);
-      }
+      fillHarnessMenu(menu, host, details, harnesses);
       details.append(menu);
       buttons.push(details);
     }
@@ -348,6 +415,8 @@
   syncKeyboardOffset();
 
   document.addEventListener("click", event => {
+    // A menu button can replace the menu contents, detaching the click target.
+    if (!event.target.isConnected) return;
     document.querySelectorAll(".cl-harness[open]").forEach(details => {
       if (!details.contains(event.target)) details.open = false;
     });
