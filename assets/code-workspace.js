@@ -206,59 +206,34 @@
     minimax: { name: "MiniMax", hint: "MiniMax rewrites the file from this Mac; Run executes it on the target machine." },
   };
 
-  const MODEL_NAMES = {
-    "halogen-qwen3.8-flash-next": "Halogen Qwen3.8 Flash-Next",
-    "glm-flash-fast": "GLM-5.3 Flash (fast)",
-    "glm-flash": "GLM-5.3 Flash",
-    "glm-flash-2box": "GLM-5.3 Flash (2-box)",
-    "glm-flash-2box-fast": "GLM-5.3 Flash (2-box, fast)",
-    "flash-next": "Qwen3.8 Flash-Next",
-    "flash-next-vk": "Qwen3.8 Flash-Next (Vulkan)",
-    "flash-next-vk-dflash": "Qwen3.8 Flash-Next (Vulkan + DFlash)",
-    "flash-next-strata": "Qwen3.8 Flash-Next (Strata)",
-    "inkling2-mini": "Inkling 2 Mini",
-    "inkling2-mini-agent": "Inkling 2 Mini (agent)",
-    "inkling2-mini-fast": "Inkling 2 Mini (fast)",
-    "libstrix-inkling2-mini": "Inkling 2 Mini (libstrix)",
-    "qwen27b-q8": "Qwen3.8 27B (Q8)",
-    "qwen27b-q6k": "Qwen3.8 27B (Q6_K)",
-    "qwen27b-q4k": "Qwen3.8 27B (Q4_K)",
-    "qwen27b-bf16": "Qwen3.8 27B (bf16)",
-    "gemma4-heretic": "Gemma 4 26B A4B",
-    "gemma4-heretic-q6k": "Gemma 4 26B A4B (Q6_K)",
-    "gemma4-heretic-q8": "Gemma 4 26B A4B (Q8)",
-    "mellum": "Mellum 2.1 12B",
-    "deepseek41-flash": "DeepSeek V4.1 Flash",
-    "strixfold-deepseek-v4.1-flash": "DeepSeek V4.1 Flash (StrixFold)",
-  };
-  function modelEntries() {
-    const seen = new Map();
-    for (const host of state.data?.hosts || []) {
-      for (const model of host.models || []) {
-        const id = model.preset;
-        if (!id) continue;
-        const entry = seen.get(id) || { id, model, running: false, host: null };
-        if (model.state === "running") { entry.running = true; entry.host = host.host; entry.model = model; }
-        seen.set(id, entry);
-      }
+  let routerEntries = [];
+  async function refreshRouterModels() {
+    try {
+      const { models } = await request("/lab/models");
+      routerEntries = models.map(m => ({ id: m.id, running: m.status === "running",
+        status: m.status, host: (m.hosts || []).join(", "), engine: m.owned_by, boxes: m.boxes }));
+    } catch {
+      routerEntries = routerEntries.map(m => ({ ...m, status: "stale", running: false }));
     }
-    return [...seen.values()].sort((a, b) => (Number(b.running) - Number(a.running)) || a.id.localeCompare(b.id));
+    target();
+  }
+  function modelEntries() {
+    return routerEntries;
   }
   function modelLabel(entry) {
-    const name = MODEL_NAMES[entry.id] || entry.id;
-    const quant = entry.model?.quant?.label;
-    const state = entry.running ? `running · ${entry.host}` : "loadable";
-    return `${name}${quant ? ` · ${quant}` : ""} · ${state}`;
+    const placement = entry.boxes > 1 ? `requires ${entry.boxes} boxes` : entry.host;
+    return [entry.id, entry.status, placement].filter(Boolean).join(" · ");
   }
   function buildModels() {
     const entries = modelEntries();
-    const signature = entries.map(e => `${e.id}:${e.running ? e.host : ""}`).join("|");
+    const signature = entries.map(modelLabel).join("|");
     if (modelSelect.dataset.signature !== signature) {
       modelSelect.dataset.signature = signature;
       const previous = selectedModel;
       modelSelect.replaceChildren(...entries.map(entry => {
         const option = document.createElement("option");
         option.value = entry.id;
+        option.disabled = entry.status === "unavailable" || entry.status === "stale";
         option.textContent = modelLabel(entry);
         return option;
       }));
@@ -413,12 +388,11 @@
     const host = hosts.find(h => h.host === targetSelect.value) || hosts[0];
     targetHost = host?.host || "strix1";
     const entries = buildModels();
-    if (entries.length && (!selectedModel || !entries.some(entry => entry.id === selectedModel))) {
-      selectedModel = host?.models?.find(m => m.state === "running")?.preset
-        || entries.find(entry => entry.running)?.id
-        || entries[0]?.id || "";
+    if (!selectedModel && !localStorage.getItem("benchmaxxer.agent.model")) {
+      selectedModel = entries.find(e => e.running)?.id || entries.find(e => e.status === "loadable")?.id || "";
     }
-    if (entries.length) modelSelect.value = selectedModel;
+    if (!entries.some(e => e.id === selectedModel && ["running", "loadable"].includes(e.status))) selectedModel = "";
+    modelSelect.value = selectedModel;
     targetModel = selectedModel;
     document.querySelector("#code-output-host").textContent = targetHost;
     const shown = output.textContent.trim();
@@ -714,5 +688,7 @@
   window.addEventListener("DOMContentLoaded", autoPreview, { once: true });
   target();
   checkAvailability();
+  refreshRouterModels();
+  setInterval(refreshRouterModels, 15000);
   setInterval(target, 3000);
 })();

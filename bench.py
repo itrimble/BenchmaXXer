@@ -938,6 +938,14 @@ def code_agent(hosts, payload):
         return code_agent_minimax(name, code, payload, mode)
     return code_agent_cli(hosts, name, code, payload, mode, agent)
 
+def router_models():
+    with urllib.request.urlopen("http://127.0.0.1:18150/v1/models", timeout=5) as response:
+        rows = json.load(response)["data"]
+    if not isinstance(rows, list) or len({r["id"] for r in rows}) != len(rows):
+        raise ValueError("incomplete router catalog")
+    return rows
+
+
 def web(hosts, port, recorder_on=True, watch_only=False, autoplay_on=True):
     jobs, lock = {}, threading.Lock()
     auto = {
@@ -1068,6 +1076,19 @@ def web(hosts, port, recorder_on=True, watch_only=False, autoplay_on=True):
             if self.headers.get("Host") not in allowed:
                 return self.send_json(403, {"error": "Unexpected Host header"})
             path, _, query = self.path.partition("?")
+            if path == "/terminal/models":
+                host = (parse_qs(query).get("host") or [""])[0]
+                if watch_only or host not in hosts:
+                    return self.send_json(403, {"error": "Host unavailable."})
+                try:
+                    return self.send_json(200, {"models": sorted(regular_terminal.grok_models(host))})
+                except (OSError, ValueError, subprocess.TimeoutExpired):
+                    return self.send_json(503, {"error": "Grok configuration unavailable."})
+            if path == "/lab/models":
+                try:
+                    return self.send_json(200, {"models": router_models()})
+                except (OSError, ValueError, KeyError, TypeError):
+                    return self.send_json(503, {"error": "Lab catalog unavailable."})
             if path == "/terminal/status":
                 return self.send_json(200, {"available": not watch_only, "programs": ["shell", "opencode", "claude", "grok", "deepseek", "minimax"] if not watch_only else []})
             if path == "/events":
