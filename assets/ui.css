@@ -5456,3 +5456,7 @@ body[data-focus-view="regular"] .code-output { flex: 0 0 clamp(9rem, 24vh, 15rem
 @media (pointer: coarse), (max-width: 52rem) {
   .cl-panes { margin-bottom: 6rem; }
 }
+@media (pointer: coarse), (max-width: 52rem) {
+  /* A horizontally clipped row was hiding the harness menu. Let it wrap and show. */
+  .cl-adds { flex-wrap: wrap; overflow: visible; }
+}

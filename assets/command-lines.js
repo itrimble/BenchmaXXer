@@ -298,6 +298,15 @@
         choice.addEventListener("click", () => { details.open = false; openSession(host, id); });
         menu.append(choice);
       }
+      const mini = node("button", {
+        type: "button", textContent: "MiniMax · Write Code",
+        title: "MiniMax runs on this Mac. Opens the MiniMax agent in Write Code.",
+      });
+      mini.addEventListener("click", () => {
+        details.open = false;
+        window.dispatchEvent(new CustomEvent("lab:use-agent", { detail: "minimax" }));
+      });
+      menu.append(mini);
       details.append(menu);
       buttons.push(details);
     }
