@@ -116,7 +116,7 @@ class CodePageTests(unittest.TestCase):
         for token in ('id="cmode-write"', 'id="cmode-terminal"', 'id="code-buffer"', 'id="code-send"', 'id="code-run"',
                       'id="code-agent-select"', 'value="claude"', 'value="grok"', 'value="deepseek"', 'value="minimax"',
                       'id="code-filename"', 'id="code-file-menu"', 'id="code-preview-toggle"', 'id="code-preview"',
-                      'id="code-model-select"'):
+                      'id="code-model-select"', 'id="cl-keys"'):
             self.assertIn(token, html)
 
 

@@ -10,6 +10,8 @@
   const noteEl = document.querySelector("#cl-note");
   const splitBtn = document.querySelector("#cl-split");
   const clearBtn = document.querySelector("#cl-clear");
+  const keysBar = document.querySelector("#cl-keys");
+  const keyboardBtn = document.querySelector("#cl-keyboard");
   if (!tabsEl || !panesEl) return;
 
   const sessions = new Map();
@@ -26,7 +28,9 @@
   const paneEls = [0, 1].map(index => {
     const el = node("div", { className: "cl-pane" });
     el.dataset.pane = String(index);
-    el.addEventListener("mousedown", () => setFocus(index));
+    const focusPane = () => setFocus(index);
+    el.addEventListener("mousedown", focusPane);
+    el.addEventListener("pointerdown", focusPane);
     panesEl.append(el);
     return el;
   });
@@ -54,6 +58,16 @@
     return activeByPane.get(index) || null;
   }
 
+  function revealActive() {
+    const session = activeForPane(focusedPane) || active;
+    if (!session || !session.screen || session.screen.hidden) return;
+    const bar = keysBar ? keysBar.offsetHeight : 0;
+    const viewport = window.visualViewport?.height || window.innerHeight;
+    const rect = session.screen.getBoundingClientRect();
+    const overlap = rect.bottom - (viewport - bar - 8);
+    if (overlap > 0) window.scrollBy(0, overlap);
+  }
+
   function bytes(b64) {
     return Uint8Array.from(atob(b64), c => c.charCodeAt(0));
   }
@@ -61,6 +75,7 @@
   function updateStatus() {
     const current = activeForPane(focusedPane) || active;
     clearBtn.disabled = !current || !available;
+    if (keysBar) keysBar.hidden = !current;
     if (!current) {
       statusEl.textContent = "No session open";
       return;
@@ -87,7 +102,7 @@
     setFocus(session.pane);
     requestAnimationFrame(() => {
       for (const s of sessions.values()) if (!s.screen.hidden) s.fit.fit();
-      session.term.focus();
+      if (!window.matchMedia("(pointer: coarse)").matches) session.term.focus();
     });
   }
 
@@ -160,7 +175,8 @@
     const screen = node("div", { className: "cl-screen", role: "tabpanel" });
     paneEls[pane].append(screen);
     const term = new Terminal({
-      cursorBlink: true, scrollback: 10000, fontSize: 14,
+      cursorBlink: true, scrollback: 10000,
+      fontSize: window.matchMedia("(max-width: 52rem)").matches ? 12 : 14,
       fontFamily: '"FiraCode Nerd Font Mono", "MesloLGS Nerd Font Mono", monospace',
       theme: { background: "#0a1016" },
     });
@@ -168,6 +184,12 @@
     term.loadAddon(fit);
     term.open(screen);
     fit.fit();
+    const touch = node("button", { type: "button", className: "cl-touch", textContent: "Tap to type" });
+    touch.addEventListener("click", () => { term.focus(); touch.hidden = true; });
+    screen.append(touch);
+    screen.addEventListener("focusin", () => { touch.hidden = true; setTimeout(revealActive, 50); });
+    screen.addEventListener("focusout", () => { touch.hidden = false; });
+    screen.addEventListener("pointerdown", () => { if (window.matchMedia("(pointer: coarse)").matches) term.focus(); });
     let opened;
     try {
       opened = await post("/terminal/open", { host, cols: term.cols, rows: term.rows, program });
@@ -298,6 +320,27 @@
     clearBtn.disabled = !available;
     buildAdds();
   }
+
+  const KEYS = { esc: "\x1b", tab: "\t", ctrlc: "\x03", enter: "\r", up: "\x1b[A", down: "\x1b[B", right: "\x1b[C", left: "\x1b[D" };
+  keysBar.addEventListener("click", event => {
+    const key = event.target.closest("button[data-key]")?.dataset.key;
+    const session = activeForPane(focusedPane) || active;
+    if (!key || !session) return;
+    send(session, "input", { data: KEYS[key] });
+    session.term.focus();
+    setTimeout(revealActive, 50);
+  });
+  keyboardBtn.addEventListener("click", () => (activeForPane(focusedPane) || active)?.term.focus());
+
+  function syncKeyboardOffset() {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const offset = Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop);
+    document.documentElement.style.setProperty("--kb-offset", `${Math.round(offset)}px`);
+  }
+  window.visualViewport?.addEventListener("resize", () => { syncKeyboardOffset(); setTimeout(revealActive, 80); });
+  window.visualViewport?.addEventListener("scroll", syncKeyboardOffset);
+  syncKeyboardOffset();
 
   document.addEventListener("click", event => {
     document.querySelectorAll(".cl-harness[open]").forEach(details => {

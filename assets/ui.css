@@ -5344,3 +5344,115 @@ body[data-focus-view="regular"] .code-output { flex: 0 0 clamp(9rem, 24vh, 15rem
 .code-save:hover { background: color-mix(in srgb, var(--teal) 10%, transparent); }
 .code-side-head .code-agent-pick { width: 100%; }
 .code-side-head .code-agent-pick select { flex: 1; min-width: 0; max-width: 100%; }
+
+/* ---- Touch: phones and tablets get real hit areas, an input bar and tap-to-type ------------------ */
+.cl-keys { display: none; }
+.cl-touch { display: none; }
+.cl-screen { position: relative; }
+@media (pointer: coarse), (max-width: 52rem) {
+  button, summary, select, .cl-tab, .cl-add { touch-action: manipulation; }
+  .cl-add, .code-mode, .mini, .code-primary, #cl-split, #cl-clear, .cl-keys button {
+    min-height: 40px;
+  }
+  .cl-add, .cl-tab, .code-mode { padding: .48rem .7rem; }
+  .cl-tab { font-size: .8rem; }
+  .cl-tab-x { min-width: 1.4rem; min-height: 1.4rem; display: inline-flex; align-items: center; justify-content: center; }
+  .cl-menu button { min-height: 44px; font-size: .85rem; }
+  .cl-harness summary { min-height: 40px; display: inline-flex; align-items: center; }
+  .code-agent-pick select, #code-prompt, #code-buffer, #code-filename,
+  .code-compose textarea, .cl-keys button, #code-target-select {
+    font-size: 16px;
+  }
+  #code-buffer { line-height: 1.5; }
+  .cl-keys {
+    display: flex;
+    gap: .3rem;
+    position: sticky;
+    bottom: 0;
+    z-index: 16;
+    padding: .35rem .2rem max(.35rem, env(safe-area-inset-bottom));
+    background: #0b1116;
+    border-top: 1px solid var(--line);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .cl-keys::-webkit-scrollbar { display: none; }
+  .cl-keys button {
+    flex: none;
+    min-width: 2.6rem;
+    padding: .3rem .55rem;
+    border: 1px solid var(--line-strong);
+    border-radius: .35rem;
+    background: #121b23;
+    color: var(--text);
+    font: 600 .8rem/1 ui-monospace, Menlo, monospace;
+    cursor: pointer;
+  }
+  .cl-keys button:active { background: #1d2a35; color: var(--teal); }
+  .cl-touch {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: color-mix(in srgb, #0a1016 72%, transparent);
+    color: var(--teal);
+    font: 600 .85rem/1.2 ui-monospace, Menlo, monospace;
+    letter-spacing: .04em;
+    backdrop-filter: blur(1px);
+  }
+  .cl-touch[hidden] { display: none; }
+  .cl-panes { min-height: 60dvh; }
+  .cl-panes.single .cl-pane { min-height: 60dvh; }
+  .cl-panes:not(.single) .cl-pane { min-height: 42dvh; }
+  .xterm .xterm-viewport { -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+  .primary-nav a { min-height: 40px; display: inline-flex; align-items: center; }
+  .code-editor-head .mini, .code-editor-head .code-primary { min-height: 38px; }
+  .code-side-head .code-agent-pick { width: 100%; }
+}
+@media (max-width: 52rem) {
+  .code-editor-head { flex-wrap: wrap; gap: .35rem; }
+  .code-editor-head .code-target { margin-left: 0; }
+  .code-editor-head #code-preview-toggle,
+  .code-editor-head #code-run { margin-left: 0; }
+  .code-editor-body.previewing { flex-direction: column; }
+  .code-editor-body.previewing #code-buffer { min-height: 45dvh; }
+  .code-editor-body.previewing .code-preview {
+    flex: 0 0 45dvh;
+    min-height: 45dvh;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .code-compose .code-primary { width: 100%; }
+  .code-modebar { flex-wrap: wrap; }
+}
+@media (pointer: coarse), (max-width: 52rem) {
+  .cl-keys { flex-wrap: wrap; overflow: visible; }
+  .cl-keys button { min-width: 3rem; }
+  .cl-tab-x { min-width: 2rem; min-height: 2rem; }
+  .code-agent-pick select, #code-target-select, #code-filename { min-height: 40px; }
+  .code-editor-head .mini, .code-editor-head .code-primary { min-height: 40px; }
+  .code-log { max-height: 9rem; }
+}
+.cl-keys[hidden] { display: none; }
+@media (pointer: coarse), (max-width: 52rem) {
+  .cl-adds { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .cl-adds::-webkit-scrollbar { display: none; }
+  .cl-adds > * { flex: none; }
+}
+@media (pointer: coarse), (max-width: 52rem) {
+  .cl-toolbar #cl-split { margin-left: auto; }
+}
+@media (pointer: coarse), (max-width: 52rem) {
+  .cl-keys { bottom: var(--kb-offset, 0px); }
+  .cl-toolbar #cl-split { display: none; }
+}
+@media (pointer: coarse) {
+  .appbar { padding-top: max(.55rem, env(safe-area-inset-top)); }
+  .main-body { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+}
+@media (pointer: coarse), (max-width: 52rem) {
+  .cl-panes { margin-bottom: 6rem; }
+}
