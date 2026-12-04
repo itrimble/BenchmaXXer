@@ -702,14 +702,6 @@
   window.addEventListener("resize", syncAppbarHeight);
   syncAppbarHeight();
 
-  window.addEventListener("lab:use-agent", event => {
-    const agent = event.detail;
-    if (!AGENTS[agent]) return;
-    agentSelect.value = agent;
-    setMode("write");
-    paintAvailability();
-    promptBox.focus();
-  });
   agentSelect.addEventListener("change", paintAvailability);
   modelSelect.addEventListener("change", () => {
     selectedModel = modelSelect.value;

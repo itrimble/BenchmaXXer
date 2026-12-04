@@ -23,7 +23,7 @@
   let split = false;
   let available = false;
   let programs = [];
-  const HARNESSES = [["opencode", "OpenCode"], ["claude", "Claude"], ["grok", "Grok"], ["deepseek", "DeepSeek"]];
+  const HARNESSES = [["opencode", "OpenCode"], ["claude", "Claude"], ["grok", "Grok"], ["deepseek", "DeepSeek"], ["minimax", "MiniMax"]];
   const HARNESS_NAMES = { opencode: "OpenCode", claude: "Claude", grok: "Grok", deepseek: "DeepSeek", minimax: "MiniMax" };
 
   const paneEls = [0, 1].map(index => {
@@ -81,8 +81,8 @@
       statusEl.textContent = "No session open";
       return;
     }
-    if (current.host === "mac") {
-      statusEl.textContent = "Session open · MiniMax · this Mac";
+    if (current.program !== "shell" && current.program !== "opencode") {
+      statusEl.textContent = `Session open · ${HARNESS_NAMES[current.program] || current.program} · ${current.host}`;
       return;
     }
     const host = (state.data?.hosts || []).find(h => h.host === current.host);
@@ -204,9 +204,7 @@
     }
     const id = ++nextId;
     let label;
-    if (program === "minimax") {
-      label = "MiniMax (this Mac)";
-    } else if (program !== "shell") {
+    if (program !== "shell") {
       label = `${HARNESS_NAMES[program] || program} ${host}`;
     } else {
       const count = (shellCounts.get(host) || 0) + 1;
@@ -307,14 +305,6 @@
       }
       details.append(menu);
       buttons.push(details);
-    }
-    if (programs.includes("minimax")) {
-      const mini = node("button", {
-        type: "button", className: "cl-add", textContent: "+ MiniMax",
-        title: "Open a MiniMax chat on this Mac",
-      });
-      mini.addEventListener("click", () => openSession("mac", "minimax"));
-      buttons.push(mini);
     }
     addsEl.replaceChildren(...buttons);
   }

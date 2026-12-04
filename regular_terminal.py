@@ -7,8 +7,6 @@ import secrets
 import json
 import struct
 import subprocess
-import sys
-from pathlib import Path
 import termios
 import threading
 
@@ -49,21 +47,17 @@ class Session:
         try:
             self.resize(cols, rows)
             env = {**os.environ, "TERM": "xterm-256color", "COLORTERM": "truecolor"}
-            if host == "mac":
-                if program != "minimax":
-                    raise ValueError("This Mac only offers the MiniMax chat.")
-                argv = [sys.executable, str(Path(__file__).resolve().parent / "scripts" / "minimax-repl.py")]
-            else:
-                argv = ["ssh", "-tt", "-o", "BatchMode=yes", "-o", "ConnectTimeout=6",
-                        "-o", "ControlMaster=no", "-o", "ControlPath=none", host]
-                harness = {
-                    "opencode": "exec opencode",
-                    "claude": "exec claude",
-                    "grok": "exec grok",
-                    "deepseek": "exec dsh dsh-tui",
-                }.get(program)
-                if harness:
-                    argv.append('export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"; ' + harness)
+            argv = ["ssh", "-tt", "-o", "BatchMode=yes", "-o", "ConnectTimeout=6",
+                    "-o", "ControlMaster=no", "-o", "ControlPath=none", host]
+            harness = {
+                "opencode": "exec opencode",
+                "claude": "exec claude",
+                "grok": "exec grok",
+                "deepseek": "exec dsh dsh-tui",
+                "minimax": "exec mise exec -- mcode",
+            }.get(program)
+            if harness:
+                argv.append('export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"; ' + harness)
             self.process = subprocess.Popen(
                 argv,
                 stdin=slave, stdout=slave, stderr=slave, env=env, start_new_session=True, close_fds=True)
@@ -126,7 +120,7 @@ class Session:
 
 class Terminals:
     def __init__(self, hosts):
-        self.hosts = set(hosts) | {"mac"}
+        self.hosts = set(hosts)
         self.sessions = {}
         self.lock = threading.Lock()
 
