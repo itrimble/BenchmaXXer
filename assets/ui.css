@@ -5930,12 +5930,12 @@ html:is([data-theme="industry"], [data-theme="industry-dark"]) .fleet-chip { bac
 .ov-threads { margin: .15rem 0 0; color: var(--dim); font-size: 11px; }
 .overview-host-work {
   height: auto;
-  min-height: 5.4rem;
+  min-height: 6.6rem;
   margin: .15rem 0 0;
   padding-top: .6rem;
   border-top: 1px solid var(--line);
 }
-.overview-jobs-list { max-height: 5.4rem; }
+.overview-jobs-list { max-height: 7.2rem; }
 .overview-host-model { height: auto; min-height: 1.2em; }
 .overview-host-badges { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
 .overview-host-badges:empty { display: none; }
