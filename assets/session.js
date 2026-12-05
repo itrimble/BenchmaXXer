@@ -1582,10 +1582,16 @@ function liveRunsOrdered() {
     const idx = order.indexOf(host);
     return idx >= 0 ? idx : 99;
   };
+  // Real agent runs come before synthetic host jobs (GPU locks, sandboxes) for the same box, so the page opens on
+  // the work a model is doing rather than on a ComfyUI or container log.
+  const synthetic = r => (r.synthetic ? 1 : 0);
   const sorted = runsState.runs
     .filter(r => r.status === "live")
     .slice()
-    .sort((a, b) => (rank(a.host) - rank(b.host)) || String(a.host || "").localeCompare(String(b.host || ""), undefined, { numeric: true }));
+    .sort((a, b) => (synthetic(a) - synthetic(b))
+      || (rank(a.host) - rank(b.host))
+      || (Number(b.started) || 0) - (Number(a.started) || 0)
+      || String(a.host || "").localeCompare(String(b.host || ""), undefined, { numeric: true }));
   const byHost = [];
   for (const run of sorted) {
     if (!byHost.some(x => x.host === run.host)) byHost.push(run);
@@ -1695,7 +1701,8 @@ function runLabel(r) {
 function fillPickers() {
   pickers.forEach((select, i) => {
     const current = sessions[i].runId || "";
-    const options = [["", i ? "— none —" : "Choose a run"], ...runsState.runs.map(r => [r.run_id, runLabel(r)])];
+    const ordered = runsState.runs.slice().sort((a, b) => (a.synthetic ? 1 : 0) - (b.synthetic ? 1 : 0));
+    const options = [["", i ? "— none —" : "Choose a run"], ...ordered.map(r => [r.run_id, runLabel(r)])];
     if (current && !options.some(([id]) => id === current)) {
       const previous = sessions[i].run;
       options.push([current, previous?.run_id === current
@@ -1864,7 +1871,9 @@ let overviewActivitySig = "";
 function renderOverviewActivity(runs, error = false) {
   const box = $("#overview-activity-list");
   if (!box) return;
-  const current = runs.filter(r => r.status === "live");
+  const live = runs.filter(r => r.status === "live");
+  const agents = live.filter(r => !r.synthetic);
+  const current = agents.length ? agents : live;
   const recent = runs.filter(r => r.status !== "live").slice(0, 2);
   const selected = [...current, ...recent];
   const sig = JSON.stringify([error, selected.map(r => [r.run_id, r.host, r.title, r.preset, r.model, r.status])]);
@@ -1895,7 +1904,7 @@ async function refreshRuns() {
     // Batch (matrix) cards were removed from Watch AI Work on 2026-11-26: their ids are throwaway agent labels and
     // finished or abandoned batches never leave. Rankings already lists every run.
     fillPickers();
-    const liveFirst = runsState.runs.find(r => r.status === "live");
+    const liveFirst = liveRunsOrdered()[0] || runsState.runs.find(r => r.status === "live");
     if (!runsState.autoOpened && !sessions[0].runId) {
       runsState.autoOpened = true;
       if (liveFirst) {
