@@ -12,6 +12,8 @@ and keep their own terms. Every licence text named here ships beside the file it
 | icon paths in the page | [Lucide](https://lucide.dev) | ISC, `assets/lucide-LICENSE.txt` |
 | Markdown rendering | [markdown-it](https://github.com/markdown-it/markdown-it) | MIT, `assets/markdown-it-LICENSE.txt` |
 | `space-grotesk.ttf` | [Space Grotesk](https://github.com/floriankarsten/space-grotesk) | SIL Open Font License 1.1, `assets/space-grotesk-OFL.txt` |
+| `assets/fonts/barlow-*.woff2` | [Barlow](https://github.com/jpt/barlow) | SIL Open Font License 1.1, `assets/fonts/OFL.txt` |
+| `assets/fonts/barlow-condensed-*.woff2` | [Barlow Condensed](https://github.com/jpt/barlow) | SIL Open Font License 1.1, `assets/fonts/OFL.txt` |
 
 ## Logos, icons and photos
 

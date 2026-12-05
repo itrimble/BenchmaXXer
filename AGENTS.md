@@ -113,8 +113,24 @@ BENCH_SSH_CONTROL=~/.ssh/bench-cm-t python3 bench.py web --port 8766 --watch-onl
   stop (workspace kept, not scored) instead of resuming.
   The lab honours it too: the recorder skips a marked host, smoke tests and captures are refused there, and a
   manual load/reload/unload answers 409 `REGULAR_MODE:` until the page resends it with `confirm_regular`.
-- Tests: `python3 -m unittest discover -s selftests/telemetry` and `python3 -m unittest discover -s selftests/live`.
-  `llamabench.py run` is GPU work: never run it while a benchmark holds a GPU.
+- Tests: `python3 -m unittest discover -s selftests/telemetry` (19 tests) and `python3 -m unittest discover -s selftests/live`
+  (262 tests). Run both after a change to `bench.py`, `live.py` or `assets/`. `llamabench.py run` is GPU work:
+  never run it while a benchmark holds a GPU.
+- Dashboard settings: `POST /lab/daily` sets `daily.pin_all_boxes` and `benchmark.split_across_boxes` in
+  `recipes.json`. It serialises the read-modify-write on `RECIPES_LOCK` and replaces the file through a unique
+  temporary file (`tempfile.mkstemp`, fsync, `os.replace`); two switches posted together must both land, so do not
+  replace it with an unlocked read-modify-write or a fixed `.tmp` name.
+- Model card (`assets/model.js`): the 980px sheet's three tabs (Model card, Evaluation, Captures) are a real tab list.
+  Left/Right/Home/End move between them, the panel is labelled by the selected tab, and a failed Load/Unload restores
+  the button's enabled state. Values come from `/catalog`; a preset with no saved run shows `not measured`, never a
+  sample number.
+- App shell and assets: `/assets/` is served from a recursive map (`ROOT / "assets").rglob("*")`), which is how
+  `assets/fonts/*.woff2` reaches the page and the service worker. `assets/sw.js` is cache v8 and precaches the shell,
+  including the Overview machine photo; live routes (`/catalog`, `/events`, `/runs`, transcripts, media, artifacts)
+  and every POST bypass the worker. Bump the cache name when you change a shell file.
+- Themes: the four-option menu (Night, Day, Industry, Industry dark) writes `data-theme` on `<html>` and stores
+  `lab.theme`; the boot script applies it before first paint and the Lab map reloads in the matching light or dark
+  palette. Industry uses the bundled Barlow/Barlow Condensed woff2.
 
 ## Host preparation
 
@@ -214,7 +230,7 @@ update the comment's date.
   Terminal programs are `shell`, `opencode`, `claude`, `grok`, `deepseek` (the `dsh-tui` profile) and `minimax`
   (MiniMax Code `mcode`, launched through `mise exec -- mcode`). All run on the named strix host and are refused on
   a `--watch-only` server. OpenCode and Grok accept a lab preset: OpenCode runs `opencode mini --model lab/<preset>`,
-  Grok maps the preset to its `lab-*` config key and runs `grok -m <key>`; the picker lists the 22 lab presets. Load, reload and unload change
+  Grok maps the preset to its `lab-*` config key and runs `grok -m <key>`; the picker lists every preset in the catalog. Load, reload and unload change
   shared machines; ask first.
 - This directory is a local git checkout. `git status` is the source of truth for the branch and for uncommitted files. Keep a copy of anything you replace, and report every file you changed. Do not commit `artifacts/` or `receipts/`.
 

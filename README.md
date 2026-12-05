@@ -110,14 +110,23 @@ Supported agents: Claude Code, Codex, opencode, Grok, dsh, MiniMax Code, pi, Ant
 
 `bench.py web` serves the dashboard as a single page, with no build step:
 
-- **Monitor:** both machines at a glance, agent sessions streamed live, and telemetry: decode and prefill speed,
-  KV cache, GPU activity, memory and Thunderbolt latency.
+- **Overview:** one card per BOSGAME M5 with the product photo, a 2×2 gauge block for CPU, RAM available, GPU pool
+  free and storage free, the current work list, the loaded model, and three actions (open the coding space, watch
+  live activity, open a command line). A Run on strip above the page targets either machine.
+- **Live session:** opens on the agent run a model is doing rather than on a synthetic GPU or sandbox job. The runs
+  explorer counts aborted runs next to done, failed and stale.
+- **Models:** a 980px model card with a `host / preset` header, identity chips, Model card / Evaluation / Captures
+  tabs, a copyable `curl` request and a status, memory and stats rail. Load, unload and stage models with a memory
+  estimate before you commit.
+- **Themes:** Night, Day, Industry and Industry dark from one four-option menu. Barlow and Barlow Condensed are
+  bundled as woff2, so the page makes no web-font requests.
 - **Leaderboard:** ranked strictly by scripted score. Failed, unscored and in-progress runs are shown, not hidden.
-- **Models:** load, unload and stage models on both machines, with a memory estimate before you commit.
 - **Blind judging, Showcase and Lab map:**
   - Blind judging: judge each result without seeing which model made it.
   - Showcase: browse finished apps and run them.
-  - Lab map: see what runs where, from a live scan of each machine.
+  - Lab map: see what runs where, from a live scan of each machine, in the saved light or dark palette.
+- **Offline shell:** the service worker (cache v8) keeps the page, its CSS, JS, images and fonts for opening when the
+  lab cannot be reached. Live readings and POSTs always go to the network.
 
 ### A lab router
 
@@ -255,7 +264,7 @@ Some scorers and media scripts need more, such as numpy, Pillow, Godot, Blender,
 | `judging*.py`, `showcase.py` | blind judging and the Showcase |
 | [`scripts/`](scripts) | machine setup, launchers for the coding CLIs, media tools and rescoring |
 | [`tools/`](tools) | the evaluation kit the scorers share, and the gated web-search tool |
-| [`selftests/`](selftests) | about 470 tests, using the standard library's `unittest` |
+| [`selftests/`](selftests) | five `unittest` suites: live 262, runner 229, telemetry 19, prompt_tuner 11 and media 4 |
 | [`docs/`](docs) | getting started, architecture, the benchmark method, tuning write-ups and the lab manual |
 
 ---
@@ -266,6 +275,8 @@ Some scorers and media scripts need more, such as numpy, Pillow, Godot, Blender,
   game is actually good is what blind judging is for, and that isn't finished.
 - **Each task has been run once so far.** The v3 table above has no repeats and no confidence intervals, so treat a
   difference of a few points as noise.
+- **A routing check and a capture are not scores.** A smoke test proves the prompt reached the model, and a capture
+  saves up to 1024 tokens of its reply locally. Neither is a benchmark result or a tokens-per-second measurement.
 - **The dashboard is built around two specific machines.** The model library, telemetry and lab map expect this
   lab's setup:
   - llama.cpp presets listed in a `presets.tsv` file;
@@ -293,5 +304,5 @@ Some scorers and media scripts need more, such as numpy, Pillow, Godot, Blender,
 ## License
 
 MIT; see [LICENSE](LICENSE). [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists the third-party material and its
-terms: the model icons, the BOSGAME product photo, the Omarchy logo, the font and the CC0 audio. Model weights are not
-included; they are licensed by their makers.
+terms: the model icons, the BOSGAME product photo, the Omarchy logo, the fonts (Space Grotesk, Barlow and Barlow
+Condensed) and the CC0 audio. Model weights are not included; they are licensed by their makers.
