@@ -1721,7 +1721,7 @@ function renderRunsExplorer(force) {
   const body = $("#runs-explorer-body");
   if (!summary || !body) return;
   const runs = runsState.runs || [];
-  const counts = { live: 0, done: 0, failed: 0, stale: 0 };
+  const counts = { live: 0, done: 0, failed: 0, stale: 0, aborted: 0 };
   for (const r of runs) if (r.status in counts) counts[r.status] += 1;
   const parts = Object.entries(counts).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${k}`);
   summary.textContent = runs.length
@@ -1764,6 +1764,7 @@ function renderRunsExplorer(force) {
     ["done", `Done (${counts.done})`],
     ["failed", `Failed (${counts.failed})`],
     ["stale", `Stale (${counts.stale})`],
+    ["aborted", `Aborted (${counts.aborted})`],
   ].map(([key, label]) => node("button", {
     type: "button",
     className: "filter-chip" + (explorerState.status === key ? " active" : ""),
@@ -1871,7 +1872,7 @@ function renderOverviewActivity(runs, error = false) {
   overviewActivitySig = sig;
   if (error) { box.replaceChildren(node("p", { className: "hint", textContent: "Run list unavailable. Open Live session to retry." })); return; }
   if (!selected.length) { box.replaceChildren(node("p", { className: "hint", textContent: "No runs found yet. Live and recent work will appear here." })); return; }
-  const labels = { live: "Running", done: "Completed", failed: "Failed", stale: "Stale" };
+  const labels = { live: "Running", done: "Completed", failed: "Failed", stale: "Stale", aborted: "Aborted" };
   box.replaceChildren(...selected.map(run => node("button", {
     type: "button", className: "overview-activity-row", onclick: () => {
       if (history.replaceState) history.replaceState(null, "", "#session");
