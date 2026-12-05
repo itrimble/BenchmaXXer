@@ -46,7 +46,7 @@ ARCHIVE = ROOT / "receipts"
 SITE_SAVER = Path.home() / "projects" / "aimodels-site" / "tools" / "agent_benchmarks.py"
 RUN_ID = re.compile(r"^[0-9a-f]{16}$")
 TYPES = {".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml",
-         ".webmanifest": "application/manifest+json", ".ttf": "font/ttf"}
+         ".webmanifest": "application/manifest+json", ".ttf": "font/ttf", ".woff2": "font/woff2"}
 RECEIPT_NOTE = (
     "Routing smoke test. The prompt reached this model. "
     "This is not a quality score, and the reply is not stored."
@@ -1009,7 +1009,7 @@ def web(hosts, port, recorder_on=True, watch_only=False, autoplay_on=True):
         "active": [],
     }
     allowed = {f"127.0.0.1:{port}", f"localhost:{port}"}
-    assets = {p.name: p for p in (ROOT / "assets").iterdir() if p.suffix in TYPES}
+    assets = {str(p.relative_to(ROOT / "assets")): p for p in (ROOT / "assets").rglob("*") if p.is_file() and p.suffix in TYPES}
     prompts = {entry["id"]: (ROOT / entry["prompt"]).read_text() for entry in CATALOG}
     sampler = live.Sampler(hosts)
     terminals = regular_terminal.Terminals(hosts)

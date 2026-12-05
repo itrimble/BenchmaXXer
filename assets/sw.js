@@ -2,7 +2,7 @@
 // Only the app shell (the page, its CSS/JS and the images under /assets/) is cached, network first, so a fresh server
 // always wins and the cached copy is used only when the lab cannot be reached. Live data (/catalog, /events, /runs,
 // transcripts, media, artifacts) and every POST pass straight through: the dashboard never shows a cached reading.
-const CACHE = "benchmaxxer-shell-v4";
+const CACHE = "benchmaxxer-shell-v5";
 const SHELL = [
   "/",
   "/manifest.webmanifest",
@@ -17,6 +17,8 @@ const SHELL = [
   "/assets/command-lines.js",
   "/assets/benchmaxxer-logo.png", "/assets/benchmaxxer-mark.png", "/assets/benchmaxxer-favicon.png",
   "/assets/icon-192.png", "/assets/icon-512.png", "/assets/space-grotesk.ttf",
+  "/assets/fonts/barlow-400.woff2", "/assets/fonts/barlow-500.woff2", "/assets/fonts/barlow-700.woff2",
+  "/assets/fonts/barlow-condensed-400.woff2", "/assets/fonts/barlow-condensed-600.woff2",
 ];
 
 self.addEventListener("install", event => {
@@ -34,7 +36,7 @@ self.addEventListener("activate", event => {
 function isShell(url, request) {
   if (request.method !== "GET" || url.origin !== self.location.origin) return false;
   if (request.mode === "navigate") return url.pathname === "/";
-  return url.pathname === "/manifest.webmanifest" || /^\/assets\/[A-Za-z0-9._-]+\.(css|js|png|svg|ttf)$/.test(url.pathname);
+  return url.pathname === "/manifest.webmanifest" || /^\/assets\/[A-Za-z0-9._-]+\.(css|js|png|svg|ttf|woff2)$/.test(url.pathname);
 }
 
 self.addEventListener("fetch", event => {

@@ -398,4 +398,11 @@
   });
   setInterval(() => { buildAdds(); updateStatus(); }, 3000);
   availability();
+
+  // Model card → "Try it in coding space": switch to Command Lines and open OpenCode on that preset.
+  window.openCodingSession = (host, model, name) => {
+    window.lab?.navigateTo?.("regular");
+    window.codeWorkspace?.setMode?.("terminal");
+    openSession(host || "strix1", "opencode", model || null, name || "");
+  };
 })();

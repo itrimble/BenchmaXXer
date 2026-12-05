@@ -24,6 +24,7 @@
     rescan.disabled = true;
     rescan.textContent = "Scanning…";
     frame.addEventListener("load", () => { rescan.disabled = false; rescan.textContent = "Rescan hosts"; watch(); }, { once: true });
-    frame.src = `/lab-map?theme=dark&force=1&t=${Date.now()}`;
+    const light = ["light", "industry"].includes(document.documentElement.dataset.theme);
+    frame.src = `/lab-map?theme=${light ? "light" : "dark"}&force=1&t=${Date.now()}`;
   });
 })();

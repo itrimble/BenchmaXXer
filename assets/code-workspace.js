@@ -698,4 +698,5 @@
   refreshRouterModels();
   setInterval(refreshRouterModels, 15000);
   setInterval(target, 3000);
+  window.codeWorkspace = { setMode };
 })();

@@ -265,3 +265,79 @@ Focus is a 2px focus-blue ring, 2px outside the control. It is the same ring on 
 - **Don't** hide the engine name by clipping the fleet chip.
 - **Don't** put a left stripe on a card that already has a full border and a text label.
 - **Don't** report a routing check as a score.
+
+## Themes
+
+The control beside Alerts offers four themes. The first two are the Instrument Rail system described above; the
+second two are the Industry system imported from Claude Design's `BenchmaXXer v6` canvas (4 Dec 2026).
+
+| Value in `lab.theme` | Label | System | Ground | Corners |
+|---|---|---|---|---|
+| `dark` (default) | Night | Instrument Rail | `#0b0f14` | 0.68rem cards |
+| `light` | Day | Instrument Rail, light tokens | `#edf3f4` | 0.68rem cards |
+| `industry` | Industry | Industry, light | `#f2f2f3` | 0 (2px controls) |
+| `industry-dark` | Industry dark | Industry, dark | `#161d25` | 0 (2px controls) |
+
+`applyTheme()` in `assets/app.js` writes `data-theme` on `<html>`, stores `lab.theme`, updates `meta[theme-color]`,
+and reloads the Lab map in the matching light or dark palette. The boot script in `index.html` applies the stored
+theme before the first paint. `assets/ui.css` maps every existing semantic token (`--bg`, `--panel`, `--line`,
+`--text`, `--dim`, `--teal`, `--drawer-bg`, `--surface-hover`, `--on-teal`) to the Industry palette, then adds
+component overrides for the app bar, cards, leaderboard rows, Code workspace and the model sheet. Terminals keep
+their dark canvas in every theme.
+
+### Industry tokens
+
+- Ground `#f2f2f3`, surface `#e9e9ea`, raised `#f7f7f8`, text `#1d1f20`, muted `#5d5d60`, accent `#5980a6`, divider
+  `#d4d4d7`. Dark: ground `#161d25`, surface `#1d252e`, raised `#232c36`, text `#eceef1`, muted `#8f9aa6`, accent
+  `#94bce3`, divider `#2d3742`.
+- Display face **Barlow Condensed 600**; body **Barlow 400/500/700**. Both are bundled under `assets/fonts/` as
+  woff2 (SIL OFL 1.1, `assets/fonts/OFL.txt`) so the page makes no web-font requests.
+- Body 13px/1.45 in the Industry shell. Card section headings 16px Barlow Condensed with a 1px bottom rule. Labels
+  12px muted. Fact values 12px ui-monospace. Stat values 16px tabular.
+- Status pills come in three sizes: `pill-lg` in the app bar, `pill-md` on rows, `pill-sm` inside cards. The new
+  model card's `not measured` badge is the small size.
+
+### Model card (v6)
+
+The model drawer is now a 980px sheet with a header, a chip row, three tabs, a main column and a sticky right rail.
+
+- Header: 28px square monogram, `host / preset` in mono, a Copy button, then previous/next/close. The architecture
+  name sits underneath.
+- Chips: plain text generation or images, format, engine, ROCm version, quantization, context and host. Each chip
+  has a 7px colour square.
+- Tabs: **Model card** (summary, Details, How to use), **Evaluation (n)** (measured rows, specifications, fit,
+  storage and recipes), **Captures (n)** (saved captures only).
+- Details is a two-column table: 40% muted label, mono value, right-aligned.
+- How to use prints a copyable `curl` request against the lab router at `http://127.0.0.1:18150/v1` and states the
+  503 priority rule.
+- The rail carries state and Load/Unload (44px), the recipe line, "Try it in coding space", memory per machine, and
+  four stat tiles (Runs, Captures, Context, Machine). A `not measured` badge replaces the prototype's `sample data`
+  badge when no run is saved. Values are live; nothing on this sheet is invented.
+- Focus trapping, Escape order (glossary first, then the sheet), prev/next and focus return are unchanged.
+
+### Machine strip
+
+A single bar under the section tabs reads "Live: machine readings" on the left, then one non-wrapping group:
+"Run on" and both host pills. A pill carries the host dot, name, running model and free GTT. Clicking a pill opens
+Run a model and sets that machine as the target. Below 92rem the power/temperature pair drops, below 78rem the
+engine drops, below 66rem the model name shortens, and below 34rem only the dot and host remain. Both pills stay on
+one row; the model name ellipsizes instead.
+
+## Remaining v6 gaps
+
+The export includes more screens than this pass rebuilt. These remain, in rough priority order:
+
+1. **Machine cards.** v6 uses the BOSGAME product photo, segmented gauges, a desktop preview block and a
+   four-button action row. The current cards keep the compact gauges and no photo.
+2. **Leaderboard layout.** v6 has a wide rank table with inline speed bars, thermal column and a bordered Details
+   button. The current table keeps the v5 columns and the score breakdown.
+3. **Benchmarks and Outputs.** v6 merges coverage, captures and timings into one card with tabs; the current app
+   already has tabs but different card geometry and copy.
+4. **Code and Command Lines.** The structure is close; v6's toolbar and model pickers use different spacing and
+   chip treatments. Only the surface colours were ported.
+5. **Load settings.** v6 exposes context, temperature, batch size and flash attention in the model card and saves
+   them as a preset. `/load` accepts no such options, so the card shows the recipe read-only.
+6. **Sample-data labels.** v6 marks prototype values with a `sample data` tag. Production uses `not measured` only
+   where a value is genuinely absent; do not copy prototype numbers.
+7. **Motion.** v6 uses staggered row entrances and a spring slide for the sheet. The current sheet keeps the existing
+   0.18s slide; reduced motion already suppresses it.

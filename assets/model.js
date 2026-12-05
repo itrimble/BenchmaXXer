@@ -345,6 +345,7 @@ function openModelDrawer(presetName, triggerEl) {
   if (triggerEl) lastTrigger = triggerEl;
   const changed = lab.state.model !== presetName;
   lab.state.model = presetName;
+  if (changed) lab.state.drawerTab = "card";
   drawerSig = "";
   const drawer = lab.$("#model-drawer");
   const backdrop = lab.$("#drawer-backdrop");
@@ -394,10 +395,42 @@ function stepModelDrawer(delta) {
   }
 }
 
+function sheetSection(title, ...children) {
+  return lab.node("section", { className: "sheet-section" },
+    lab.node("h3", { textContent: title }),
+    ...children.filter(Boolean));
+}
+
+function sheetFacts(rows) {
+  const body = lab.node("tbody");
+  for (const [key, value] of rows) {
+    body.append(lab.node("tr", {},
+      lab.node("td", { textContent: key }),
+      lab.node("td", {}, typeof value === "string" ? lab.node("span", { textContent: value }) : value)));
+  }
+  return lab.node("table", { className: "sheet-facts" }, body);
+}
+
+function summaryFor(preset, title, hosts, runningHostNames, withFile) {
+  const parts = [];
+  const params = paramSummary(preset);
+  parts.push(params === "—"
+    ? `${title} is served from ${formatOf(preset)}.`
+    : `${title} is ${params} in ${formatOf(preset)}.`);
+  const engine = preset.recipe_engine ? `${preset.recipe_engine}` : "an unreported engine";
+  parts.push(`It runs on ${engine}${typeof preset.ctx === "number" ? ` with a ${lab.k(preset.ctx)} context window` : ""}.`);
+  if (withFile.length) parts.push(`The weights are on ${withFile.join(" and ")}.`);
+  else parts.push("No weight file is recorded on either machine.");
+  if (runningHostNames.length) parts.push(`It is loaded on ${runningHostNames.join(" and ")} and answers through the lab router.`);
+  return parts.join(" ");
+}
+
 function renderModelDrawer(force) {
   const drawer = lab.$("#model-drawer");
   const bodyEl = lab.$("#drawer-body");
   const identEl = lab.$("#drawer-ident");
+  const tagsEl = lab.$("#drawer-tags");
+  const tabsEl = lab.$("#drawer-tabs");
   if (!drawer || !bodyEl || !lab.state.data) return;
   if (!lab.state.model) {
     drawer.hidden = true;
@@ -411,6 +444,8 @@ function renderModelDrawer(force) {
   const hosts = lab.state.data.hosts || [];
   const pairs = lab.state.data.pairs || [];
   const rows = measured(preset.preset);
+  const captures = rows.filter(item => item.kind === "capture");
+  const tab = ["card", "evaluation", "captures"].includes(lab.state.drawerTab) ? lab.state.drawerTab : "card";
 
   const list = lab.state.visiblePresets || [];
   const idx = list.indexOf(preset.preset);
@@ -421,10 +456,11 @@ function renderModelDrawer(force) {
 
   const sig = JSON.stringify({
     p: preset.preset,
+    tab,
     r: rows.map(x => x.id),
     h: hosts.map(h => {
       const m = (h.models || []).find(x => x.preset === preset.preset);
-      return [h.host, h.online, h.gtt_used_gib, h.ram_used_gib, m?.state, m?.running_ctx, m?.engine?.commit];
+      return [h.host, h.online, h.gtt_used_gib, h.gtt_total_gib, h.ram_total_gib, m?.state, m?.present, m?.running_ctx, m?.engine?.commit];
     }),
     pair: pairs.find(x => x.preset === preset.preset)?.state || null,
   });
@@ -434,65 +470,149 @@ function renderModelDrawer(force) {
   const scrollTop = bodyEl.scrollTop;
   const arch = preset.arch || {};
   const title = arch.name || preset.preset;
-  const folder = folderOf(preset);
-  const thinking = typeof arch.thinking === "boolean" ? (arch.thinking ? "Yes" : "No") : "—";
 
-  identEl.replaceChildren(
-    lab.modelIcon(preset),
-    lab.node("div", {},
-      lab.node("h2", { id: "drawer-title", textContent: title }),
-      lab.node("p", { className: "lead", textContent: `${preset.preset} · ${formatOf(preset)}${folder ? " · " + folder : ""}` }))
-  );
-
-  // Quick action strip for running hosts
   const runningHosts = [];
   if (preset.boxes === 2) {
     const pair = pairs.find(x => x.preset === preset.preset && x.state === "running");
-    if (pair) runningHosts.push({ host: "both", label: `Loaded on ${pair.main} + ${pair.worker}` });
+    if (pair) runningHosts.push({ host: "both", label: `Loaded on ${pair.main} + ${pair.worker}`, main: pair.main, worker: pair.worker });
   } else {
     for (const h of hosts) {
       const m = (h.models || []).find(x => x.preset === preset.preset && x.state === "running");
-      if (m) runningHosts.push({ host: h.host, label: `Loaded on ${h.host}` });
+      if (m) runningHosts.push({ host: h.host, label: `Loaded on ${h.host}`, model: m });
     }
   }
-  const actionBar = runningHosts.length ? lab.node("div", { className: "drawer-actions" },
-    ...runningHosts.flatMap(item => [
-      lab.node("span", { className: "state running" }, lab.node("i", { className: "dot" }), item.label),
-      lab.node("button", {
-        type: "button",
-        className: "mini test-btn",
-        textContent: "Test in Run panel",
-        onclick: () => {
-          closeModelDrawer();
-          lab.selectModelToRun?.(item.host, preset.preset);
-        },
-      }),
-    ])
-  ) : null;
+  const runningHostNames = runningHosts.flatMap(item => item.host === "both" ? [item.main, item.worker] : [item.host]);
+  const withFile = hosts.filter(h => (h.models || []).some(m => m.preset === preset.preset && m.present)).map(h => h.host);
+  const hostLabel = runningHostNames.length ? runningHostNames.join(" + ") : (withFile[0] || "lab");
+  const runningModel = runningHosts.find(item => item.model)?.model || null;
+  const presentOn = hosts.filter(h => (h.models || []).some(m => m.preset === preset.preset && m.present));
 
-  // Compact spec tiles
-  const PT = (tech, simple) => (window.plain ? window.plain.t(tech, simple) : tech);
-  const specGrid = lab.node("div", { className: "spec-grid" },
-    lab.node("div", { className: "spec-tile" }, lab.node("span", { textContent: PT("Parameters", "Model size") }), lab.node("b", { textContent: paramSummary(preset) })),
-    lab.node("div", { className: "spec-tile" }, lab.node("span", { textContent: PT("Size on disk", "File size") }), lab.node("b", { textContent: preset.bytes > 0 ? `${(preset.bytes / 1073741824).toFixed(1)} GiB` : "Unknown" })),
-    lab.node("div", { className: "spec-tile" }, lab.node("span", { textContent: PT("Est. memory", "Memory needed") }), lab.node("b", { textContent: preset.present && preset.gib > 0 ? preset.boxes === 2 ? `~${(preset.gib / 2 + 2 * HEADROOM).toFixed(1)} GiB / machine` : `~${(preset.gib + allowanceOf(preset)).toFixed(1)} GiB` : "Unknown" })),
-    lab.node("div", { className: "spec-tile" }, lab.node("span", { textContent: PT("Recipe context", "Memory window") }), lab.node("b", { textContent: typeof preset.ctx === "number" ? lab.k(preset.ctx) : "—" })));
+  const engineText = (runningModel && engineLabel(runningModel.engine))
+    || (() => {
+      const inst = (hosts[0]?.installed_engines || {})[preset.recipe_engine];
+      return preset.recipe_engine ? `${preset.recipe_engine}${inst?.backend ? " · " + inst.backend : ""}` : "";
+    })();
+  const quant = preset.quant || {};
+  const quantText = quant.label ? `${quant.label}${typeof quant.bpw === "number" ? " · " + quant.bpw.toFixed(2) + " bpw" : ""}` : formatOf(preset);
+  const ctxText = typeof preset.ctx === "number" ? lab.k(preset.ctx) : "—";
+  const rocm = (() => {
+    const fromEngine = String(runningModel?.engine?.rocm || runningModel?.engine?.backend || "").match(/ROCm\s+[\d.]+/);
+    if (fromEngine) return fromEngine[0];
+    const backend = String((hosts[0]?.installed_engines || {})[preset.recipe_engine]?.backend || "");
+    const m = backend.match(/ROCm\s+[\d.]+/);
+    return m ? m[0] : "";
+  })();
+  const ramGb = hosts.filter(h => withFile.includes(h.host)).map(h => h.ram_total_gib).find(Number.isFinite);
 
-  // Where it runs cards
-  const fitCards = lab.node("div", { className: "fit-cards" });
-  for (const host of hosts) {
-    const model = (host.models || []).find(item => item.preset === preset.preset) || null;
-    const [verdict, pillCls, detail, fillPct, isOver] = roomFor(host, model);
-    fitCards.append(lab.node("div", { className: "fit-card" },
-      lab.node("div", { className: "fit-card-head" },
-        lab.node("strong", { textContent: host.host }),
-        lab.node("span", { className: "fit-pill " + pillCls, textContent: verdict })),
-      lab.node("div", { className: "room-bar", ariaHidden: "true" },
-        lab.node("i", { className: isOver ? "over" : "", style: `width:${Math.min(100, Math.max(0, fillPct))}%` })),
-      lab.node("div", { className: "small", textContent: detail })));
+  // Header: host / preset, copy, and the architecture name underneath.
+  const copyBtn = lab.node("button", { type: "button", className: "sheet-copy", textContent: "Copy", title: "Copy model id", ariaLabel: "Copy model id" });
+  copyBtn.onclick = () => lab.copyText(preset.preset, copyBtn);
+  identEl.replaceChildren(
+    lab.node("span", { className: "sheet-avatar", textContent: String(title || preset.preset).slice(0, 1).toUpperCase(), ariaHidden: "true" }),
+    lab.node("div", { className: "sheet-ident-text" },
+      lab.node("h2", { id: "drawer-title" },
+        lab.node("span", { className: "sheet-ident-host", textContent: `${hostLabel} / ` }),
+        lab.node("span", { textContent: preset.preset })),
+      lab.node("span", { className: "sheet-ident-sub", textContent: title })),
+    copyBtn);
+
+  // Chips
+  const chips = [["Text generation", "var(--teal)"]];
+  if (preset.vision) chips.push(["Images", "var(--amber)"]);
+  const formatLabel = formatOf(preset);
+  const formatChip = quant.label && /GGUF/.test(formatLabel) ? "GGUF" : formatLabel;
+  if (formatChip && formatChip !== "Format not reported") chips.push([formatChip, "var(--purple)"]);
+  if (preset.recipe_engine) chips.push([preset.recipe_engine, "var(--blue)"]);
+  if (rocm) chips.push([rocm, "var(--dim)"]);
+  if (quant.label) chips.push([quant.label, "var(--amber)"]);
+  chips.push([`${ctxText} context`, "var(--green)"]);
+  if (hostLabel !== "lab") chips.push([hostLabel, "var(--teal)"]);
+  tagsEl.replaceChildren(...chips.map(([text, color]) => lab.node("span", { className: "drawer-tag" },
+    lab.node("i", { style: `background:${color}` }), text)));
+
+  // Tabs
+  const tabDefs = [["card", "Model card", null], ["evaluation", "Evaluation", rows.length], ["captures", "Captures", captures.length]];
+  tabsEl.replaceChildren(...tabDefs.map(([id, label, count]) => {
+    const button = lab.node("button", {
+      type: "button",
+      className: "drawer-tab",
+      role: "tab",
+      textContent: count == null ? label : `${label} (${count})`,
+    });
+    button.dataset.tab = id;
+    button.setAttribute("aria-selected", String(tab === id));
+    button.onclick = () => {
+      lab.state.drawerTab = id;
+      renderModelDrawer(true);
+      requestAnimationFrame(() => lab.$(`#drawer-tabs [data-tab="${id}"]`)?.focus());
+    };
+    return button;
+  }));
+
+  // Model card tab
+  const summarySection = sheetSection("Model summary",
+    lab.node("p", { className: "sheet-summary", textContent: summaryFor(preset, title, hosts, runningHostNames, withFile) }));
+
+  const machineText = withFile.length
+    ? `${withFile.join(" · ")}${Number.isFinite(ramGb) ? ` · ${Math.round(ramGb)} GB unified` : ""}`
+    : "No file recorded";
+  const detailRows = [
+    ["Model ID", preset.preset],
+    ["Engine", engineText || "Not reported"],
+    ["Quantization", quantText],
+    ["Context window", ctxText],
+    ["Machine", machineText],
+    ["Address", "http://127.0.0.1:18150/v1"],
+  ];
+  const detailsSection = sheetSection("Details", sheetFacts(detailRows));
+
+  const snippet = [
+    "curl http://127.0.0.1:18150/v1/chat/completions \\",
+    '  -H "Content-Type: application/json" \\',
+    `  -d '{"model":"${preset.preset}","messages":[{"role":"user","content":"Hello"}]}'`,
+  ].join("\n");
+  const snippetPre = lab.node("pre", { className: "sheet-code", textContent: snippet });
+  const snippetCopy = lab.node("button", { type: "button", className: "sheet-copy", textContent: "Copy command" });
+  snippetCopy.onclick = () => lab.copyText(snippet, snippetCopy);
+  const usageSection = sheetSection("How to use",
+    lab.node("span", { className: "sheet-note", textContent: "Any OpenAI-compatible client works through the lab router. Benchmarks take priority; while one owns a box, its requests return 503." }),
+    snippetPre, snippetCopy);
+
+  // Evaluation tab
+  const bench = lab.node("div", { className: "sheet-section" });
+  bench.append(lab.node("h3", { textContent: `Measured here (${rows.length})` }));
+  if (!rows.length) {
+    bench.append(lab.node("p", { className: "sheet-empty", textContent: "No capture is saved for this preset yet. A routing reply is not a speed test." }));
+  } else {
+    const table = lab.node("table", { className: "facts" });
+    table.append(lab.node("thead", {}, lab.node("tr", {},
+      ...["Task", "Machine", "Kind", "Prefill", "Decode", "Saved"].map(label => lab.node("th", { scope: "col", textContent: label })))));
+    const listed = lab.node("tbody");
+    for (const item of rows) {
+      const open = lab.node("button", { type: "button", className: "namepick", textContent: item.title || item.benchmark });
+      open.onclick = () => {
+        closeModelDrawer();
+        window.openArtifact?.(item);
+      };
+      const kind = lab.node("div", { textContent: item.kind === "capture" ? "capture" : "routing reply" });
+      const bits = [];
+      if (item.kind === "capture" && typeof item.prompt_n === "number" && typeof item.predicted_n === "number") {
+        bits.push(item.prompt_n.toLocaleString() + " prompt tok, " + item.predicted_n.toLocaleString() + " gen");
+      }
+      if (item.finish_reason === "length") bits.push("Cut off by token cap.");
+      if (typeof item.cache_n === "number" && item.cache_n > 0) bits.push("Warm prompt cache.");
+      listed.append(lab.node("tr", {},
+        lab.node("td", {}, open),
+        lab.node("td", { textContent: item.host || "—" }),
+        lab.node("td", {}, kind, bits.length ? lab.node("div", { className: "small", textContent: bits.join(" ") }) : null),
+        lab.node("td", { textContent: rateCell(item, "prompt_per_second") }),
+        lab.node("td", { textContent: rateCell(item, "predicted_per_second") }),
+        lab.node("td", { textContent: (item.saved_at || "").replace("T", " ").replace("Z", " UTC") })));
+    }
+    table.append(listed);
+    bench.append(table, lab.node("p", { className: "sheet-empty", textContent: "Prefill and decode appear only when the model server reported them on a capture. Routing replies are not a speed test." }));
   }
 
-  // Full facts table
   const catMeta = matchCatalogModel(preset);
   const preflight = lab.state.data?.preflights?.[preset.preset] || null;
   const tuning = lab.state.data?.model_meta?.tuning?.[preset.family] || null;
@@ -528,7 +648,7 @@ function renderModelDrawer(force) {
   const ceilRow = m5Ceil ? fact(
     "Bandwidth-only estimate",
     `~${m5Ceil.toFixed(1)} tok/s`,
-    "Illustrative calculation using 215 GB/s divided by estimated active weight bytes; not a measured speed or a guaranteed ceiling. Quantization and memory access vary."
+    "Illustrative calculation using 215 GB/s divided by estimated active weight bytes; not a measured speed or a guaranteed ceiling."
   ) : null;
 
   const propsRow = runningProps.length ? fact(
@@ -541,7 +661,7 @@ function renderModelDrawer(force) {
 
   const facts = lab.node("table", { className: "facts" },
     fact("Preset", preset.preset),
-    fact("Image input", preset.vision ? "Projector configured" : "Not established", preset.vision ? "The recipe names an image projector; availability and image understanding have not been verified by this label." : "No projector is listed in this recipe. The underlying model may support images; check the running server and model card."),
+    fact("Image input", preset.vision ? "Projector configured" : "Not established", preset.vision ? "The recipe names an image projector; availability and image understanding have not been verified." : "No projector is listed in this recipe."),
     paramFact(preset),
     fact("Format", formatOf(preset)),
     fact("Size on disk", (preset.bytes > 0 ? (preset.bytes / 1073741824).toFixed(1) + " GiB" : "Unknown")
@@ -554,66 +674,134 @@ function renderModelDrawer(force) {
     preflightRow,
     licenseRow,
     tuningRow,
-    fact("Thinking", thinking, String(preset.file || "").endsWith(".hgn")
-      ? "Not read from an HGN checkpoint."
-      : "Taken from the chat template in the GGUF header."),
-    fact("Archive folder", folder || "—"),
+    fact("Thinking", typeof arch.thinking === "boolean" ? (arch.thinking ? "Yes" : "No") : "—"),
+    fact("Archive folder", folderOf(preset) || "—"),
     fact("Abliterated", preset.abliterated ? "Yes" : "No", preset.abliterated
       ? "These weights live in the abliterated folder. Refusal behaviour was removed or suppressed."
       : "Original weights."),
     preset.note ? fact("Notes", preset.note) : null,
     preset.file ? fact("Weights", lab.node("code", { textContent: preset.file })) : null);
 
-  // Measured here table
-  const bench = lab.node("div");
-  bench.append(lab.node("h3", { textContent: `Measured here (${rows.length})` }));
-  if (!rows.length) {
-    bench.append(lab.node("p", { className: "small", textContent: "No capture is saved for this preset yet. A routing reply is not a speed test. This page does not estimate tokens per second." }));
+  const fitCards = lab.node("div", { className: "fit-cards" });
+  for (const host of hosts) {
+    const model = (host.models || []).find(item => item.preset === preset.preset) || null;
+    const [verdict, pillCls, detail, fillPct, isOver] = roomFor(host, model);
+    fitCards.append(lab.node("div", { className: "fit-card" },
+      lab.node("div", { className: "fit-card-head" },
+        lab.node("strong", { textContent: host.host }),
+        lab.node("span", { className: "fit-pill " + pillCls, textContent: verdict })),
+      lab.node("div", { className: "room-bar", ariaHidden: "true" },
+        lab.node("i", { className: isOver ? "over" : "", style: `width:${Math.min(100, Math.max(0, fillPct))}%` })),
+      lab.node("div", { className: "small", textContent: detail })));
+  }
+
+  const extra = lab.node("details", { className: "sheet-details" },
+    lab.node("summary", { textContent: "Fit, storage and copy-paste recipes" }),
+    lab.node("p", { className: "sheet-empty", textContent: "Live memory check, an estimate and not a throughput test." }),
+    fitCards,
+    storageVaultSection(preset),
+    fleetCompatibilitySection(preset),
+    clientRecipesSection(preset, runningHosts));
+
+  // Captures tab
+  const capturesSection = lab.node("section", { className: "sheet-section" });
+  capturesSection.append(lab.node("h3", { textContent: `Captures (${captures.length})` }));
+  if (!captures.length) {
+    capturesSection.append(lab.node("p", { className: "sheet-empty", textContent: "No captures saved for this model. Load it, then use Capture under Run a model." }));
   } else {
     const table = lab.node("table", { className: "facts" });
     table.append(lab.node("thead", {}, lab.node("tr", {},
-      ...["Task", "Machine", "Kind", "Prefill", "Decode", "Saved"].map(label => lab.node("th", { scope: "col", textContent: label })))));
+      ...["Task", "Machine", "Prefill", "Decode", "Saved"].map(label => lab.node("th", { scope: "col", textContent: label })))));
     const listed = lab.node("tbody");
-    for (const item of rows) {
+    for (const item of captures) {
       const open = lab.node("button", { type: "button", className: "namepick", textContent: item.title || item.benchmark });
-      open.onclick = () => {
-        closeModelDrawer();
-        window.openArtifact?.(item);
-      };
-      const kind = lab.node("div", { textContent: item.kind === "capture" ? "capture" : "routing reply" });
-      const bits = [];
-      if (item.kind === "capture" && typeof item.prompt_n === "number" && typeof item.predicted_n === "number") {
-        bits.push(item.prompt_n.toLocaleString() + " prompt tok, " + item.predicted_n.toLocaleString() + " gen");
-      }
-      if (item.finish_reason === "length") bits.push("Cut off by token cap.");
-      if (typeof item.cache_n === "number" && item.cache_n > 0) bits.push("Warm prompt cache.");
+      open.onclick = () => { closeModelDrawer(); window.openArtifact?.(item); };
       listed.append(lab.node("tr", {},
         lab.node("td", {}, open),
         lab.node("td", { textContent: item.host || "—" }),
-        lab.node("td", {}, kind, bits.length ? lab.node("div", { className: "small", textContent: bits.join(" ") }) : null),
         lab.node("td", { textContent: rateCell(item, "prompt_per_second") }),
         lab.node("td", { textContent: rateCell(item, "predicted_per_second") }),
         lab.node("td", { textContent: (item.saved_at || "").replace("T", " ").replace("Z", " UTC") })));
     }
     table.append(listed);
-    bench.append(table, lab.node("p", { className: "small", textContent: "Prefill and decode appear only when the model server reported them on a capture. Routing replies are not a speed test." }));
+    capturesSection.append(table, lab.node("p", { className: "sheet-empty", textContent: "Tokens per second appear only when the model server reported its own timings." }));
   }
 
-  const sheet = lab.node("div", { className: "model-sheet" },
-    preset.abliterated ? lab.node("p", { className: "warn", textContent: PT("Abliterated model. Refusal behaviour was removed or suppressed by a third party. Keep it on this lab.", "Uncensored model copy: safety refusals were removed by a third party. Keep it local to this lab.") }) : null,
-    actionBar,
-    specGrid,
-    lab.node("h3", { textContent: PT("Where it runs", "Which computer can run it") }),
-    lab.node("p", { className: "small", textContent: PT("Live probe, not a token-per-second estimate.", "Live memory check — shows whether it fits right now, not how fast it runs.") }),
-    fitCards,
-    storageVaultSection(preset),
-    fleetCompatibilitySection(preset),
-    clientRecipesSection(preset, runningHosts),
-    lab.node("h3", { textContent: PT("Specifications", "Under the hood") }),
-    facts,
-    bench);
+  // Right rail
+  const busyJob = (lab.state.data?.jobs || {})[preset.key];
+  const busy = busyJob?.state === "working";
+  const stateKind = busy ? "loading" : runningHosts.length ? "running" : "stopped";
+  const stateLabel = busy ? (busyJob.action === "unload" ? "Unloading" : "Loading") : runningHosts.length ? "running" : "not loaded";
+  const primary = lab.node("button", { type: "button", className: "primary sheet-action" });
+  if (busy) {
+    primary.textContent = stateLabel + "…";
+    primary.disabled = true;
+  } else if (runningHosts.length) {
+    primary.textContent = "Unload";
+    primary.onclick = async () => {
+      primary.disabled = true;
+      const port = runningModel?.port;
+      await lab.postConfirming("/unload", { model: preset.preset, ...(port ? { port } : {}) }, preset.preset);
+    };
+  } else if (presentOn.length) {
+    primary.textContent = "Load";
+    primary.onclick = async () => {
+      primary.disabled = true;
+      await lab.loadModel(preset.preset);
+    };
+  } else {
+    primary.textContent = "Files not on this machine";
+    primary.disabled = true;
+  }
+  const tryBtn = lab.node("button", { type: "button", className: "outline sheet-action", textContent: "Try it in coding space" });
+  tryBtn.disabled = !runningHosts.length;
+  if (!runningHosts.length) tryBtn.title = "Load the model first";
+  tryBtn.onclick = () => {
+    closeModelDrawer();
+    window.openCodingSession?.(runningHostNames[0] || "strix1", preset.preset, title);
+  };
+  const statusCard = lab.node("div", { className: "sheet-card" },
+    lab.node("div", { className: "sheet-status " + stateKind },
+      lab.node("i"),
+      lab.node("b", { textContent: stateLabel }),
+      lab.node("span", { textContent: runningHosts.length ? `on ${hostLabel}` : "on " + (withFile[0] || "no machine") })),
+    primary,
+    lab.node("span", { className: "sheet-note", textContent: `${ctxText} context · ${formatOf(preset)}` }),
+    tryBtn);
 
-  bodyEl.replaceChildren(sheet);
+  const memCard = lab.node("div", { className: "sheet-card" }, lab.node("b", { textContent: "Memory on each machine" }));
+  for (const host of hosts) {
+    const model = (host.models || []).find(item => item.preset === preset.preset);
+    const text = !host.online
+      ? "This machine did not answer."
+      : !model || !model.present
+        ? "Model file not recorded on this machine."
+        : `${model.gib.toFixed(1)} GiB model · ${Number(host.gtt_used_gib).toFixed(1)} / ${Number(host.gtt_total_gib).toFixed(0)} GiB GPU memory in use`;
+    memCard.append(lab.node("div", { className: "sheet-mem" },
+      lab.node("b", { textContent: host.host }), lab.node("span", { textContent: text })));
+  }
+
+  const stats = [
+    ["Runs", String(rows.length)],
+    ["Captures", String(captures.length)],
+    ["Context", ctxText],
+    ["Machine", withFile.length === 2 ? "both" : (withFile[0] || "—")],
+  ];
+  const statsCard = lab.node("div", { className: "sheet-card" },
+    lab.node("div", { className: "sheet-stats" },
+      ...stats.map(([label, value]) => lab.node("div", {},
+        lab.node("b", { textContent: value }), lab.node("span", { textContent: label })))),
+    rows.length ? null : lab.node("span", { className: "sheet-badge", textContent: "not measured" }));
+
+  const rail = lab.node("aside", { className: "sheet-rail", ariaLabel: "Status and memory" },
+    statusCard, memCard, statsCard);
+
+  const main = lab.node("div", { className: "sheet-main" });
+  if (tab === "evaluation") main.append(bench, sheetSection("Specifications", facts), extra);
+  else if (tab === "captures") main.append(capturesSection);
+  else main.append(summarySection, detailsSection, usageSection);
+
+  bodyEl.replaceChildren(lab.node("div", { className: "sheet-cols" }, main, rail));
   bodyEl.scrollTop = scrollTop;
 }
 

@@ -38,26 +38,81 @@ function writePref(key, value) {
   try { localStorage.setItem(key, value); } catch { /* ignore storage errors */ }
 }
 
+const THEMES = {
+  dark: { label: "Night", color: "#0b0f14", light: false },
+  light: { label: "Day", color: "#edf3f4", light: true },
+  industry: { label: "Industry", color: "#f2f2f3", light: true },
+  "industry-dark": { label: "Industry dark", color: "#161d25", light: false },
+};
+function currentTheme() {
+  const name = document.documentElement.dataset.theme;
+  return THEMES[name] ? name : "dark";
+}
+function closeThemeMenu() {
+  const menu = $("#theme-menu");
+  const button = $("#theme-toggle");
+  if (!menu || menu.hidden) return;
+  menu.hidden = true;
+  button?.setAttribute("aria-expanded", "false");
+}
 function syncThemeButton() {
   const button = $("#theme-toggle");
   if (!button) return;
-  const light = document.documentElement.dataset.theme === "light";
-  const label = light ? "Dark mode" : "Light mode";
-  button.querySelector("span").textContent = label;
-  button.setAttribute("aria-label", `Switch to ${label.toLowerCase()}`);
-  button.title = `Switch to ${label.toLowerCase()}`;
+  const name = currentTheme();
+  const label = button.querySelector("#theme-label");
+  if (label) label.textContent = THEMES[name].label;
+  button.setAttribute("aria-label", `Theme: ${THEMES[name].label}`);
+  button.title = `Theme: ${THEMES[name].label}`;
+  const menu = $("#theme-menu");
+  for (const opt of menu?.querySelectorAll("[data-theme-opt]") || []) {
+    opt.setAttribute("aria-checked", opt.dataset.themeOpt === name ? "true" : "false");
+  }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", THEMES[name].color);
 }
-$("#theme-toggle")?.addEventListener("click", () => {
-  const light = document.documentElement.dataset.theme !== "light";
-  document.documentElement.dataset.theme = light ? "light" : "dark";
-  writePref("lab.theme", light ? "light" : "dark");
+function applyTheme(name) {
+  if (!THEMES[name]) return;
+  document.documentElement.dataset.theme = name === "dark" ? "" : name;
+  writePref("lab.theme", name);
   syncThemeButton();
+  const frame = document.getElementById("labmap-frame");
+  if (frame && frame.contentWindow) frame.src = `/lab-map?theme=${THEMES[name].light ? "light" : "dark"}&t=${Date.now()}`;
   window.lab?.renderCharts?.();
+}
+$("#theme-toggle")?.addEventListener("click", event => {
+  const menu = $("#theme-menu");
+  if (!menu) return;
+  const open = menu.hidden;
+  menu.hidden = !open;
+  event.currentTarget.setAttribute("aria-expanded", open ? "true" : "false");
+  if (open) menu.querySelector('[aria-checked="true"]')?.focus();
+});
+$("#theme-menu")?.addEventListener("click", event => {
+  const opt = event.target.closest("[data-theme-opt]");
+  if (!opt) return;
+  applyTheme(opt.dataset.themeOpt);
+  closeThemeMenu();
+});
+document.addEventListener("pointerdown", event => {
+  if (!event.target.closest(".theme-wrap")) closeThemeMenu();
+});
+document.addEventListener("keydown", event => {
+  const menu = $("#theme-menu");
+  if (!menu || menu.hidden) return;
+  const items = [...menu.querySelectorAll("[data-theme-opt]")];
+  const index = items.indexOf(document.activeElement);
+  if (event.key === "Escape") { closeThemeMenu(); $("#theme-toggle")?.focus(); }
+  else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault();
+    const step = event.key === "ArrowDown" ? 1 : -1;
+    items[(index + step + items.length) % items.length]?.focus();
+  } else if (event.key === "Tab") closeThemeMenu();
 });
 syncThemeButton();
 
 const state = {
   data: null,
+  drawerTab: "card",
   smoking: new Set(),
   armed: null,
   armedUntil: 0,
@@ -344,14 +399,27 @@ function activeEnginesForHost(host) {
   return found;
 }
 
+function setRunTarget(hostName) {
+  navigateTo("run");
+  requestAnimationFrame(() => {
+    const select = $("#machine");
+    if (!select) return;
+    if ([...select.options].some(option => option.value === hostName)) {
+      select.value = hostName;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    toast(`Run target: ${hostName}`, "ok", 1600);
+  });
+}
+
 // Compact sticky fleet strip (reconciled in place, updated on /catalog and /live / SSE)
 function fleetChip(host, index) {
   const chip = node("button", {
     type: "button",
     className: "fleet-chip",
     style: `--accent:${ACCENTS[index % ACCENTS.length]}`,
-    title: `Jump to ${host.host} live session or overview`,
-    onclick: () => jumpToHost(host.host),
+    title: `Set ${host.host} as the run target`,
+    onclick: () => setRunTarget(host.host),
   },
     node("i", { className: "dot" }),
     node("strong", { textContent: host.host }),
@@ -2383,7 +2451,7 @@ function openDialog() {
 
 function syncModalInert() {
   const open = !!openDialog();
-  for (const sel of ["#appbar", "#subnav", "main", "#toast-stack"]) {
+  for (const sel of ["#appbar", "#subnav", ".fleet-bar", "main", "#toast-stack"]) {
     const el = document.querySelector(sel);
     if (el) el.inert = open;
   }
@@ -2500,4 +2568,5 @@ window.lab = {
   renderEnginesPanel, engineBadge, engineSlug, activeEnginesForHost, quantBadge, quantText, modelOnHost, inferModelFamily, modelIconFor, effectiveTps,
   updateNavBadges, pulseElement, toast, k, ACCENTS, HEADROOM, modelIcon, fitInfo, copyText, isWatchOnly,
   selectModelToRun, switchBenchTab, setView, navigateTo, artifactStatsByBenchmark, syncModalInert, start: refresh,
+  loadModel, postConfirming, refresh,
 };

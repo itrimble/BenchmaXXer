@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>try { if (localStorage.getItem("lab.theme") === "light") document.documentElement.dataset.theme = "light"; } catch {}</script>
+<script>try { const t = localStorage.getItem("lab.theme"); if (["light","industry","industry-dark"].includes(t)) document.documentElement.dataset.theme = t; } catch {}</script>
 <title>BenchmaXXer: A Curated Experience</title>
 <link rel="icon" type="image/png" href="/assets/benchmaxxer-favicon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -37,7 +37,15 @@
       <summary aria-label="Health alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-2 7-2 9h16c0-2-2-2-2-9M10 20h4"/></svg><span class="health-alert-label">Alerts</span><span id="health-alert-count" class="health-alert-count" hidden></span></summary>
       <div class="health-alert-panel"><h2>Health alerts</h2><p class="hint">Warnings from the latest host health check.</p><div id="health-alert-list"><p>Checking host health…</p></div><button type="button" class="mini ghost" id="health-alert-details">View fleet health</button></div>
     </details>
-    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg><span>Light mode</span></button>
+    <div class="theme-wrap">
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" aria-label="Theme" title="Theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg><span id="theme-label">Night</span></button>
+      <div id="theme-menu" class="theme-menu" role="menu" aria-label="Theme" hidden>
+        <button type="button" role="menuitemradio" data-theme-opt="dark" aria-checked="true">Night</button>
+        <button type="button" role="menuitemradio" data-theme-opt="light" aria-checked="false">Day</button>
+        <button type="button" role="menuitemradio" data-theme-opt="industry" aria-checked="false">Industry</button>
+        <button type="button" role="menuitemradio" data-theme-opt="industry-dark" aria-checked="false">Industry dark</button>
+      </div>
+    </div>
     <button type="button" id="plain-toggle" class="plain-toggle" aria-pressed="false" title="Switch labels and charts to Plain English (shortcut: P)">
       <span class="plain-badge" aria-hidden="true">Aa</span><span class="plain-label">Plain<span class="plain-long"> English</span></span>
     </button>
@@ -50,7 +58,13 @@
     <a href="#telemetry" data-view="telemetry">Telemetry</a>
     <a href="#labmap" data-view="labmap">Lab map</a>
   </nav>
-  <div id="fleet-strip" class="fleet-strip" aria-label="Live fleet summary" hidden></div>
+</div>
+<div class="fleet-bar" aria-label="Live machine readings and run target">
+  <span class="fleet-legend"><i class="dot on" aria-hidden="true"></i> Live: machine readings</span>
+  <div class="fleet-runon">
+    <span class="fleet-runon-label">Run on</span>
+    <div id="fleet-strip" class="fleet-strip" aria-label="Live fleet summary"></div>
+  </div>
 </div>
 
 <main id="main">
@@ -401,6 +415,10 @@
       <button type="button" class="mini ghost" id="drawer-next" title="Next model (Right arrow)" aria-label="Next model">→</button>
       <button type="button" class="mini ghost" id="drawer-close" title="Close (Esc)" aria-label="Close model details">✕</button>
     </div>
+  </div>
+  <div class="drawer-subhead">
+    <div id="drawer-tags" class="drawer-tags" aria-label="Model labels"></div>
+    <div id="drawer-tabs" class="drawer-tabs" role="tablist" aria-label="Model card sections"></div>
   </div>
   <div id="drawer-body" class="drawer-body"></div>
 </aside>
