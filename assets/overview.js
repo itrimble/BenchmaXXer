@@ -1990,7 +1990,9 @@ function renderOverviewHosts() {
   }
   [...box.querySelectorAll(".overview-host")].forEach((card, i) => {
     const host = hosts[i], v = liveVitals(host) || host;
-    setOverviewText(card.querySelector(".overview-host-state"), host.online ? "Online" : "Offline");
+    const stateEl = card.querySelector(".overview-host-state");
+    setOverviewText(stateEl, host.online ? "Online" : "Offline");
+    stateEl.classList.toggle("off", !host.online);
     const sample = liveHost(host.host)?.latest;
     const age = num(sample?.t) ? Math.max(0, Math.floor(Date.now() / 1000 - sample.t)) : null;
     card.querySelector(".overview-host-freshness").textContent = !host.online ? "Telemetry unavailable while offline" : age == null ? "Waiting for telemetry" :

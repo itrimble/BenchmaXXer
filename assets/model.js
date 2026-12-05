@@ -540,6 +540,8 @@ function renderModelDrawer(force) {
       textContent: count == null ? label : `${label} (${count})`,
     });
     button.dataset.tab = id;
+    button.id = `drawer-tab-${id}`;
+    button.setAttribute("aria-controls", "drawer-panel");
     button.setAttribute("aria-selected", String(tab === id));
     button.onclick = () => {
       lab.state.drawerTab = id;
@@ -548,6 +550,18 @@ function renderModelDrawer(force) {
     };
     return button;
   }));
+  tabsEl.onkeydown = event => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    const tabs = [...tabsEl.querySelectorAll(".drawer-tab")];
+    const index = tabs.indexOf(document.activeElement);
+    if (index < 0) return;
+    event.preventDefault();
+    const next = event.key === "Home" ? 0
+      : event.key === "End" ? tabs.length - 1
+      : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+    tabs[next].focus();
+    tabs[next].click();
+  };
 
   // Model card tab
   const summarySection = sheetSection("Model summary",
@@ -741,13 +755,21 @@ function renderModelDrawer(force) {
     primary.onclick = async () => {
       primary.disabled = true;
       const port = runningModel?.port;
-      await lab.postConfirming("/unload", { model: preset.preset, ...(port ? { port } : {}) }, preset.preset);
+      try {
+        await lab.postConfirming("/unload", { model: preset.preset, ...(port ? { port } : {}) }, preset.preset);
+      } finally {
+        renderModelDrawer(true);
+      }
     };
   } else if (presentOn.length) {
     primary.textContent = "Load";
     primary.onclick = async () => {
       primary.disabled = true;
-      await lab.loadModel(preset.preset);
+      try {
+        await lab.loadModel(preset.preset);
+      } finally {
+        renderModelDrawer(true);
+      }
     };
   } else {
     primary.textContent = "Files not on this machine";
@@ -796,7 +818,8 @@ function renderModelDrawer(force) {
   const rail = lab.node("aside", { className: "sheet-rail", ariaLabel: "Status and memory" },
     statusCard, memCard, statsCard);
 
-  const main = lab.node("div", { className: "sheet-main" });
+  const main = lab.node("div", { className: "sheet-main", role: "tabpanel", id: "drawer-panel" });
+  main.setAttribute("aria-labelledby", `drawer-tab-${tab}`);
   if (tab === "evaluation") main.append(bench, sheetSection("Specifications", facts), extra);
   else if (tab === "captures") main.append(capturesSection);
   else main.append(summarySection, detailsSection, usageSection);

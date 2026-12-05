@@ -2,7 +2,7 @@
 // Only the app shell (the page, its CSS/JS and the images under /assets/) is cached, network first, so a fresh server
 // always wins and the cached copy is used only when the lab cannot be reached. Live data (/catalog, /events, /runs,
 // transcripts, media, artifacts) and every POST pass straight through: the dashboard never shows a cached reading.
-const CACHE = "benchmaxxer-shell-v7";
+const CACHE = "benchmaxxer-shell-v8";
 const SHELL = [
   "/",
   "/manifest.webmanifest",
@@ -16,7 +16,7 @@ const SHELL = [
   "/assets/serving.js",
   "/assets/command-lines.js",
   "/assets/benchmaxxer-logo.png", "/assets/benchmaxxer-mark.png", "/assets/benchmaxxer-favicon.png",
-  "/assets/icon-192.png", "/assets/icon-512.png", "/assets/space-grotesk.ttf",
+  "/assets/icon-192.png", "/assets/icon-512.png", "/assets/space-grotesk.ttf", "/assets/bosgame-m5.png",
   "/assets/fonts/barlow-400.woff2", "/assets/fonts/barlow-500.woff2", "/assets/fonts/barlow-700.woff2",
   "/assets/fonts/barlow-condensed-400.woff2", "/assets/fonts/barlow-condensed-600.woff2",
 ];

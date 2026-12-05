@@ -69,6 +69,16 @@ function syncThemeButton() {
   }
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", THEMES[name].color);
+  syncLabMapTheme();
+}
+function syncLabMapTheme() {
+  const frame = document.getElementById("labmap-frame");
+  if (!frame) return;
+  const theme = THEMES[currentTheme()].light ? "light" : "dark";
+  try {
+    const url = new URL(frame.src, location.origin);
+    if (url.searchParams.get("theme") !== theme) frame.src = `/lab-map?theme=${theme}&t=${Date.now()}`;
+  } catch { /* leave the default frame */ }
 }
 function applyTheme(name) {
   if (!THEMES[name]) return;

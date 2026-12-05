@@ -317,9 +317,14 @@
       return;
     }
     delete body.dataset.waiting;
+    if (!body.childElementCount) {
+      body.replaceChildren(node("p", { className: "bd-note", textContent: "Loading measured sweeps and runs…" }));
+    }
     if (runs === null) {
       try { runs = (await request("/runs")).runs || []; } catch { runs = []; }
     }
-    render();
+    try { render(); } catch (error) {
+      body.replaceChildren(node("p", { className: "bd-note", textContent: "The report could not be drawn: " + (error.message || error) }));
+    }
   };
 })();
