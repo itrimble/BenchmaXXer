@@ -15,6 +15,7 @@ import secrets
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 
@@ -83,6 +84,7 @@ ENGINE_META = [
 
 
 RECIPES = Path.home() / "projects" / "bosgame" / "guide" / "models" / "recipes.json"
+RECIPES_LOCK = threading.Lock()   # read-modify-write is one critical section: two switches posted together must both land
 
 
 def lab_settings():
@@ -107,21 +109,31 @@ def set_daily_pin(payload):
     for name, value in (("pin_all_boxes", pin), ("split_across_boxes", split)):
         if value is not None and not isinstance(value, bool):
             raise ValueError(f"{name} must be true or false.")
-    if not RECIPES.is_file() or RECIPES.is_symlink():
-        raise ValueError("recipes.json is missing on this Mac.")
-    data = json.loads(RECIPES.read_text())
-    if pin is not None:
-        daily = data.get("daily") or {}
-        if not daily.get("model"):
-            raise ValueError("recipes.json names no everyday model.")
-        daily["pin_all_boxes"] = pin
-        data["daily"] = daily
-    if split is not None:
-        data["benchmark"] = dict(data.get("benchmark") or {}, split_across_boxes=split)
-    tmp = RECIPES.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(data, indent=2) + "\n")
-    os.replace(tmp, RECIPES)
-    return {"ok": True, **lab_settings()}
+    with RECIPES_LOCK:   # the two switches are separate fields; a lost update is a wrong lab setting, not a slow one
+        if not RECIPES.is_file() or RECIPES.is_symlink():
+            raise ValueError("recipes.json is missing on this Mac.")
+        data = json.loads(RECIPES.read_text())
+        if pin is not None:
+            daily = data.get("daily") or {}
+            if not daily.get("model"):
+                raise ValueError("recipes.json names no everyday model.")
+            daily["pin_all_boxes"] = pin
+            data["daily"] = daily
+        if split is not None:
+            data["benchmark"] = dict(data.get("benchmark") or {}, split_across_boxes=split)
+        fd, tmp_name = tempfile.mkstemp(dir=RECIPES.parent, prefix=RECIPES.name + ".", suffix=".tmp")
+        try:
+            with os.fdopen(fd, "w") as fh:
+                fh.write(json.dumps(data, indent=2) + "\n")
+                fh.flush()
+                os.fsync(fh.fileno())
+            os.replace(tmp_name, RECIPES)
+        finally:
+            try:
+                os.unlink(tmp_name)   # already gone after os.replace
+            except FileNotFoundError:
+                pass
+        return {"ok": True, **lab_settings()}
 
 
 def _load_engines_snapshot():
