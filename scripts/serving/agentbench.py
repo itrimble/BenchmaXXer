@@ -13,7 +13,10 @@ EFFORT = os.environ.get("EFFORT", "low")
 SAMPLING = os.environ.get("SAMPLING", "greedy")
 CLOUD = os.environ.get("CLOUD") == "1"   # greedy (temperature 0) or card   # Halogen's template default is xhigh: ~5,400 thinking tokens a round
 HERE = os.path.dirname(os.path.abspath(__file__))
-LIMIT_S, ROUNDS, MAX_TOKENS = 600, 3, 6000
+LIMIT_S, ROUNDS = 600, 3
+# Reply cap per round. 6,000 matches every result so far; the screening tier uses 16,000 because a model that thinks
+# past the cap writes no code at all (Flint, 4 Dec 2026: 3 of 8 jobs failed at exactly 3 x 6,000 tokens).
+MAX_TOKENS = int(os.environ.get("MAX_TOKENS", "6000"))
 NONCE = uuid.uuid4().hex[:12]
 SYSTEM = ("You are a careful Python engineer. Reply with exactly one fenced ```python code block that contains the "
           "complete file, and nothing else.")
@@ -90,7 +93,7 @@ for t in threads:
 wall = time.time() - T0
 for n in JOBS:
     results.setdefault(n, {"job": n, "pass": False, "error": "still running at the 10-minute limit"})
-summary = {"label": LABEL, "url": URL, "model": MODEL, "effort": None if CLOUD else EFFORT, "sampling": SAMPLING, "cloud": CLOUD, "nonce": NONCE, "started": T0, "wall_s": round(wall, 1),
+summary = {"label": LABEL, "url": URL, "model": MODEL, "effort": None if CLOUD else EFFORT, "sampling": SAMPLING, "cloud": CLOUD, "max_tokens": MAX_TOKENS, "rounds": ROUNDS, "nonce": NONCE, "started": T0, "wall_s": round(wall, 1),
            "passed": sum(r["pass"] for r in results.values()), "jobs": len(JOBS),
            "tokens": sum(r.get("tokens", 0) for r in results.values()), "results": results, "events": events}
 json.dump(summary, open(OUT, "w"), indent=1)
