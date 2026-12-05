@@ -5868,3 +5868,95 @@ html:is([data-theme="industry"], [data-theme="industry-dark"]) .fleet-chip { bac
   .sheet-facts td:first-child { width: auto; padding-bottom: 0; border-bottom: 0; }
   .sheet-facts td:last-child { text-align: left; padding-top: .1rem; }
 }
+
+/* ---- Overview machine cards (v6): make + host, photo, segmented gauges, work, status badges ----- */
+.overview-host {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  grid-row: auto;
+  grid-template-rows: none;
+  padding: 1rem 1.15rem;
+  background: var(--panel);
+  background-image: none;
+}
+.overview-host:hover { box-shadow: none; }
+.overview-host-head { align-items: center; flex-wrap: wrap; gap: .45rem; }
+.overview-host h3 {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .1rem;
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.ov-make { color: var(--dim); font-weight: 400; }
+.ov-make::after { content: "·"; margin: 0 .38rem; color: var(--line-strong); }
+.ov-name { font-weight: 600; }
+.ov-badge {
+  padding: 2px 7px;
+  border: 1px solid var(--line-strong);
+  color: var(--dim);
+  font: 700 10px/1.5 ui-monospace, Menlo, monospace;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.ov-os { color: var(--green); border-color: color-mix(in srgb, var(--green) 50%, var(--line)); }
+.overview-host-state { margin-left: auto; color: var(--teal); font-size: .82rem; font-weight: 600; }
+.overview-host-body { display: flex; align-items: center; gap: 1rem; min-width: 0; }
+.ov-photo { flex: none; width: 132px; display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+.ov-photo img { width: 122px; height: 144px; object-fit: contain; filter: drop-shadow(0 10px 12px #0008); }
+.ov-photo-tag { color: var(--dim); font-size: 10px; text-align: center; }
+.ov-vitals { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: .35rem; }
+.overview-host-metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .45rem .9rem;
+  border-top: 0;
+  margin: 0;
+  padding: 0;
+}
+.overview-metric { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .1rem .5rem; min-width: 0; }
+.overview-metric span { grid-column: 1; font-size: 11px; }
+.overview-metric strong { grid-column: 2; font-size: 12px; text-align: right; }
+.ov-meter {
+  grid-column: 1 / -1;
+  height: 7px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 11px);
+  overflow: hidden;
+}
+.ov-meter i { display: block; height: 100%; width: 0; background: var(--teal); transition: width .4s ease; }
+.ov-threads { margin: .15rem 0 0; color: var(--dim); font-size: 11px; }
+.overview-host-work {
+  height: auto;
+  min-height: 5.4rem;
+  margin: .15rem 0 0;
+  padding-top: .6rem;
+  border-top: 1px solid var(--line);
+}
+.overview-jobs-list { max-height: 5.4rem; }
+.overview-host-model { height: auto; min-height: 1.2em; }
+.overview-host-badges { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.overview-host-badges:empty { display: none; }
+.ov-status { color: var(--teal); font-size: 12px; font-weight: 600; }
+.overview-host-actions { border-top: 1px solid var(--line); padding-top: .65rem; gap: .9rem; }
+.overview-action .primary { min-height: 38px; padding: .42rem .8rem; font-size: .78rem; }
+.overview-action > span { font-size: .68rem; }
+.overview-session-preview { margin-top: .1rem; border-top: 1px solid var(--line); padding-top: .6rem; }
+.overview-preview-head { min-height: 0; margin-bottom: .35rem; }
+.overview-session-preview pre { height: 7rem; }
+@media (max-width: 40rem) {
+  .overview-host-body { gap: .7rem; }
+  .ov-photo { width: 96px; }
+  .ov-photo img { width: 90px; height: 106px; }
+  .overview-host h3 { font-size: 1.08rem; }
+}
+html:is([data-theme="light"], [data-theme="industry"]) .overview-host { background: var(--panel); background-image: none; }
+@media (max-width: 40rem) {
+  .overview-host-body { flex-direction: column; align-items: stretch; }
+  .ov-photo { width: 100%; flex-direction: row; justify-content: flex-start; align-items: center; gap: .8rem; }
+  .ov-photo img { width: 82px; height: 96px; }
+  .ov-photo-tag { text-align: left; }
+  .overview-host-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

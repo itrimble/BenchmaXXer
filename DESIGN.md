@@ -315,6 +315,15 @@ The model drawer is now a 980px sheet with a header, a chip row, three tabs, a m
   badge when no run is saved. Values are live; nothing on this sheet is invented.
 - Focus trapping, Escape order (glossary first, then the sheet), prev/next and focus return are unchanged.
 
+### Machine cards (Overview)
+
+Each machine is one card: `BOSGAME M5 · strix1` with a ROCm badge and an Online state, the product photo, and a
+2×2 segmented gauge block (CPU, RAM available, GPU pool free, storage free) with the thread count and uptime
+underneath. Below it sit the current-work list, the loaded model, a `Serving` / `Idle` / `Offline` status with the
+engine and quant badges, three actions (Open coding space, Watch live activity, Open command line) and the live
+session preview. Gauges fill from the used percentage; the values stay in the host's own units. The photo is the
+BOSGAME product image and stays local to the dashboard.
+
 ### Machine strip
 
 A single bar under the section tabs reads "Live: machine readings" on the left, then one non-wrapping group:
@@ -327,17 +336,15 @@ one row; the model name ellipsizes instead.
 
 The export includes more screens than this pass rebuilt. These remain, in rough priority order:
 
-1. **Machine cards.** v6 uses the BOSGAME product photo, segmented gauges, a desktop preview block and a
-   four-button action row. The current cards keep the compact gauges and no photo.
-2. **Leaderboard layout.** v6 has a wide rank table with inline speed bars, thermal column and a bordered Details
+1. **Leaderboard layout.** v6 has a wide rank table with inline speed bars, thermal column and a bordered Details
    button. The current table keeps the v5 columns and the score breakdown.
-3. **Benchmarks and Outputs.** v6 merges coverage, captures and timings into one card with tabs; the current app
+2. **Benchmarks and Outputs.** v6 merges coverage, captures and timings into one card with tabs; the current app
    already has tabs but different card geometry and copy.
-4. **Code and Command Lines.** The structure is close; v6's toolbar and model pickers use different spacing and
+3. **Code and Command Lines.** The structure is close; v6's toolbar and model pickers use different spacing and
    chip treatments. Only the surface colours were ported.
-5. **Load settings.** v6 exposes context, temperature, batch size and flash attention in the model card and saves
+4. **Load settings.** v6 exposes context, temperature, batch size and flash attention in the model card and saves
    them as a preset. `/load` accepts no such options, so the card shows the recipe read-only.
-6. **Sample-data labels.** v6 marks prototype values with a `sample data` tag. Production uses `not measured` only
+5. **Sample-data labels.** v6 marks prototype values with a `sample data` tag. Production uses `not measured` only
    where a value is genuinely absent; do not copy prototype numbers.
-7. **Motion.** v6 uses staggered row entrances and a spring slide for the sheet. The current sheet keeps the existing
+6. **Motion.** v6 uses staggered row entrances and a spring slide for the sheet. The current sheet keeps the existing
    0.18s slide; reduced motion already suppresses it.

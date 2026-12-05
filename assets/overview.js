@@ -1916,9 +1916,36 @@ function renderOverviewHosts() {
   const cards = [...box.querySelectorAll(".overview-host")];
   if (cards.length !== hosts.length || !hosts.every((host, i) => cards[i].dataset.host === host.host)) {
     box.replaceChildren(...hosts.map(host => {
+      const metrics = node("div", { className: "overview-host-metrics" },
+        ...["CPU", "RAM available", "GPU pool free", "Storage free"].map(label => node("div", { className: "overview-metric" },
+          node("span", { textContent: label }),
+          node("div", { className: "ov-meter", ariaHidden: "true" }, node("i")),
+          node("strong", { textContent: "—" }))));
+      const preview = node("div", { className: "overview-session-preview", ariaLabel: `Live session preview for ${host.host}` },
+        node("div", { className: "overview-preview-head" }, node("span", { className: "overview-session-label", textContent: "Live session" }),
+          node("button", { type: "button", className: "mini ghost overview-preview-pause", textContent: "Pause preview", ariaLabel: `Pause live preview for ${host.host}`, onclick: event => {
+            const paused = card.dataset.previewPaused !== "true";
+            card.dataset.previewPaused = String(paused);
+            previewControl(event.currentTarget, paused);
+            event.currentTarget.setAttribute("aria-label", `${paused ? "Resume" : "Pause"} live preview for ${host.host}`);
+            card.querySelector(".overview-preview-paused").hidden = !paused;
+            if (!paused) { renderOverviewHosts(); updateOverviewPreviews(); }
+          }})),
+        node("span", { className: "overview-preview-paused", textContent: "Preview paused", hidden: true }),
+        node("pre", { textContent: "Checking live activity…", tabIndex: 0, ariaLabel: `Recent activity for ${host.host}` }),
+        node("span", { className: "overview-preview-hint", textContent: "Recent highlights · updates pause while reading" }));
       const card = node("article", { className: "overview-host" },
-        node("div", { className: "overview-host-head" }, node("h3", { textContent: host.host }), node("span", { className: "overview-host-state" })),
-        node("p", { className: "overview-host-freshness" }), node("p", { className: "overview-host-warning", hidden: true }),
+        node("div", { className: "overview-host-head" },
+          node("h3", {}, node("span", { className: "ov-make", textContent: "BOSGAME M5" }), node("span", { className: "ov-name", textContent: host.host })),
+          node("span", { className: "ov-badge ov-os" }),
+          node("span", { className: "overview-host-state" })),
+        node("p", { className: "overview-host-freshness" }),
+        node("p", { className: "overview-host-warning", hidden: true }),
+        node("div", { className: "overview-host-body" },
+          node("div", { className: "ov-photo" },
+            node("img", { src: "/assets/bosgame-m5.png", alt: "BOSGAME M5 mini PC", loading: "lazy" }),
+            node("span", { className: "ov-photo-tag", textContent: "M5 · 128 GB unified" })),
+          node("div", { className: "ov-vitals" }, metrics, node("p", { className: "ov-threads" }))),
         node("div", { className: "overview-host-work" },
           node("div", { className: "overview-jobs-head" }, node("strong", { className: "overview-jobs-count", textContent: "Current work" }),
             node("button", { type: "button", className: "mini ghost overview-jobs-pause", textContent: "Pause updates", ariaLabel: `Pause job updates for ${host.host}`, onclick: event => {
@@ -1929,22 +1956,16 @@ function renderOverviewHosts() {
               if (paused) card.querySelector(".overview-jobs-count").textContent += " · paused";
               renderOverviewHosts();
             }})),
-          node("ul", { className: "overview-jobs-list" })), node("p", { className: "overview-host-model" }),
-        node("div", { className: "overview-host-metrics" }, ...["CPU", "RAM available", "GPU pool free", "Storage free"].map(label => node("div", { className: "overview-metric" }, node("span", { textContent: label }), node("strong", { textContent: "—" }))),
-          node("div", { className: "overview-session-preview", ariaLabel: `Live session preview for ${host.host}` },
-            node("div", { className: "overview-preview-head" }, node("span", { className: "overview-session-label", textContent: "Live session" }),
-              node("button", { type: "button", className: "mini ghost overview-preview-pause", textContent: "Pause preview", ariaLabel: `Pause live preview for ${host.host}`, onclick: event => {
-                const paused = card.dataset.previewPaused !== "true";
-                card.dataset.previewPaused = String(paused);
-                previewControl(event.currentTarget, paused);
-                event.currentTarget.setAttribute("aria-label", `${paused ? "Resume" : "Pause"} live preview for ${host.host}`);
-                card.querySelector(".overview-preview-paused").hidden = !paused;
-                if (!paused) { renderOverviewHosts(); updateOverviewPreviews(); }
-              }})),
-            node("span", { className: "overview-preview-paused", textContent: "Preview paused", hidden: true }),
-            node("pre", { textContent: "Checking live activity…", tabIndex: 0, ariaLabel: `Recent activity for ${host.host}` }),
-            node("span", { className: "overview-preview-hint", textContent: "Recent highlights · updates pause while reading" }))),
+          node("ul", { className: "overview-jobs-list" })),
+        node("p", { className: "overview-host-model" }),
+        node("div", { className: "overview-host-badges" }),
         node("div", { className: "overview-host-actions" },
+          node("div", { className: "overview-action" }, node("button", { type: "button", className: "primary overview-icon-action", onclick: () => {
+            if (history.replaceState) history.replaceState(null, "", "#regular");
+            lab.navigateTo?.("regular");
+            window.codeWorkspace?.setTarget?.(host.host);
+            window.codeWorkspace?.setMode?.("write");
+          }}, node("span", { textContent: "Open coding space" })), node("span", { textContent: "Write code with a local model" })),
           node("div", { className: "overview-action" }, node("button", { type: "button", className: "mini ghost overview-icon-action overview-open-session", onclick: () => {
             const run = card.dataset.previewRun ? { run_id: card.dataset.previewRun } : null;
             if (history.replaceState) history.replaceState(null, "", "#session");
@@ -1955,7 +1976,9 @@ function renderOverviewHosts() {
             if (history.replaceState) history.replaceState(null, "", "#regular");
             lab.navigateTo?.("regular");
             lab.selectTerminalHost?.(host.host);
-          }}, terminalIcon(), node("span", { textContent: "Open command line" })), node("span", { textContent: "Interactive shell on this machine" }))));
+            window.codeWorkspace?.setMode?.("terminal");
+          }}, terminalIcon(), node("span", { textContent: "Open command line" })), node("span", { textContent: "Interactive shell on this machine" }))),
+        preview);
       card.dataset.host = host.host;
       previewControl(card.querySelector(".overview-preview-pause"), false);
       const previewBody = card.querySelector(".overview-session-preview pre");
@@ -1996,6 +2019,34 @@ function renderOverviewHosts() {
     values[1].textContent = host.online && num(v.ram_used_gib) && num(v.ram_total_gib) ? `${Math.max(0, v.ram_total_gib - v.ram_used_gib).toFixed(1)} GiB` : "—";
     values[2].textContent = host.online && num(v.gtt_used_gib) && num(v.gtt_total_gib) ? `${Math.max(0, v.gtt_total_gib - v.gtt_used_gib).toFixed(1)} GiB` : "—";
     values[3].textContent = host.online && num(disk) ? `${disk.toFixed(1)} GiB` : "—";
+    const rocm = v.rocm || host.health?.llama_tuning?.rocm || host.installed_engines?.["llama.cpp"]?.backend?.match(/ROCm\s+[\d.]+/)?.[0];
+    card.querySelector(".ov-os").textContent = rocm ? (String(rocm).startsWith("ROCm") ? rocm : `ROCm ${rocm}`) : (host.online ? "Local" : "Offline");
+    const hours = Math.round((v.uptime_s || 0) / 3600);
+    card.querySelector(".ov-threads").textContent = PT(
+      `${v.cpus ?? "—"} threads · ${hours ? `up ${hours} h` : "just started"}`,
+      `${v.cpus ?? "—"} CPU threads · ${hours ? `on for ${hours} hours` : "just started"}`);
+    const pcts = [
+      num(v.cpu_pct) ? v.cpu_pct : 0,
+      num(v.ram_used_gib) && num(v.ram_total_gib) ? 100 * v.ram_used_gib / v.ram_total_gib : 0,
+      num(v.gtt_used_gib) && num(v.gtt_total_gib) ? 100 * v.gtt_used_gib / v.gtt_total_gib : 0,
+      num(diskPct) ? diskPct : 0,
+    ];
+    card.querySelectorAll(".ov-meter i").forEach((bar, i) => {
+      bar.style.width = `${Math.min(100, Math.max(0, pcts[i] || 0))}%`;
+    });
+    const active = (host.models || []).find(m => m.state === "running");
+    const engineName = active?.engine?.name || "";
+    const quant = active ? (lab.quantText?.(active) || "") : "";
+    const badgeSig = [host.online, engineName, quant, active?.preset || ""].join("|");
+    const badgeBox = card.querySelector(".overview-host-badges");
+    if (badgeBox.dataset.sig !== badgeSig) {
+      badgeBox.dataset.sig = badgeSig;
+      badgeBox.replaceChildren(...[
+        node("span", { className: "ov-status", textContent: host.online ? (active ? "Serving" : "Idle") : "Offline" }),
+        engineName ? node("span", { className: "ov-badge", textContent: engineName }) : null,
+        quant ? node("span", { className: "ov-badge", textContent: quant }) : null,
+      ].filter(Boolean));
+    }
     const run = overviewRun(host.host), preview = overviewPreviews.get(host.host);
     const previewArea = card.querySelector(".overview-session-preview");
     const previewBody = previewArea.querySelector("pre");

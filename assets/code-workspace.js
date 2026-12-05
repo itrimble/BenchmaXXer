@@ -698,5 +698,10 @@
   refreshRouterModels();
   setInterval(refreshRouterModels, 15000);
   setInterval(target, 3000);
-  window.codeWorkspace = { setMode };
+  window.codeWorkspace = { setMode, setTarget: host => {
+    const select = document.querySelector("#code-target-select");
+    if (!select || ![...select.options].some(option => option.value === host)) return;
+    select.value = host;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  } };
 })();
