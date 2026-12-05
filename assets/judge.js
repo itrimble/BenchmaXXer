@@ -128,9 +128,16 @@ function judgeInput() {
 async function load() {
   if (st.loading) return;
   st.loading = true;
+  if (!st.entries.length) {
+    const body = $("#judge-body");
+    if (body) body.replaceChildren(node("p", { className: "muted", textContent: "Loading judging queue…" }));
+    const count = $("#judge-count");
+    if (count) count.textContent = "loading…";
+  }
   try {
     const res = await lab.request(`/judge/queue?judge=${enc(st.judge)}`);
     st.entries = res.entries || [];
+    render();
     await loadAi();
   } catch (error) {
     st.entries = [];

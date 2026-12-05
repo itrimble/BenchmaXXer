@@ -415,7 +415,7 @@ function summaryFor(preset, title, hosts, runningHostNames, withFile) {
   const parts = [];
   const params = paramSummary(preset);
   parts.push(params === "—"
-    ? `${title} is served from ${formatOf(preset)}.`
+    ? `${title} is the ${formatOf(preset)} build.`
     : `${title} is ${params} in ${formatOf(preset)}.`);
   const engine = preset.recipe_engine ? `${preset.recipe_engine}` : "an unreported engine";
   parts.push(`It runs on ${engine}${typeof preset.ctx === "number" ? ` with a ${lab.k(preset.ctx)} context window` : ""}.`);
@@ -513,7 +513,7 @@ function renderModelDrawer(force) {
       lab.node("h2", { id: "drawer-title" },
         lab.node("span", { className: "sheet-ident-host", textContent: `${hostLabel} / ` }),
         lab.node("span", { textContent: preset.preset })),
-      lab.node("span", { className: "sheet-ident-sub", textContent: title })),
+      title === preset.preset ? null : lab.node("span", { className: "sheet-ident-sub", textContent: title })),
     copyBtn);
 
   // Chips
