@@ -266,7 +266,7 @@ Some scorers and media scripts need more, such as numpy, Pillow, Godot, Blender,
 | `judging*.py`, `showcase.py` | blind judging and the Showcase |
 | [`scripts/`](scripts) | machine setup, launchers for the coding CLIs, media tools and rescoring |
 | [`tools/`](tools) | the evaluation kit the scorers share, and the gated web-search tool |
-| [`selftests/`](selftests) | five `unittest` suites: live 262, runner 229, telemetry 19, prompt_tuner 11 and media 4 |
+| [`selftests/`](selftests) | five `unittest` suites: live 266, runner 229, telemetry 19, prompt_tuner 11 and media 4 |
 | [`docs/`](docs) | getting started, architecture, the benchmark method, tuning write-ups and the lab manual |
 
 ---

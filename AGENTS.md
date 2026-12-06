@@ -114,7 +114,7 @@ BENCH_SSH_CONTROL=~/.ssh/bench-cm-t python3 bench.py web --port 8766 --watch-onl
   The lab honours it too: the recorder skips a marked host, smoke tests and captures are refused there, and a
   manual load/reload/unload answers 409 `REGULAR_MODE:` until the page resends it with `confirm_regular`.
 - Tests: `python3 -m unittest discover -s selftests/telemetry` (19 tests) and `python3 -m unittest discover -s selftests/live`
-  (262 tests). Run both after a change to `bench.py`, `live.py` or `assets/`. `llamabench.py run` is GPU work:
+  (266 tests). Run both after a change to `bench.py`, `live.py` or `assets/`. `llamabench.py run` is GPU work:
   never run it while a benchmark holds a GPU.
 - Dashboard settings: `POST /lab/daily` sets `daily.pin_all_boxes` and `benchmark.split_across_boxes` in
   `recipes.json`. It serialises the read-modify-write on `RECIPES_LOCK` and replaces the file through a unique
