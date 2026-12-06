@@ -24,7 +24,5 @@ jobs:
           python-version: '3.12'
       - name: Check Markdown links and placeholders
         run: python3 scripts/check_docs.py
-      - name: Live tests
-        run: python3 -m unittest discover -s selftests/live
-      - name: Telemetry tests
-        run: python3 -m unittest discover -s selftests/telemetry
+      # The live and telemetry suites need the Mac toolchain (sandbox-exec), the fixture trees and
+      # the local lab. Run them with `python3 -m unittest discover -s selftests/live` on the Mac.
