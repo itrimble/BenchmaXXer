@@ -308,3 +308,9 @@ Some scorers and media scripts need more, such as numpy, Pillow, Godot, Blender,
 MIT; see [LICENSE](LICENSE). [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists the third-party material and its
 terms: the model icons, the BOSGAME product photo, the Omarchy logo, the fonts (Space Grotesk, Barlow and Barlow
 Condensed) and the CC0 audio. Model weights are not included; they are licensed by their makers.
+
+## Documentation changes
+
+Open a pull request. The `docs` workflow checks relative links, placeholders and credentials, then runs the live and
+telemetry suites. If a shell file changes, bump the `assets/sw.js` cache name in the same PR. Merge after the check is
+green; `main` is protected.

@@ -1,0 +1,30 @@
+name: docs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    name: docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check Markdown links and placeholders
+        run: python3 scripts/check_docs.py
+      - name: Live tests
+        run: python3 -m unittest discover -s selftests/live
+      - name: Telemetry tests
+        run: python3 -m unittest discover -s selftests/telemetry
