@@ -118,6 +118,8 @@ Supported agents: Claude Code, Codex, opencode, Grok, dsh, MiniMax Code, pi, Ant
 - **Models:** a 980px model card with a `host / preset` header, identity chips, Model card / Evaluation / Captures
   tabs, a copyable `curl` request and a status, memory and stats rail. Load, unload and stage models with a memory
   estimate before you commit.
+- **Gufo:** the Qwen4 35B-A3B preset on loopback 18140 is detected as its own engine, with its container tag as the
+  build and `Unload` routed through `gufo-serve.sh`. Starting it remains a host command, not a dashboard load.
 - **Themes:** Night, Day, Industry and Industry dark from one four-option menu. Barlow and Barlow Condensed are
   bundled as woff2, so the page makes no web-font requests.
 - **Leaderboard:** ranked strictly by scripted score. Failed, unscored and in-progress runs are shown, not hidden.

@@ -350,7 +350,7 @@ def _recipe_engine(col8):
     key = (col8 or "").strip().lower()
     return {"": "llama.cpp", "llama.cpp": "llama.cpp", "strata": "Strata",
             "halogen": "Halogen", "strixfold": "StrixFold", "tensorfold": "TensorFold",
-            "libstrix": "libstrix"}.get(key, key or "llama.cpp")
+            "libstrix": "libstrix", "gufo": "Gufo", "loom": "Loom"}.get(key, key or "llama.cpp")
 
 
 # Resident beside the v2 checkpoint. vision.hgn and w4b.hgn are not served by this preset.
@@ -441,18 +441,18 @@ def detect_extra_servers(seen_ports):
                     if isinstance(pm, dict) and pm.get("host_port") and str(pm.get("host_ip") or "") in ("127.0.0.1", ""):
                         port = int(pm["host_port"])
                         break
-                model_id = None
-                traits = {"ctx": None, "vision": None, "thinking": None}
+                model_id, state, traits = None, "loading", {"ctx": None, "vision": None, "thinking": None}
                 if port and port not in seen_ports:
                     try:
                         data = get(port, "/v1/models")
                         if isinstance(data, dict) and data.get("data"):
-                            model_id = data["data"][0].get("id")
+                            model_id, state = data["data"][0].get("id"), "running"
                     except Exception:
                         pass
-                    traits = serving_traits(port)
+                    if state == "running":
+                        traits = serving_traits(port)
                 extra.append({
-                    "port": port, "model": model_id or "halogen", "state": "running", "ctx": traits["ctx"],
+                    "port": port, "model": model_id or "halogen", "state": state, "ctx": traits["ctx"],
                     "vision_live": traits["vision"], "thinking": traits["thinking"],
                     "engine": {"name": "Halogen", "exe": img, "commit": tag, "backend": "ROCm (container)", "rocm": None},
                 })
@@ -485,10 +485,76 @@ def detect_extra_servers(seen_ports):
                         pass
                     if state == "running":
                         traits = serving_traits(port)
+                tag = img.rsplit(":", 1)[1] if ":" in img else None
+                img_id = str(c.get("ImageID") or "")[:12] or None
+                commit = tag or img_id
                 extra.append({
                     "port": port, "model": model_id or "libstrix", "state": state, "ctx": traits["ctx"],
                     "vision_live": traits["vision"], "thinking": traits["thinking"],
-                    "engine": {"name": "libstrix", "exe": img, "commit": None, "backend": "ROCm (container, vLLM)", "rocm": None},
+                    "engine": {"name": "libstrix", "exe": img, "commit": commit, "backend": "ROCm (container, vLLM)", "rocm": None},
+                })
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        pass
+
+    # 6. AMD Loom (loom-serve.sh: systemd user unit loom-PORT, a host process on 127.0.0.1:PORT, 5 Dec 2026)
+    try:
+        import re
+        units = subprocess.run(["systemctl", "--user", "list-units", "loom-*", "--state=active,activating",
+                                "--no-legend", "--plain"], capture_output=True, text=True, timeout=3).stdout
+        for line in units.splitlines():
+            m = re.match(r"loom-([0-9]{4,5})\.service", line.split()[0] if line.split() else "")
+            if not m:
+                continue
+            port = int(m.group(1))
+            model_id, state, traits = None, "loading", {"ctx": None, "vision": None, "thinking": None}
+            if port not in seen_ports:
+                try:
+                    data = get(port, "/v1/models")
+                    if isinstance(data, dict) and data.get("data"):
+                        model_id, state = data["data"][0].get("id"), "running"
+                except Exception:
+                    pass
+            extra.append({"port": port, "model": model_id or "loom", "state": state, "ctx": traits["ctx"],
+                          "vision_live": None, "thinking": None,
+                          "engine": {"name": "Loom", "exe": "hrx-loom loom-serve", "commit": None,
+                                     "backend": "AMD Loom (no ROCm)", "rocm": None}})
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        pass
+
+    # 5. Gufo (rootless Podman ghcr.io/gufo-org/toolboxes/gufo-runtime, container gufo-PORT, gufo-serve.sh, 5 Dec 2026):
+    # 'loading' until /v1/models answers. The container name and the image both have to match, so a test container
+    # someone runs by hand under another name is not mistaken for the lab's server.
+    try:
+        import re
+        ps = subprocess.run(["podman", "ps", "--format", "json"], capture_output=True, text=True, timeout=2)
+        if ps.returncode == 0 and ps.stdout.strip():
+            for c in json.loads(ps.stdout):
+                names = c.get("Names") or []
+                name = names[0] if isinstance(names, list) and names else str(names)
+                img = str(c.get("Image") or "")
+                if not (re.fullmatch(r"gufo-[0-9]{4,5}", name or "") and "gufo-runtime" in img):
+                    continue
+                port = None
+                for pm in (c.get("Ports") or []):
+                    if isinstance(pm, dict) and pm.get("host_port") and str(pm.get("host_ip") or "") in ("127.0.0.1", ""):
+                        port = int(pm["host_port"])
+                        break
+                model_id, state, traits = None, "loading", {"ctx": None, "vision": None, "thinking": None}
+                if port and port not in seen_ports:
+                    try:
+                        data = get(port, "/v1/models")
+                        if isinstance(data, dict) and data.get("data"):
+                            model_id, state = data["data"][0].get("id"), "running"
+                    except Exception:
+                        pass
+                    if state == "running":
+                        traits = serving_traits(port)
+                tag = img.rsplit(":", 1)[1] if ":" in img else None
+                extra.append({
+                    "port": port, "model": model_id or "gufo", "state": state, "ctx": traits["ctx"],
+                    "vision_live": traits["vision"], "thinking": traits["thinking"],
+                    "engine": {"name": "Gufo", "exe": img, "commit": tag or str(c.get("ImageID") or "")[:12] or None,
+                               "backend": "ROCm (container)", "rocm": None},
                 })
     except (OSError, ValueError, subprocess.TimeoutExpired):
         pass
@@ -524,9 +590,17 @@ def detect_installed_engines():
     strata_dir = os.path.join(src, "strata")
     strata_bin = os.path.join(strata_dir, "terminal", "engine", "strata")
     if os.path.isfile(strata_bin):
+        strata_rocm = None
+        for marker in (os.path.join(strata_dir, "build", "BUILT_ROCM"),
+                       os.path.join(strata_dir, "terminal", "engine", "BUILT_ROCM")):
+            try:
+                strata_rocm = read(marker, "").split()[-1]
+                break
+            except IndexError:
+                pass
         installed["strata"] = {
             "installed": True, "status": "built", "commit": _git_commit(strata_dir),
-            "backend": "HIP · ROCm 7.2.4",
+            "backend": f"HIP · ROCm {strata_rocm}" if strata_rocm else "HIP · ROCm",
         }
 
     # StrixFold
@@ -548,20 +622,30 @@ def detect_installed_engines():
             "backend": "ROCm 10.2.0",
         }
 
-    # Halogen (rootless Podman image)
+    # Halogen & libstrix (rootless Podman images)
     try:
         imgs = subprocess.run(["podman", "images", "--format", "{{.Repository}}:{{.Tag}}\t{{.ID}}"],
                               capture_output=True, text=True, timeout=2)
         if imgs.returncode == 0:
             for line in imgs.stdout.splitlines():
-                if "halogen-flash-server" in line.lower():
-                    ref, _, img_id = line.partition("\t")
-                    tag = ref.rsplit(":", 1)[1] if ":" in ref else ""
+                low = line.lower()
+                ref, _, img_id = line.partition("\t")
+                tag = ref.rsplit(":", 1)[1] if ":" in ref else ""
+                if "halogen-flash-server" in low and "halogen-flash-server" not in installed:
                     installed["halogen-flash-server"] = {
                         "installed": True, "status": "image", "commit": tag or img_id[:12],
                         "backend": "Podman image",
                     }
-                    break
+                elif "gufo-runtime" in low and "gufo" not in installed:
+                    installed["gufo"] = {
+                        "installed": True, "status": "image", "commit": tag or img_id[:12],
+                        "backend": "Podman image",
+                    }
+                elif "strix-vllm" in low and "libstrix" not in installed:
+                    installed["libstrix"] = {
+                        "installed": True, "status": "image", "commit": tag or img_id[:12],
+                        "backend": "Podman image (vLLM)",
+                    }
     except (OSError, subprocess.TimeoutExpired):
         pass
 
@@ -711,6 +795,11 @@ else:
                 # Halogen's Flint preview: a folder of int4 safetensors (RecursiveSI/flint-int4), served by its own image
                 present = os.path.isfile(os.path.join(path, "config.json"))
                 nbytes = sum(os.path.getsize(os.path.join(r, n)) for r, _, ns in os.walk(path) for n in ns) if present else 0
+            elif engine == "Loom":
+                # a loom-fun package folder (programs + model.json; its GGUF assets are shared from the origin files)
+                present = os.path.isfile(os.path.join(path, "model.json"))
+                nbytes = sum(os.path.getsize(os.path.join(r, n)) for r, _, ns in os.walk(path) for n in ns
+                             if os.path.exists(os.path.join(r, n))) if present else 0
             elif engine == "libstrix":
                 # a safetensors checkpoint folder (thinkingmachines/Inkling-2-Mini): present once its config and the
                 # DSpark draft are there; fleet reports the reservation, not this size, as the model's memory
@@ -729,6 +818,7 @@ else:
                 "recipe_engine": engine,
                 "arch": architecture(path) if path.endswith(".gguf") and os.path.exists(path) else None,
                 "vision": f[2] != "-",
+                "mmproj": f[2] if f[2] != "-" else None,
                 "bytes": nbytes, "present": present,
                 "abliterated": f[1].startswith("abliterated/"),
                 "recipe": (_recipes.get("recipes") or {}).get(f[0]),
@@ -850,5 +940,27 @@ def machine_mode():
 
 
 out["mode"] = machine_mode()
+
+
+def mark_busy():
+    """Each running server's `busy`: mid-reply for anyone, whichever router or client sent the request (lab_loader.busy,
+    the check the loader makes before it unloads a model; Halogen costs a 0.6 s second read of its token counters).
+    Left out when lab_loader.py is not installed beside this file or the server cannot tell."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from lab_loader import busy
+    except Exception:
+        return
+    for s in (out.get("servers") or []) + (out.get("extra_servers") or []):
+        if s.get("state") == "running" and s.get("port"):
+            try:
+                flag = busy({"port": s["port"]}, settle_s=0.6)
+            except Exception:
+                flag = None
+            if flag is not None:
+                s["busy"] = bool(flag)
+
+
+mark_busy()
 
 print(json.dumps(out))

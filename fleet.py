@@ -14,6 +14,7 @@ import subprocess
 
 PORTS = range(18083, 18100)
 HALOGEN_PORT = 18102  # halogen-serve's loopback port; outside llama-server's 18083-18099
+GUFO_PORT = 18140  # gufo-serve's loopback port; clear of StrixFold, Halogen, libstrix and the router
 LIBSTRIX_PORT = 18130  # libstrix-serve's loopback port; clear of StrixFold's 18100-18120
 LIBSTRIX_GPU_UTIL = 0.80  # libstrix-serve's --gpu-memory-utilization: vLLM reserves this share of the GPU cap
 STRIXFOLD_PORT = 18100  # StrixFold rank 0's API on strix2 (strixfold.PORT); loads and unloads only as both/<preset>
@@ -30,6 +31,9 @@ FIND_SCRIPT = ('s=~/projects/bosgame/guide/scripts/model-serve.sh; '
 HALOGEN_SCRIPT = ('s=~/projects/bosgame/guide/scripts/halogen-serve.sh; '
                   '[ -x "$s" ] || s=~/.local/bin/halogen-serve; '
                   '[ -x "$s" ] || s=~/.local/share/bosgame-guide/scripts/halogen-serve.sh; ')
+GUFO_SCRIPT = ('s=~/projects/bosgame/guide/scripts/gufo-serve.sh; '
+               '[ -x "$s" ] || s=~/.local/bin/gufo-serve; '
+               '[ -x "$s" ] || s=~/.local/share/bosgame-guide/scripts/gufo-serve.sh; ')
 LIBSTRIX_SCRIPT = ('s=~/projects/bosgame/guide/scripts/libstrix-serve.sh; '
                    '[ -x "$s" ] || s=~/.local/share/bosgame-guide/scripts/libstrix-serve.sh; '
                    '[ -x "$s" ] || { echo "libstrix-serve.sh is not installed on this host" >&2; exit 2; }; ')
@@ -102,7 +106,7 @@ def check_name(value, what):
 
 def check_port(port):
     port = int(port)
-    if port not in PORTS and port not in (HALOGEN_PORT, STRIXFOLD_PORT, LIBSTRIX_PORT):
+    if port not in PORTS and port not in (HALOGEN_PORT, GUFO_PORT, STRIXFOLD_PORT, LIBSTRIX_PORT):
         raise ValueError("Port outside the benchmark range.")
     return port
 
@@ -193,6 +197,7 @@ def probe(host):
         if preset.get("recipe_engine") == "libstrix":   # vLLM reserves a share of the GPU cap, not the file size
             models[-1]["gib"] = round(LIBSTRIX_GPU_UTIL * raw["gtt_total"] / GIB, 1)
     _attach_halogen(models, raw.get("extra_servers") or [])
+    _attach_gufo(models, raw.get("extra_servers") or [])
     _attach_libstrix(models, raw.get("extra_servers") or [])
     import strixfold  # lazy: strixfold imports fleet
     strixfold.attach(models, raw.get("extra_servers") or [])
@@ -252,6 +257,28 @@ def _attach_halogen(models, extras):
     target = targets[0]
     target["state"] = "running"
     target["port"] = extra.get("port") or HALOGEN_PORT
+    target["engine"] = extra.get("engine")
+    target["running_ctx"] = extra.get("ctx") or target.get("running_ctx")
+    target["vision_live"] = extra.get("vision_live")
+    target["thinking"] = extra.get("thinking")
+
+
+def _attach_gufo(models, extras):
+    """A Gufo container marks the one Gufo preset. It is a separate engine on its own port, not a llama-server."""
+    matches = [ex for ex in extras if (ex.get("engine") or {}).get("name") == "Gufo"]
+    targets = [m for m in models if (m.get("recipe_engine") or "").lower() == "gufo"
+               and m["state"] not in ("running", "loading")]
+    if len(matches) != 1 or not targets:
+        return
+    extra = matches[0]
+    if len(targets) > 1:
+        said = f"{extra.get('model') or ''} {(extra.get('engine') or {}).get('exe') or ''}".lower()
+        targets = [m for m in targets if (m.get("preset") or "").lower() in said]
+        if len(targets) != 1:
+            return
+    target = targets[0]
+    target["state"] = "running" if extra.get("state") == "running" else "loading"
+    target["port"] = extra.get("port") or GUFO_PORT
     target["engine"] = extra.get("engine")
     target["running_ctx"] = extra.get("ctx") or target.get("running_ctx")
     target["vision_live"] = extra.get("vision_live")
@@ -329,6 +356,8 @@ def load(host, preset):
         return _load_halogen(host, preset, model, status)
     if engine == "libstrix":
         return _load_libstrix(host, preset, model, status)
+    if engine == "Gufo":
+        raise ValueError(f"{preset} is a Gufo preset; start it with gufo-serve.sh on {host}.")
     if engine not in ("llama.cpp", "Strata"):
         raise ValueError(f"{preset} is a {engine} preset. This lab does not start that engine.")
     free = status["gtt_total_gib"] - status["gtt_used_gib"]
@@ -357,6 +386,9 @@ def unload(host, port):
         return
     if port == LIBSTRIX_PORT:
         ssh(host, LIBSTRIX_SCRIPT + f'exec "$s" stop {LIBSTRIX_PORT}', timeout=120)
+        return
+    if port == GUFO_PORT:
+        ssh(host, GUFO_SCRIPT + f'exec "$s" stop {GUFO_PORT}', timeout=120)
         return
     if port == STRIXFOLD_PORT:  # not a llama-server unit: stopping llama-server-18100 would 'succeed' and stop nothing
         raise ValueError("StrixFold spans both boxes: unload it as both/<preset>.")

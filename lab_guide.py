@@ -14,7 +14,7 @@ import re
 START = "<!-- lab-guide:start -->"
 END = "<!-- lab-guide:end -->"
 ROUTER = "http://127.0.0.1:18150/v1"
-DEFAULT_MODEL = "halogen-qwen3.8-flash-next"
+DEFAULT_MODEL = "qwen4-35b-a3b"
 CODING_GROUPS = ("Coding agents · one box", "Large models · two boxes", "Chat · uncensored")
 # where each agent reads its global instructions; a copy goes only to an agent that is installed (its folder exists)
 GUIDE_FILES = {   # sources: each CLI's own docs on strix2, 28 Nov (qwen's file name is from its code, not its docs)
@@ -130,8 +130,8 @@ def block(data):
         "### Rules on these machines",
         "",
         "- Servers listen on 127.0.0.1 only. No `0.0.0.0`, no tunnels, no new open ports, no sudo.",
-        "- Take the GPU lock (`$XDG_RUNTIME_DIR/bench-gpu.lock`) before any GPU job. One engine per box beside Halogen: "
-        "co-loading a second model next to it wedged the GPU once.",
+        "- Take the GPU lock (`$XDG_RUNTIME_DIR/bench-gpu.lock`) before any GPU job. One engine per box beside Halogen "
+        "or Gufo: co-loading a second model next to an alone engine wedged the GPU once.",
         "- Never stop, restart or unload what you did not start, and never touch `bench-run-*` containers.",
         "- The benchmark prompts in `prompts/` are hashed into every result: do not edit or reformat them.",
         "- The full inventory, what needs attention and the plan: the Lab map (`http://127.0.0.1:8767/#labmap` on the Mac). "

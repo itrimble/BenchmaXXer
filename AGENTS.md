@@ -207,9 +207,11 @@ update the comment's date.
   concurrency, and tokens per watt are not measured.
 - Presets under 64K context (`glm-flash`, 16K) are smoke-test only. A running server whose context is smaller than
   its recipe is flagged (`ctx_mismatch`) and can be reloaded.
-- Engines: Mirai S is removed (CUDA-only kernels). Halogen (strix2) and StrixFold (two-box DeepSeek V4.1 Flash TP2,
+- Engines: Mirai S is removed (CUDA-only kernels). Halogen, Gufo (Qwen4 35B-A3B on 18140, detected from the
+  `gufo-PORT` container and its `gufo-runtime` image) and StrixFold (two-box DeepSeek V4.1 Flash TP2,
   `strixfold.py`) are live and runnable in the lab; Strata and TensorFold are built on ROCm 10.2.0 but have not run
-  a scored benchmark here. See `hosts/engines.json` before claiming otherwise.
+  a scored benchmark here. See `hosts/engines.json` before claiming otherwise. The dashboard shows Gufo as its own
+  engine and can unload it through `gufo-serve.sh`; start it with that script on the host.
 
 ## Checking your change
 
@@ -235,14 +237,14 @@ update the comment's date.
 - This directory is a local git checkout. `git status` is the source of truth for the branch and for uncommitted files. Keep a copy of anything you replace, and report every file you changed. Do not commit `artifacts/` or `receipts/`.
 
 <!-- lab-guide:start -->
-## The Strix lab: local models for coding (generated 2026-11-28 18:33 by lab_guide.py; edit that, not this block)
+## The Strix lab: local models for coding (generated 2026-12-05 20:39 by lab_guide.py; edit that, not this block)
 
 Two BOSGAME M5 boxes, `strix1` and `strix2` (Ryzen AI Max+ 395, Radeon 8060S, 128 GB unified memory each, ROCm 10.2), run local models. They are a benchmark lab first and Ian's coding workstation second.
 
 ### Using a local model
 
 - One endpoint on every machine (the Mac and both boxes): `http://127.0.0.1:18150/v1`, OpenAI Chat Completions with streaming and tool calls, any API key string. The lab router sends each request to the box that serves the model.
-- In this machine's CLI configs the provider is called `lab`; the default coding model is `halogen-qwen3.8-flash-next`.
+- In this machine's CLI configs the provider is called `lab`; the default coding model is `qwen4-35b-a3b`.
 - Start a lab session with a launcher: `codex-lab`, `claude-lab`, `grok-lab`, `qwen-lab`, `pi-lab`, `hermes-lab` or `opencode-lab` (any model: `LAB_MODEL=glm-flash-fast codex-lab`). At start-up each one finds the MCP servers that act on accounts (trading, payments, DNS: robinhood, stripe, namecheap, cloudflare and similar names) and switches them off, or refuses to start where its CLI cannot, and turns telemetry off: a local model is easier to steer with instructions planted in a page or file. Prefer the launchers to the plain commands with a lab model.
 - What is loaded now: `curl -s 127.0.0.1:18150/v1/models`. Boxes, GPU locks and running benchmarks: `curl -s 127.0.0.1:18150/health`.
 - It passes three protocols straight through, because every engine here serves them: Chat Completions (`/v1/chat/completions`), Responses (`/v1/responses`, what Codex sends) and Anthropic Messages (`/v1/messages`). Claude Code itself stays on Anthropic; `claude-lab` starts it against the lab instead.
@@ -253,23 +255,17 @@ Two BOSGAME M5 boxes, `strix1` and `strix2` (Ryzen AI Max+ 395, Radeon 8060S, 12
 
 | Preset | Model | Engine | Boxes | Notes |
 |---|---|---|---|---|
-| `halogen-qwen3.8-flash-next` | Halogen Qwen3.8 Flash-Next | Halogen · .hgn checkpoint · 262K | strix2 | AMD-tuned engine; leads the leaderboard; 99.2% on the 22 v3 benchmarks both scored |
-| `glm-flash-fast` | GLM-5.3 Flash | llama.cpp HIP · UD-IQ2_XXS · 128K | strix1, strix2 | FA + Q8 KV; 90.2% on the 22 v3 benchmarks both scored |
-| `libstrix-inkling2-mini` | Inkling 2 Mini (libstrix) | libstrix · vLLM + gfx1151 kernels | strix2 | 2.8× llama.cpp decode |
-| `inkling2-mini` | Inkling 2 Mini | llama.cpp · Q8_0 | strix1, strix2 | also -agent and -fast presets |
-| `flash-next` | Qwen3.8 Flash-Next | llama.cpp HIP or Vulkan · UD-IQ4_XS | strix1, strix2 | Vulkan preset with DFlash2 draft exists |
-| `qwen27b-q8` | Qwen3.8 27B | llama.cpp · UD-Q8_K_XL | strix1, strix2 | best non-abliterated 27B |
+| `halogen-qwen3.8-flash-next` | Halogen Qwen3.8 Flash-Next | Halogen · .hgn checkpoint · 262K | strix1, strix2 | AMD-tuned engine; leads the leaderboard; 99.3% on the 14 v3 benchmarks both scored |
+| `glm-flash-fast` | GLM-5.3 Flash | llama.cpp HIP · UD-IQ2_XXS · 128K | strix1 | FA + Q8 KV; 89.1% on the 14 v3 benchmarks both scored |
+| `libstrix-inkling2-mini` | Inkling 2 Mini (libstrix) | libstrix · vLLM + gfx1151 kernels | strix1, strix2 | 2.8× llama.cpp decode |
 | `mellum` | Mellum 2.1 12B | llama.cpp · Q4_K_M | strix1, strix2 | small coding sidecar |
+| `qwen4-35b-a3b` | Qwen4 35B-A3B | Gufo 0.40.0 · UD-Q4_K_XL · 262K | strix1, strix2 | everyday pinned model; own MTP head and vision |
+| `halogen-flint` | Flint v1.1 40B-A2.5B | Halogen · int4 preview · 262K | strix1, strix2 | text only; Halogen preview image; 84.4% on the 14 v3 benchmarks both scored |
+| `ornith-35b-mtp` | Ornith 35B-A3B (MTP) | llama.cpp Vulkan · Q8_0 · 262K | strix1, strix2 | model's own MTP head as draft; 84.7% on the 14 v3 benchmarks both scored |
+| `ornith-35b` | Ornith 35B-A3B | llama.cpp Vulkan · Q8_0 · 262K | strix1, strix2 | no draft |
 | `strixfold-deepseek-v4.1-flash` | DeepSeek V4.1 Flash | StrixFold TP2 · EXL3 over USB4 | strix1, strix2 | needs both GPUs free |
-| `glm-flash-2box` | GLM-5.3 Flash, two-box | llama.cpp RPC across the link | strix1, strix2 | agent-sized context |
-| `glm-flash-2box-fast` | GLM-5.3 Flash, two-box | llama.cpp RPC across the link | strix1, strix2 | agent-sized context |
-| `flash-next-strata` | Qwen3.8 Flash-Next IQ3_S | Strata | strix1, strix2 | built on ROCm, never run |
-| `qwen27b-bf16` | Qwen3.8 27B abliterated | llama.cpp · Q6_K / Q4_K / bf16 | strix1, strix2 | Q6_K has 262K context |
-| `qwen27b-q4k` | Qwen3.8 27B abliterated | llama.cpp · Q6_K / Q4_K / bf16 | strix1, strix2 | Q6_K has 262K context |
-| `qwen27b-q6k` | Qwen3.8 27B abliterated | llama.cpp · Q6_K / Q4_K / bf16 | strix1, strix2 | Q6_K has 262K context |
-| `gemma4-heretic` | Gemma 4 26B A4B heretic | llama.cpp · Q4 / Q6_K / Q8_0 | strix1, strix2 | 3.8B active |
-| `gemma4-heretic-q6k` | Gemma 4 26B A4B heretic | llama.cpp · Q4 / Q6_K / Q8_0 | strix1, strix2 | 3.8B active |
-| `gemma4-heretic-q8` | Gemma 4 26B A4B heretic | llama.cpp · Q4 / Q6_K / Q8_0 | strix1, strix2 | 3.8B active |
+| `glm-flash-2box` | GLM-5.3 Flash, two-box | llama.cpp RPC across the link | strix1 | agent-sized context |
+| `glm-flash-2box-fast` | GLM-5.3 Flash, two-box | llama.cpp RPC across the link | strix1 | agent-sized context |
 
 ### Media tools on the boxes
 
@@ -285,7 +281,7 @@ Two BOSGAME M5 boxes, `strix1` and `strix2` (Ryzen AI Max+ 395, Radeon 8060S, 12
 ### Rules on these machines
 
 - Servers listen on 127.0.0.1 only. No `0.0.0.0`, no tunnels, no new open ports, no sudo.
-- Take the GPU lock (`$XDG_RUNTIME_DIR/bench-gpu.lock`) before any GPU job. One engine per box beside Halogen: co-loading a second model next to it wedged the GPU once.
+- Take the GPU lock (`$XDG_RUNTIME_DIR/bench-gpu.lock`) before any GPU job. One engine per box beside Halogen or Gufo: co-loading a second model next to an alone engine wedged the GPU once.
 - Never stop, restart or unload what you did not start, and never touch `bench-run-*` containers.
 - The benchmark prompts in `prompts/` are hashed into every result: do not edit or reformat them.
 - The full inventory, what needs attention and the plan: the Lab map (`http://127.0.0.1:8767/#labmap` on the Mac). Details: `AGENTS.md` in `~/projects/aibenchmarksuite`.

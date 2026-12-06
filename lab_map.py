@@ -138,6 +138,10 @@ RULES = [
         {"preset": r"^flash-next$", "model": "Qwen3.8 Flash-Next", "engine": "llama.cpp HIP or Vulkan · UD-IQ4_XS", "rocm": "ok", "note": "Vulkan preset with DFlash2 draft exists"},
         {"preset": r"^qwen27b-q8$", "model": "Qwen3.8 27B", "engine": "llama.cpp · UD-Q8_K_XL", "rocm": "ok", "note": "best non-abliterated 27B"},
         {"preset": r"^mellum$", "model": "Mellum 2.1 12B", "engine": "llama.cpp · Q4_K_M", "rocm": "ok", "note": "small coding sidecar"},
+        {"preset": r"^qwen4-35b-a3b$", "model": "Qwen4 35B-A3B", "engine": "Gufo 0.40.0 · UD-Q4_K_XL · 262K", "rocm": "ok", "note": "everyday pinned model; own MTP head and vision"},
+        {"preset": r"^halogen-flint$", "model": "Flint v1.1 40B-A2.5B", "engine": "Halogen · int4 preview · 262K", "rocm": "ok", "note": "text only; Halogen preview image"},
+        {"preset": r"^ornith-35b-mtp$", "model": "Ornith 35B-A3B (MTP)", "engine": "llama.cpp Vulkan · Q8_0 · 262K", "rocm": "ok", "note": "model's own MTP head as draft"},
+        {"preset": r"^ornith-35b$", "model": "Ornith 35B-A3B", "engine": "llama.cpp Vulkan · Q8_0 · 262K", "rocm": "ok", "note": "no draft"},
     ]),
     ("Large models · two boxes", "Models bigger than one GPU pool", [
         {"preset": r"^strixfold-", "model": "DeepSeek V4.1 Flash", "engine": "StrixFold TP2 · EXL3 over USB4", "rocm": "ok", "note": "needs both GPUs free"},
