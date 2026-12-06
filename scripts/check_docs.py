@@ -80,6 +80,14 @@ def check_manual() -> list[str]:
         path = manual / f"local-ai-lab-and-m5-manual{suffix}"
         if not path.is_file() or path.stat().st_size == 0:
             errors.append(f"missing or empty manual output: {path.relative_to(ROOT)}")
+    manifest = manual / ".sources.sha256"
+    if manifest.is_file():
+        import hashlib
+        digest = hashlib.sha256()
+        for chapter in sorted((manual / "src").glob("*.md")):
+            digest.update(chapter.read_bytes())
+        if digest.hexdigest() != manifest.read_text().strip():
+            errors.append("manual sources changed; rebuild the manual before committing")
     return errors
 
 
